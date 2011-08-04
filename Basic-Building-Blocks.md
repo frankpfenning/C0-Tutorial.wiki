@@ -16,7 +16,7 @@ The following are the basic types of C0:
 
 ## Example Program
 
-```c
+```C
 int fact(int x)
 {
   if (x == 0)
