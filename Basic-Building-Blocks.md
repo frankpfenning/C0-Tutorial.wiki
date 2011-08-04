@@ -16,7 +16,7 @@ The following are the basic types of C0:
 
 ## Example Program
 
-```ruby
+```c
 int fact(int x)
 {
   if (x == 0)
