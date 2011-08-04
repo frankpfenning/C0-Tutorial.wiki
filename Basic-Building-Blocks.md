@@ -16,7 +16,7 @@ The following are the basic types of C0:
 
 ## Example Program
 
-```c++
+``` c
 int fact(int x)
 //@requires x >= 0;
 {
