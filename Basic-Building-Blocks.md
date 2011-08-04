@@ -16,7 +16,7 @@ The following are the basic types of C0:
 
 ## Example Program
 
-```C
+```C0
 int fact(int x)
 {
   if (x == 0)
@@ -24,10 +24,4 @@ int fact(int x)
   else
     return x * fact(x-1);
 }
-```
-
-```ruby
-require 'redcarpet'
-markdown = Redcarpet.new("Hello World!")
-puts markdown.to_html
 ```
