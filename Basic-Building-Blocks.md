@@ -16,13 +16,13 @@ The following are the basic types of C0:
 
 ## Example Program
 
-```C0
+``` c
 int fact(int x)
 //@requires x >= 0;
 {
   if (x == 0)
     return 1;
-  else
+  else  
     return x * fact(x-1);
 }
 ```
