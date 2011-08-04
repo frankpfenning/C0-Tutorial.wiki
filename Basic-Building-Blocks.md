@@ -18,6 +18,7 @@ The following are the basic types of C0:
 
 ```C0
 int fact(int x)
+//@requires x >= 0;
 {
   if (x == 0)
     return 1;
