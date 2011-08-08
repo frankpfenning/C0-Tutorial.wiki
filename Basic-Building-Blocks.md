@@ -16,8 +16,20 @@ The following are the basic types of C0:
 
 ## Expressions 
 
-Expressions in C0 have a unique type.  They are evaluated to return a value of the given type; what happens with this value depends on where the expression occurs in a program.  In the simplest scenario, we are in the [[coin]] interpreter so the value of an expression is simply printed back.  For example
+Expressions in C0 have a unique type.  They are evaluated to return a value of the given type; what happens with this value depends on where the expression occurs in a program.  In the simplest scenario, we are in the [[coin]] interpreter so the value of an expression is simply printed back.  For example:
 
+```
+% coin
+Coin 0.2.6 "Penny" (r2087, Fri May 27 12:10:21 EDT 2011)
+Type `#help' for help or `#quit' to exit.
+--> 3+5;
+8 (int)
+--> 
+```
+
+Here, the first line `% coin` starts up *coin* from a shell.  The expression we type is `3+5` which must be terminated by a semicolon '`;`', followed by enter or return.  *coin* responds with the value of the expression (here `8`) and gives its type in parentheses (there `int`).  It give a prompt `-->` to indicate that it can now accept another expression.
+
+In the examples below, we will omit the invocation of *coin* from the shell and just start from the prompt.
 
 ## Example Program
 
