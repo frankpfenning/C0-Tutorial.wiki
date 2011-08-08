@@ -1,4 +1,4 @@
-The basic building blocks of C0 program are types, [#expressions], statements, functions, and libraries. We first review them in general before going into more detail on each.
+The basic building blocks of C0 program are types, [expressions](#Expressions), statements, functions, and libraries. We first review them in general before going into more detail on each.
 
 ## Types
 
