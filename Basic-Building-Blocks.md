@@ -27,9 +27,44 @@ Type `#help' for help or `#quit' to exit.
 --> 
 ```
 
-Here, the first line `% coin` starts up *coin* from a shell.  The expression we type is `3+5` which must be terminated by a semicolon '`;`', followed by enter or return.  *coin* responds with the value of the expression (here `8`) and gives its type in parentheses (there `int`).  It give a prompt `-->` to indicate that it can now accept another expression.
+Here, the first line `% coin` starts up *coin* from a shell.  The expression we type is `3+5` which must be terminated by a semicolon '`;`', followed by enter or return.  *coin* responds with the value of the expression (here `8`) and gives its type in parentheses (there `int`).  It give a prompt `-->` to indicate that it can now accept another expression.  In the examples below, we will omit the invocation of *coin* from the shell and just start from the prompt.
 
-In the examples below, we will omit the invocation of *coin* from the shell and just start from the prompt.
+As a second example we write a boolean expression.
+```
+--> 3 == 8;
+false (bool)
+--> 
+```
+
+### Constants
+
+Most types have some built-in constants.  The value of these constants is the constant itself.  We show a few examples; more can be found under the discussion of the individual types.
+
+```
+--> 42;
+42 (int)
+--> true;
+true (bool)
+--> "Hello World!";
+"Hello World!" (string)
+--> 
+```
+
+### Variables
+
+Variables in C0 must be declared explicitly with their type.  They can be initialized at the declaration site, or separately by a later assignment. In the example below, we show the two ways variables can be declared and initialized.
+
+```
+--> int x = 42;
+x is 42 (int)
+--> int y;
+--> y = x+1;
+y is 43 (int)
+```
+
+Note that the line `int y;` does not print a value.  It is a [[declaration]] and does not have a value as such.  An assignment like `y = x+1` is a [[statement]] and as such does not have a value either but a so-called *effect*.  The effect here is to assign the value `43` to the variable `y`, so *coin* prints `y is 43` to indicate this effect.
+
+Notice the difference between the *expression* `3 == 8` earlier (which has value `false` and no effect) and the *statement* `y = x+1` (which has no value and the effect to assign `y` the value `43`).
 
 ## Example Program
 
