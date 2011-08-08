@@ -1,4 +1,4 @@
-The basic building blocks of C0 program are types, expressions, statements, functions, and libraries. We first review them in general before going into more detail on each.
+The basic building blocks of C0 program are types, [[#expressions]], statements, functions, and libraries. We first review them in general before going into more detail on each.
 
 ## Types
 
@@ -13,6 +13,10 @@ The following are the basic types of C0:
 * `t[]` (arrays). For any type `t`, there is a type `t[]` for arrays whose elements have type `t`. Arrays must be explicitly allocated with a fixed size; array accesses (reads and writes) are checked to be in bounds. See [[Arrays]].
 * `t*` (pointers). For any type `t`, there is a type `t*` for pointers to a value of type `t`. Pointers are either null or the result of explicit allocation. Dereferencing a pointer to obtain the stored value will explicitly check that the pointer is not null. See [[Pointers]].
 * `struct s` (structs). We can declare structs (also known as records) to have multiple fields of arbitrary types. We write `struct s` for the type of structs with name `s`.  Structs must be explicitly allocated. Functions do not pass structs directly, but only pointers to structs or arrays of structs. See [[Structs]].
+
+## Expressions
+
+
 
 ## Example Program
 
