@@ -1,4 +1,4 @@
-The basic building blocks of C0 program are types, [expressions](#expressions), statements, functions, and libraries. We first review them in general before going into more detail on each.
+The basic building blocks of C0 program are [types](#types), [expressions](#expressions), statements, functions, and libraries. We first review them in general before going into more detail on each.
 
 <a name="wiki-types">
 ## Types
@@ -69,6 +69,31 @@ y is 43 (int)
 Note that the line `int y;` does not print a value.  It is a [[declaration]] and does not have a value as such.  An assignment like `y = x+1` is a [[statement]] and as such does not have a value either but a so-called *effect*.  The effect here is to assign the value `43` to the variable `y`, so *coin* prints `y is 43` to indicate this effect.
 
 Notice the difference between the *expression* `3 == 8` earlier (which has value `false` and no effect) and the *statement* `y = x+1` (which has no value and the effect to assign `y` the value `43`).
+
+### Operators
+
+Besides constants and variables, expressions are constructed with *operators* and function calls.  Operators can be *infix* (such as addition `+` in `x+1` or less-than `<` in `x < 0`) or *prefix* (such as negation `!` in `!(x < 5)`).  The particular menagerie of operators are listed with the types of arguments that they apply to.
+
+### Function calls
+
+In addition to operators, C0 expressions can also call functions which are either defined in a predefined library or in a program.  A simple example is the exponential function, which takes a base `b` and an exponent `e` as arguments and computes b<sup>e</sup>.  It uses the recurrence
+
+* b<sup>0</sup> = 1
+* b<sup>e</sup> = b * b<sup>e-1</sup> (for e > 0)
+
+and applies when the exponent is positive (greater or equal to 0).
+
+```c
+/* file exp.c0 */
+int exp(int b, int e)
+//@requires e >= 0;                                                                          
+{
+  if (e	== 0)
+    return 1;
+  else
+    return b * exp(b, e-1);
+}
+```
 
 ## Example Program
 
