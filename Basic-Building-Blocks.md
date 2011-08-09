@@ -128,20 +128,43 @@ int exp(int b, int e);
 
 We do not see the definition of the function, but we see its *declaration*.  We see that the first argument b must be an integer (type `int`), the second argument e must also an integer, and the value returned will be an integer.
 
-
 <a name="wiki-statements">
 ## Statements
 </a>
 
-## Example Program
+The body of a function definition is a *statement*.  As such it is executed for its effect, but a function is supposed to return a value (unless its return type is `void`).  Thus we have a special statement, `return e;`, which is used to return the value of the expression e from the current function.  We see this in the exponential function shown above.
 
 ```c
-int fact(int x)
-//@requires x >= 0;
+/* file exp.c0 */
+int exp(int b, int e)
+//@requires e >= 0;                                                                          
 {
-  if (x == 0)
+  if (e	== 0)
     return 1;
-  else  
-    return x * fact(x-1);
+  else
+    return b * exp(b, e-1);
 }
 ```
+
+We also see a *conditional statement*, `if (e) s1 else s2`.  This first evaluates e (which must be of type `bool`) and then either s1 (if e is `true`) or s2 (if e is `false`).  s1 and s2 are again statements; in the example, they are both return statements.
+
+Another example of a statement is a while loop, `while (e) s` which first tests e (which must be of type `bool`).  If e is `false` it exits, and s is not executed.  If e is true, it executes s once and then continues with the original while loop.
+
+As an example, here is a version of the exponential function using a loop, which also uses variable declarations, variables assignments, and sequences of statements.
+
+```c
+/* file exploop.c0 */
+int exploop(int b, int e)
+//@requires e >= 0;
+{
+  int result = 1;
+  int i = 0;
+  while (i < e) {
+      result = result * b;
+      i = i+1;
+  }
+  return result;
+}
+```
+
+Note that each time around the loop, `result` is b<sup>i</sup>, so when the test fails and i is equal to e, then `result` must be b<sup>e</sup>.
