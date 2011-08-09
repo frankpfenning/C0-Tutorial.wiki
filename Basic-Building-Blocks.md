@@ -1,4 +1,4 @@
-The basic building blocks of C0 program are [types](#types), [expressions](#expressions), statements, functions, and libraries. We first review them in general before going into more detail on each.
+The basic building blocks of C0 program are [types](#types), [expressions](#expressions), [functions](#functions), [statements](#statements), and [libraries](#libraries). We first review them in general before going into more detail on each.
 
 <a name="wiki-types">
 ## Types
@@ -76,12 +76,18 @@ Besides constants and variables, expressions are constructed with *operators* an
 
 ### Function calls
 
-In addition to operators, C0 expressions can also call functions which are either defined in a predefined library or in a program.  A simple example is the exponential function, which takes a base `b` and an exponent `e` as arguments and computes b<sup>e</sup>.  It uses the recurrence
+In addition to operators, C0 expressions can also call functions which are either defined in a predefined library or in a program.  A function called g is called as `g(e1,...,en)`, where `e1` through `en` are expressions and the function takes n arguments.
+
+<a name="functions">
+## Functions
+</a>
+
+A simple example of a function is the exponential function, which takes a base b and an exponent e as arguments and computes b<sup>e</sup>.  It uses the recurrence
 
 * b<sup>0</sup> = 1
 * b<sup>e</sup> = b * b<sup>e-1</sup> (for e > 0)
 
-and applies when the exponent is positive (greater or equal to 0).
+and applies when the exponent is positive (greater or equal to 0).  In particular, we define 0<sup>0</sup> = 1.  The definition of the function has to be in a file, here called `exp.c0`.  A file can contain the definitions of multiple functions, although in the example we have only one.
 
 ```c
 /* file exp.c0 */
@@ -94,6 +100,38 @@ int exp(int b, int e)
     return b * exp(b, e-1);
 }
 ```
+
+The `@requires` clause specifies that the exponent e should be greater or equal to 0.  This is an example of a *precondition* for the function, which is a particular case of a [[contract]].
+
+To experiment with this function, we give the file name (`exp.c0`) as an argument when we invoke *coin*.
+
+```
+% coin exp.c0
+Coin 0.2.6 "Penny" (r2087, Fri May 27 12:10:21 EDT 2011)
+Type `#help' for help or `#quit' to exit.
+--> exp(2,3);
+8 (int)
+--> exp(3,2);
+9 (int)
+--> exp(-2,5);
+-32 (int)
+--> 
+```
+
+We can examine all functions that are loaded using the `#functions` directive.  You can see a list of all available *coin* directives with `#help`.
+
+```
+--> #functions
+int exp(int b, int e);
+--> 
+```
+
+We do not see the definition of the function, but we see its *declaration*.  We see that the first argument b must be an integer (type `int`), the second argument e must also an integer, and the value returned will be an integer.
+
+
+<a name="wiki-statements">
+## Statements
+</a>
 
 ## Example Program
 
