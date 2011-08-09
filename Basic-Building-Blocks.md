@@ -34,6 +34,7 @@ Type `#help' for help or `#quit' to exit.
 Here, the first line `% coin` starts up *coin* from a shell.  The expression we type is `3+5` which must be terminated by a semicolon '`;`', followed by enter or return.  *coin* responds with the value of the expression (here `8`) and gives its type in parentheses (there `int`).  It give a prompt `-->` to indicate that it can now accept another expression.  In the examples below, we will omit the invocation of *coin* from the shell and just start from the prompt.
 
 As a second example we write a boolean expression.
+
 ```
 --> 3 == 8;
 false (bool)
