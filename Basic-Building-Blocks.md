@@ -168,3 +168,48 @@ int exploop(int b, int e)
 ```
 
 Note that each time around the loop, `result` is b<sup>i</sup>, so when the test fails and i is equal to e, then `result` must be b<sup>e</sup>.
+
+We also see here the sequencing of statements, `{ s1 s2 ... sk }`, enclosed in curly braces.  First, the body of the function itself consists of four statements (two variable declarations, a while loop, and a return statements) and the body of the while loop consists of two statements, both of which are assignment statements.  We call such a sequence of statements a *block*.
+
+An important concept in programming languages is that of *variable scope*.  In C0, variables have so-called *lexical scope*, which means that variables can be used only after they have been declared, and only in the block that they are declared in.  Similarly, variables denoting functions parameters (here: b and e) can only be used inside this function.  Both are examples of *local variables*.  C0 does not have global variables, which are the source of many programming errors, but you might encounter such variables in C.
+
+<a name="libraries">
+## Libraries
+</a>
+
+C0 uses a few predefined libraries that supply some standard functions.  The most commonly used ones are `conio` for input/ouput and `string` for string manipulation.  We import a library lib with `#use <lib>` at the top of a file.  The following example function `expprint(int b, int e)` prints the powers b<sup>0</sup>, b<sup>1</sup>, ..., b<sup>e-1</sup>, each on a separate line.
+
+```c
+#use <conio>
+
+int expprint(int b, int e)
+//@requires e >= 0;                                                                                  
+{
+  int result = 1;
+  int i = 0;
+  while (i < e) {
+    printint(result); print("\n");
+    result = result * b;
+    i = i+1;
+  }
+  return result;
+}
+```
+
+Here, `print("\n")` prints the newline character `\n` (the only character in the string `"\n"`) which finishes the currently line.  It is an idiosyncrasy of C-like languages that printing may not actually show anything at the terminal until the program outputs a newline character (other characters may be held in a so-called output buffer), so you should make sure to output newlines as necessary, especially when debugging your code.
+
+Here is a sample run of this function in *coin*.
+
+```
+% coin expprint.c0
+Coin 0.2.6 "Penny" (r2087, Fri May 27 12:10:21 EDT 2011)
+Type `#help' for help or `#quit' to exit.
+--> expprint(-2,3);
+1
+-2
+4
+-8 (int)
+--> 
+```
+
+The line `-8 (int)` is the value of the expression, tagged with its type; the preceding three lines are the output from the print statements in the function.
