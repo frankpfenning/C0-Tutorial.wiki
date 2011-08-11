@@ -56,14 +56,72 @@ Two's complement representation has many remarkable properties.  Several importa
 ## Arithmetic Operators
 </a>
 
-The arithmetic operators of C0 are
+The arithmetic operators of C0 are:
+
 <table>
-<tr><td>`-e`</td><td>unary minus</td></tr>
+<tr><td><code>-e</code></td><td>unary minus</td></tr>
 <tr><td colspan=2></td></tr>
-<tr><td>`e1 * e2`</td><td>multiplication</td></tr>
-<tr><td>`e1 / e2`</td><td>integer division</td></tr>
-<tr><td>`e1 % e2`</td><td>integer modulus</td></tr>
+<tr><td><code>e1 * e2</code></td><td>multiplication</td></tr>
+<tr><td><code>e1 / e2</code></td><td>integer division</td></tr>
+<tr><td><code>e1 % e2</code></td><td>integer modulus</td></tr>
 <tr><td colspan=2></td></tr>
-<tr><td>`e1 + e2`</td><td>addition</td></tr>
-<tr><td>`e1 - e2`</td><td>subtraction</td></tr>
+<tr><td><code>e1 + e2</code></td><td>addition</td></tr>
+<tr><td><code>e1 - e2</code></td><td>subtraction</td></tr>
 </table>
+
+The operators grouped together (first `*`, `/`, `%` and second `+`, `-) have the same precedence and are disambiguated from left to right.  For example, `a+b/c*d` is parsed as `a+((b/c)*d)`.  If the precedence of the operators is not obvious, it is good style to write explicit parenthesis to make code more readable and prevent misinterpretations.  A good way to write the expression above would be `a + (b/c)*d`.
+
+Addition, subtraction, multiplication, and negation are the standard operations from [modular arithmetic](#modular arithmetic); the integer division (`/`) and modulus (`%`) are a little trickier and explained next.
+
+<a name="integer-division-and-modulus">
+## Integer Division and Modulus
+</a>
+
+Since C0 does not have rational numbers or real numbers in floating point format, division `e1 / e2` is *integer division*.  In order to return an integer it rounds its result toward 0.  For example:
+
+```
+% coin
+Coin 0.2.6 "Penny" (r2087, Fri May 27 12:10:21 EDT 2011)
+Type `#help' for help or `#quit' to exit.
+--> 3 / 2;
+1 (int)
+--> 5 / 2;
+2 (int)
+--> 7 / 8;
+0 (int)
+--> 
+```
+
+For negative numbers, we follow the same rule rounding toward 0, which means that (-a)/b = -(a/b).
+
+```
+--> -1/2;
+0 (int)
+--> -7/8;
+0 (int)
+--> -7/3;
+-2 (int)
+--> 
+```
+
+Now the modulus `e1 % e2` is defined by the property
+<blockquote>
+  a = (a/b)*b + a%b
+</blockquote>
+Rounding negative results towards 0 actually increases their value, so `a % b` must be negative to compensate for that in some cases.  Consider that 1/7 = -1/7 = 1/-7 = -1/-7 = 0, so for the equation above we need:
+
+```
+--> 1%7;
+1 (int)
+--> -1%7;
+-1 (int)
+--> 1%-7;
+1 (int)
+--> -1%-7;
+-1 (int)
+--> 
+```
+
+Another special consideration introduced by division and modulus is *arithmetic overflow*.  Because we are performing modular arithmetic, addition, subtraction, multiplication, or negation do not introduce any possibility of overflow.  However, if we divide the minimal integer (-2<sup>31</sup>) by -1, the result exceeds the maximal integer (2<sup>31</sup>-1) we obtain an overflow (even though it might be reasonable to just return -1 * (-2<sup>31</sup>) = -2<sup>31</sup> (mod 2<sup>32</sup>)).  An overflow is also signaled for -2<sup>31</sup> % -1, for consistency.
+
+The effect of an arithmetic overflow (**only the two special cases mentioned in the preceding paragraph!**) is to terminate the execution of the current program immediately and print a short message indicating that an overflow occurred (for more exceptions that might occur, see [[exceptions]]).
