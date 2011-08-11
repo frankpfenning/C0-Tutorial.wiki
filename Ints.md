@@ -22,3 +22,26 @@ The elegant answer to the question how the processor performs arithmetic given a
 ## Two's Complement Representation
 </a>
 
+Assume we have the natural numbers 0, 1, 2, ....  Then -a is *the* number b such that a + b = 0.  What happens when we apply this idea to modular arithmetic?  Let's consider the case of m = 16.  What would be -1?  It would be the number b such that 1 + b = 0 (mod 16).  Perhaps surprisingly such a number exists, namely 15.  So -1 = 15 (mod 16).  That make sense, since we can always add or subtract 16 from any number and get the same number modulo 16.  What's -2?  Following the same reasoning, we have -2 = 14 (mod 16) since 2 + 14 = 0 (mod 16).  So we don't have to invent the negative numbers; they already exist in modular arithmetic!
+
+Taking things a little further, what is -15?  Since 15 + 1 = 0 (mod 16) we see that -15 = 1 (mod 16).  We are looking at a table like this, where the number is each row are equal modulo 16.
+<table>
+<tr><td>...</td><td>-16</td><td><b>0</b></td><td>16</td><td>...</td></tr>
+<tr><td>...</td><td>-15</td><td><b>1</b></td><td>17</td><td>...</td></tr>
+<tr><td>...</td><td>-14</td><td><b>2</b></td><td>18</td><td>...</td></tr>
+<tr><td>...</td><td>-13</td><td><b>3</b></td><td>19</td><td>...</td></tr>
+<tr><td>...</td><td>-12</td><td><b>4</b></td><td>20</td><td>...</td></tr>
+<tr><td>...</td><td>-11</td><td><b>5</b></td><td>21</td><td>...</td></tr>
+<tr><td>...</td><td>-10</td><td><b>6</b></td><td>22</td><td>...</td></tr>
+<tr><td>...</td><td>-9</td><td><b>7</b></td><td>23</td><td>...</td></tr>
+<tr><td>...</td><td><b>-8</b></td><td>8</td><td>24</td><td>...</td></tr>
+<tr><td>...</td><td><b>-7</b></td><td>9</td><td>25</td><td>...</td></tr>
+<tr><td>...</td><td><b>-6</b></td><td>10</td><td>26</td><td>...</td></tr>
+<tr><td>...</td><td><b>-5</b></td><td>11</td><td>27</td><td>...</td></tr>
+<tr><td>...</td><td><b>-4</b></td><td>12</td><td>28</td><td>...</td></tr>
+<tr><td>...</td><td><b>-3</b></td><td>13</td><td>29</td><td>...</td></tr>
+<tr><td>...</td><td><b>-2</b></td><td>14</td><td>30</td><td>...</td></tr>
+<tr><td>...</td><td><b>-1</b></td><td>15</td><td>31</td><td>...</td></tr>
+</table>
+Arithmetic modulo 16 corresponds to a fictional machine with word size 4, because 2<sup>4</sup> = 16.  On such a machine there are 16 different bit patterns, from `0000` to `1111`.  For each row in the table we have to decide which number we want it to represent.  The obvious choice would be to take the middle column, which gives us the integers 0, 1, ..., 15.  This is the so-called *unsigned* representation which is available in C but not in C0.  Another choice is to have an equal number of positive (including 0) and negative integers.  In that case we would have -8, -7, ..., -1, 0, 1, ..., 7.  This is the choice highlighted in bold in the table.  This is called the *two's complement representation*.
+
