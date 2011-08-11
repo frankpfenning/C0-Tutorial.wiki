@@ -45,3 +45,10 @@ Taking things a little further, what is -15?  Since 15 + 1 = 0 (mod 16) we see t
 </table>
 Arithmetic modulo 16 corresponds to a fictional machine with word size 4, because 2<sup>4</sup> = 16.  On such a machine there are 16 different bit patterns, from `0000` to `1111`.  For each row in the table we have to decide which number we want it to represent.  The obvious choice would be to take the middle column, which gives us the integers 0, 1, ..., 15.  This is the so-called *unsigned* representation which is available in C but not in C0.  Another choice is to have an equal number of positive (including 0) and negative integers.  In that case we would have -8, -7, ..., -1, 0, 1, ..., 7.  This is the choice highlighted in bold in the table.  This is called the *two's complement representation*.
 
+Two's complement representation has many remarkable properties.  Several important ones to remember:
+
+* The underlying arithmetic operations, such as addition and multiplication, are simply performed in modular arithmetic.  No sign bit or other information needs to be taken into account.
+* The range of numbers is from -2<sup>k-1</sup> to 2<sup>k-1</sup>-1 for a word size of k (and therefore a modulus of 2<sup>k</sup).
+* The most significant bit of the underlying binary representation is 1 for negative numbers, 0 for positive numbers (including 0).
+* We can compute -a by complementing each bit in the representation of a and then adding 1.
+
