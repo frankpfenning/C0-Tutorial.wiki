@@ -48,7 +48,7 @@ Arithmetic modulo 16 corresponds to a fictional machine with word size 4, becaus
 Two's complement representation has many remarkable properties.  Several important ones to remember:
 
 * The underlying arithmetic operations, such as addition and multiplication, are simply performed in modular arithmetic.  No sign bit or other information needs to be taken into account.
-* The range of numbers is from -2<sup>k-1</sup> to 2<sup>k-1</sup>-1 for a word size of k (and therefore a modulus of 2<sup>k</sup).
+* The range of numbers is from -2<sup>k-1</sup> to 2<sup>k-1</sup>-1 for a word size of k (and therefore a modulus of 2<sup>k</sup>).
 * The most significant bit of the underlying binary representation is 1 for negative numbers, 0 for positive numbers (including 0).
 * We can compute -a by complementing each bit in the representation of a and then adding 1.
 
