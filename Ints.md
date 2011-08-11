@@ -59,11 +59,11 @@ Two's complement representation has many remarkable properties.  Several importa
 The arithmetic operators of C0 are
 <table>
 <tr><td>-e</td><td>unary minus</td></tr>
-<hr />
+<tr colspan=2><hr /></tr>
 <tr><td>e1 * e2</td><td>multiplication</td></tr>
 <tr><td>e1 / e2</td><td>integer division</td></tr>
 <tr><td>e1 % e2</td><td>integer modulus</td></tr>
-<hr />
+<tr colspan=2><hr /></tr>
 <tr><td>e1 + e2</td><td>addition</td></tr>
 <tr><td>e1 - e2</td><td>subtraction</td></tr>
 </table>
