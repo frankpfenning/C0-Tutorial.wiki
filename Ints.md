@@ -1,4 +1,4 @@
-The type `int` is the only numeric type in C0.  We would like to think of it as the type of integers ..., -3, -2, -1, 0, 1, 2, 3, ... but this is not quite correct because its values only cover a fixed range, namely from -2<sup>31</sup> to 2<sup>31</sup>-1, inclusively.  To understand the reasons requires a brief detour to talk about the underlying machine model; to understand what this means for the usual arithmetic operations requires a brief detour to talk about modular arithmetic.
+The type `int` is the only numeric type in C0.  We would like to think of it as the type of integers ..., -3, -2, -1, 0, 1, 2, 3, ... but this is not quite correct because its values only cover a fixed range, namely from -2<sup>31</sup> to 2<sup>31</sup>-1, inclusively.  To understand the reasons requires a brief detour to talk about the underlying [machine model](#machine-model); to understand what this means for the usual arithmetic operations requires a brief detour to talk about [modular arithmetic](#modular-arithmetic) and [two's complement representation](#twos-complement-representation).  After this we discuss the [arithmetic operators](#arithmetic-operators) and [bit-level operators](#bit-level-operators).
 
 <a name="wiki-machine-model">
 ## Machine Model
@@ -52,3 +52,18 @@ Two's complement representation has many remarkable properties.  Several importa
 * The most significant bit of the underlying binary representation is 1 for negative numbers, 0 for positive numbers (including 0).
 * We can compute -a by complementing each bit in the representation of a and then adding 1.
 
+<a name="arithmetic-operators">
+## Arithmetic Operators
+</a>
+
+The arithmetic operators of C0 are
+<table>
+<tr><td>-e</td><td>unary minus</td></tr>
+<hr />
+<tr><td>e1 * e2</td><td>multiplication</td></tr>
+<tr><td>e1 / e2</td><td>integer division</td></tr>
+<tr><td>e1 % e2</td><td>integer modulus</td></tr>
+<hr />
+<tr><td>e1 + e2</td><td>addition</td></tr>
+<tr><td>e1 - e2</td><td>subtraction</td></tr>
+</table>
