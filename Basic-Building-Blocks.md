@@ -4,7 +4,7 @@ The basic building blocks of C0 program are [types](#types), [expressions](#expr
 ## Types
 </a>
 
-C0 has a very stringent type system. Every variable has a unique type, every function takes arguments of fixed types and returns a result of a fixed type, and (with one exception) every expression of the language has a unique type. This greatly aids reasoning about programs, one of the main purposes C0 was designed for.
+C0 has a very stringent type system. Every variable has a unique type, every function takes arguments of fixed types and returns a result of a fixed type, and (with one exception) every expression of the language has a unique type. This greatly aids writing correct programs and reasoning about them in a sound way, two of the main design goals of C0.
 
 The following are the basic types of C0:
 
@@ -31,7 +31,7 @@ Type `#help' for help or `#quit' to exit.
 --> 
 ```
 
-Here, the first line `% coin` starts up *coin* from a shell.  The expression we type is `3+5` which must be terminated by a semicolon '`;`', followed by enter or return.  *coin* responds with the value of the expression (here `8`) and gives its type in parentheses (there `int`).  It give a prompt `-->` to indicate that it can now accept another expression.  In the examples below, we will omit the invocation of *coin* from the shell and just start from the prompt.
+Here, the first line `% coin` starts up *coin* from a shell.  The expression we type is `3+5` which must be terminated by a semicolon '`;`', followed by enter or return.  *coin* responds with the value of the expression (here `8`) and gives its type in parentheses (here `int`).  It then prompts the user with `-->` to indicate that it can now accept another expression.  In the examples below, we will omit the invocation of *coin* from the shell and just start from the prompt.
 
 As a second example we write a boolean expression.
 
@@ -43,7 +43,7 @@ false (bool)
 
 ### Constants
 
-Most types have some built-in constants.  The value of these constants is the constant itself.  We show a few examples; more can be found under the discussion of the individual types.
+Most types have some built-in constants.  The value of a constant is the constant itself.  We show a few examples; more can be found under the discussion of the individual types.
 
 ```
 --> 42;
@@ -77,7 +77,7 @@ Besides constants and variables, expressions are constructed with *operators* an
 
 ### Function calls
 
-In addition to operators, C0 expressions can also call functions which are either defined in a predefined library or in a program.  A function called g is called as `g(e1,...,en)`, where `e1` through `en` are expressions and the function takes n arguments.
+In addition to operators, C0 expressions can also call functions which are either defined in a C0 library or in a program.  A function called g is called as `g(e1,...,en)`, where `e1` through `en` are expressions and the function takes n arguments.
 
 <a name="functions">
 ## Functions
@@ -149,9 +149,9 @@ int exp(int b, int e)
 
 We also see a *conditional statement*, `if (e) s1 else s2`.  This first evaluates e (which must be of type `bool`) and then either s1 (if e is `true`) or s2 (if e is `false`).  s1 and s2 are again statements; in the example, they are both return statements.
 
-Another example of a statement is a while loop, `while (e) s` which first tests e (which must be of type `bool`).  If e is `false` it exits, and s is not executed.  If e is true, it executes s once and then continues with the original while loop.
+Another example of a statement is a while loop, `while (e) s` which first tests e (which must be of type `bool`).  If e is `false` it exits, and s is not executed.  If e is true, it executes s once and then continues by testing e again.
 
-As an example, here is a version of the exponential function using a loop, which also uses variable declarations, variables assignments, and sequences of statements.
+As an example, here is a version of the exponential function using a loop, which also uses variable declarations, variable assignments, and sequences of statements.
 
 ```c
 /* file exploop.c0 */
@@ -161,8 +161,8 @@ int exploop(int b, int e)
   int result = 1;
   int i = 0;
   while (i < e) {
-      result = result * b;
-      i = i+1;
+    result = result * b;
+    i = i+1;
   }
   return result;
 }
@@ -172,7 +172,7 @@ Note that each time around the loop, `result` is b<sup>i</sup>, so when the test
 
 We also see here the sequencing of statements, `{ s1 s2 ... sk }`, enclosed in curly braces.  First, the body of the function itself consists of four statements (two variable declarations, a while loop, and a return statements) and the body of the while loop consists of two statements, both of which are assignment statements.  We call such a sequence of statements a *block*.
 
-An important concept in programming languages is that of *variable scope*.  In C0, variables have so-called *lexical scope*, which means that variables can be used only after they have been declared, and only in the block that they are declared in.  Similarly, variables denoting functions parameters (here: b and e) can only be used inside this function.  Both are examples of *local variables*.  C0 does not have global variables, which are the source of many programming errors, but you might encounter such variables in C.
+An important concept in programming languages is that of *variable scope*.  In C0, variables have so-called *lexical scope*, which means that variables can be used only after they have been declared, and only in the block that they are declared in.  Similarly, variables denoting functions parameters (here: b and e) can only be used inside this function.  Both are examples of *local variables*.  Variables declared in different functions never have anything to do with each other, because C0 does not have so-called *global* variables.
 
 <a name="libraries">
 ## Libraries
@@ -197,7 +197,7 @@ int expprint(int b, int e)
 }
 ```
 
-Here, `print("\n")` prints the newline character `\n` (the only character in the string `"\n"`) which finishes the currently line.  It is an idiosyncrasy of C-like languages that printing may not actually show anything at the terminal until the program outputs a newline character (other characters may be held in a so-called output buffer), so you should make sure to output newlines as necessary, especially when debugging your code.
+Here, `print("\n")` prints the newline character `\n` (the only character in the string `"\n"`) which finishes the current line of output.  It is an idiosyncrasy of C-like languages that printing may not actually show anything at the terminal until the program outputs a newline character (other characters may be held in a so-called output buffer), so you should make sure to output newlines as necessary, especially when debugging your code.
 
 Here is a sample run of this function in *coin*.
 
