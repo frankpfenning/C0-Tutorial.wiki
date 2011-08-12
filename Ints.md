@@ -1,4 +1,4 @@
-The type `int` is the only numeric type in C0.  We would like to think of it as the type of integers ..., -3, -2, -1, 0, 1, 2, 3, ... but this is not quite correct because its values only cover a fixed range, namely from -2<sup>31</sup> to 2<sup>31</sup>-1, inclusively.  To understand the reasons requires a brief detour to talk about the underlying [machine model](#machine-model); to understand what this means for the usual arithmetic operations requires a brief detour to talk about [modular arithmetic](#modular-arithmetic) and [two's complement representation](#twos-complement-representation).  After this we discuss the [arithmetic operators](#arithmetic-operators) and [bit-level operators](#bit-level-operators).
+The type `int` is the only numeric type in C0.  We would like to think of it as the type of integers ..., -3, -2, -1, 0, 1, 2, 3, ... but this is not quite correct because its values only cover a fixed range, namely from -2<sup>31</sup> to 2<sup>31</sup>-1, inclusively.  To understand the reasons requires a brief detour to talk about the underlying [machine model](#machine-model); to understand what this means for the usual arithmetic operations requires a brief detour to talk about [modular arithmetic](#modular-arithmetic) and [two's complement representation](#twos-complement-representation).  After this we discuss the [arithmetic operators](#arithmetic-operators), [bit-level operators](#bit-level-operators), and [shift operators](#shift-operators).
 
 <a name="wiki-machine-model">
 ## Machine Model
@@ -172,4 +172,8 @@ There are several operators on values of type `int` that are better understood b
 </td>
 </tr>
 </table>
+
+<a name="wiki-shift-operators">
+## Shift Operators
+</a>
 
