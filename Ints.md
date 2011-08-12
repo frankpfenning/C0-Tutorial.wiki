@@ -79,11 +79,11 @@ Since C0 does not have rational numbers or real numbers in floating point format
 % coin
 Coin 0.2.6 "Penny" (r2087, Fri May 27 12:10:21 EDT 2011)
 Type `#help' for help or `#quit' to exit.
---> 3 / 2;
+--> 3/2;
 1 (int)
---> 5 / 2;
+--> 5/2;
 2 (int)
---> 7 / 8;
+--> 7/8;
 0 (int)
 --> 
 ```
@@ -126,10 +126,29 @@ The effect of an arithmetic overflow (**only the two special cases mentioned in 
 ## Comparison Operators
 </a>
 
-Besides the [arithmetic operators](#arithmetic-operators) that take integers to integers, we also have comparison operators that take integers to booleans.  Some of these are *overloaded* 
+Besides the [arithmetic operators](#arithmetic-operators) that take integers to integers, we also have comparison operators that take integers to booleans.  Some of these are *overloaded* in that they also apply at other types.  They are summarized in the table below.
+
+<table>
+<tr><td><code>e1 < e2</code></td><td>less than</td></tr>
+<tr><td><code>e1 <= e2</code></td><td>less or equal</td></tr>
+<tr><td><code>e1 >= e2</code></td><td>greater or equal</td></tr>
+<tr><td><code>e1 > e2</code></td><td>greater than</td></tr>
+<tr><td colspan=2></td></tr>
+<tr><td><code>e1 == e2</code></td><td>equal</td></tr>
+<tr><td><code>e1 != e2</code></td><td>not equal</td></tr>
+</table>
+
+The comparisons are based on the two's complement representation of 32-bit integers, so some "natural" laws regarding comparisons may not be satisfied.  For example, it is *not* always the case that a+1 > a, because adding 1 to the maximal integer yields the minimal integer.
 
 <a name="wiki-bit-level-operators">
 ## Bit-Level Operators
 </a>
 
-There are several operators on values of type `int` that are better understood by looking at the bit patterns of the underlying 32-bit words rather than thinking of them are representing integers in two's complement representation.  We call these *bit-level operators*.
+There are several operators on values of type `int` that are better understood by looking at the bit patterns of the underlying 32-bit words rather than thinking of them are representing integers in two's complement representation.  We call these *bit-level operators*.  They are based on one-bit operations that are applied simultaneously to all 32 bits of a value of type `int`.  These one bit operators are bit-wise and (`&`), bit-wise exclusive-or (`^`), and bit-wise or (`|`).  They are defined by the following tables.
+
+<table>
+<tr><td><code>&</code></td><td>0</td><td>1</td></tr>
+<tr><td><code>0</code></td><td>0</td><td>0</td></tr>
+<tr><td><code>1</code></td><td>0</td><td>1</td></tr>
+</table>
+
