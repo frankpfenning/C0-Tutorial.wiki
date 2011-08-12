@@ -144,7 +144,7 @@ The comparisons are based on the two's complement representation of 32-bit integ
 ## Bit-Level Operators
 </a>
 
-There are several operators on values of type `int` that are better understood by looking at the bit patterns of the underlying 32-bit words rather than thinking of them are representing integers in two's complement representation.  We call these *bit-level operators*.  They are based on one-bit operations that are applied simultaneously to all 32 bits of a value of type `int`.  These one bit operators are bit-wise and (`&`), bit-wise exclusive-or (`^`), and bit-wise or (`|`).  They are defined by the following tables.
+There are several operators on values of type `int` that are better understood by looking at the bit patterns of the underlying 32-bit words rather than thinking of them are representing integers in two's complement representation.  We call these *bit-level operators*.  They are based on one-bit operations that are applied simultaneously to all 32 bits of a value of type `int`.  These one bit operators are bit-wise negation (`~`), and the binary operators bit-wise and (`&`), bit-wise exclusive-or (`^`), and bit-wise or (`|`).  Negation simply replaces 0 by 1 and vice versa.  The binary operators are defined by the following tables.
 
 <table>
 <tr><td>and</td><td>exclusive or</td><td>or</td></tr>
@@ -173,7 +173,10 @@ There are several operators on values of type `int` that are better understood b
 </tr>
 </table>
 
+Negation (`~`) has highest precedence, followed by and (`&`), then exclusive-or (`^`), then or (`|`).  However, it is good style not to rely on operator precedence for binary operators but explicitly use parentheses to disambiguate bit-level operators to make the code easier to read and understand.
+
 <a name="wiki-shift-operators">
 ## Shift Operators
 </a>
 
+Shift operators are operators on values of type `int` that have some characteristics of arithmetic operators and some of bit-level operators.  The left shift ('w << k') shifts each bit in the representation of w to the left by k positions.  On the right, it adds zeroes.
