@@ -147,8 +147,28 @@ The comparisons are based on the two's complement representation of 32-bit integ
 There are several operators on values of type `int` that are better understood by looking at the bit patterns of the underlying 32-bit words rather than thinking of them are representing integers in two's complement representation.  We call these *bit-level operators*.  They are based on one-bit operations that are applied simultaneously to all 32 bits of a value of type `int`.  These one bit operators are bit-wise and (`&`), bit-wise exclusive-or (`^`), and bit-wise or (`|`).  They are defined by the following tables.
 
 <table>
+<tr>
+<td>
+<table>
 <tr><td><code>&</code></td><td>0</td><td>1</td></tr>
-<tr><td><code>0</code></td><td>0</td><td>0</td></tr>
-<tr><td><code>1</code></td><td>0</td><td>1</td></tr>
+<tr><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>1</td></tr>
+</table>
+</td>
+<td>
+<table>
+<tr><td><code>^</code></td><td>0</td><td>1</td></tr>
+<tr><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>1</td><td>1</td><td>0</td></tr>
+</table>
+</td>
+<td>
+<table>
+<tr><td><code>|</code></td><td>0</td><td>1</td></tr>
+<tr><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>1</td><td>1</td><td>1</td></tr>
+</table>
+</td>
+</tr>
 </table>
 
