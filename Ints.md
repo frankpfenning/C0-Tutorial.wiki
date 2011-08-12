@@ -101,9 +101,9 @@ For negative numbers, we follow the same rule rounding toward 0, which means tha
 ```
 
 Now the modulus `e1 % e2` is defined by the property
-<blockquote>
+
   a = (a/b)*b + a%b
-</blockquote>
+
 Rounding negative results towards 0 actually increases their value, so `a % b` must be negative to compensate for that in some cases.  Consider that 1/7 = -1/7 = 1/-7 = -1/-7 = 0, so for the equation above we need:
 
 ```
@@ -126,7 +126,7 @@ The effect of an arithmetic overflow (**only the two special cases mentioned in 
 ### Aside: testing if a number is odd
 </a>
 
-> The laws regarding integer division and modulus means that we cannot reliable test if a number a is odd by checking `a % 2 == 1`.  Why not?  Give the corrected version.
+> The laws regarding integer division and modulus means that we cannot reliable test if a number a is odd by checking `a % 2 == 1`.  Why not?  Give three simple and correct versions.
 
 <a name="wiki-comparison-operators">
 ## Comparison Operators
@@ -185,4 +185,39 @@ Negation (`~`) has highest precedence, followed by and (`&`), then exclusive-or 
 ## Shift Operators
 </a>
 
-Shift operators are operators on values of type `int` that have some characteristics of arithmetic operators and some of bit-level operators.  The left shift ('w << k') shifts each bit in the representation of w to the left by k positions.  On the right, it adds zeroes.
+Shift operators are operators on values of type `int` that have some characteristics of arithmetic operators and some of bit-level operators.  The left shift (`w << k`) shifts each bit in the representation of w to the left by k positions.  On the right, it adds zeroes.  To see what this means, we need to know that the bits of an integer are displayed with the least significant on the left and the most significant on the right.
+
+<table>
+<tr><th>b<sub>31</sub></th><th>b<sub>30</sub></th><th>...</th><th>b<sub>0</sub></th></tr>
+</table>
+
+Here, bit 31 is also referred to as the *sign bit*, because the number is negative if b<sub>31</sub> = 1.  Modulo 2<sup>32</sup>, would be b<sub>31</sub>*2<sup>31</sup> + b<sub>30</sub>*2<sup>30</sup> + ... + b<sub>0</sub>*2<sup>0</sup>.  Then we have to subtrace 2<sup>32</sup> if the sign bit b<sub>31</sub> is 1 in order to get the correct negative number.
+
+Shifting to the left by one position multiplies the value of each bit by 2, so it corresponds to a multiplication by 2, modulo 2<sup>32</sup>.  Shifting to the left by k therefore multiplies k times by 2 (which is the same as multiplying by 2<sup>k</sup>).  This provides a convenient shorthand for writing powers of 2.  For example, `1 << 20` is 2<sup>20</sup>.
+
+The right shift (`w >> k`) shift each bit in the representation of w to the right by k positions.  Shifting to the right by one position decreases the value of each bit by 2, so it corresponds to a division by 2, modulo 2<sup>32</sup>.  Since we drop the rightmost (= least significant) bit, this truncates the result.  If a is positive, then a >> 1 = a / 2 since both round towards zero.
+
+But what do we do with the most significant bit after the right shift?  We could fill in zeroes, which would mean the result is always positive.  If we fill in ones, then the result is always negative.  If we want to preserve the sign of the number, we can keep the most significant bit whatever it was before the shift.  This is called an *arithmetic right shift* because it corresponds to a division by 2 for both positive and negative numbers.  However, unlike integer division it always rounds down (towards -&infinity;) as can be seen from the case for -1.  So even arithmetic right shift is not quite like division by zero.
+
+The following experiments confirm this.
+
+```
+% coin
+Coin 0.2.6 "Penny" (r2087, Fri May 27 12:10:21 EDT 2011)
+Type `#help' for help or `#quit' to exit.
+--> 13 << 1;
+26 (int)
+--> -3 << 1;
+-6 (int)
+--> 25 >> 1;
+12 (int)
+--> -25 >> 1;
+-13 (int)
+--> -25 / 2;
+-12 (int)
+--> 
+```
+
+From the definition, we can see that shifting `w << k` or `w >> k` is meaningful when 0 &leq; k < 32.  One could simply continue to shift even for larger k so that, for example, `w << 33` would always be equal to 0.  Most processors, however, will interpret the shift quantity as one between 0 and the word size, 32 in the case of the word size adopted for C0.  They do this by *masking* all bits but the lower 5, since 2<sup>5</sup> = 32.  We can write this masking expression as `k & 31`, since 31 has a 1 in the lowest five bits and 0 everywhere else.  So when we write `w << k` or `w >> k`, w is really shifted by k & 31 bits.  If k is positive, this is the same as k % 32.
+
+Even though the result is well-defined, one should never shift by any quantity not between 0 and 31, because it is most likely a mistake.
