@@ -1,0 +1,18 @@
+Characters are a type to represent components of strings.  C0 uses the ancient ASCII encoding of characters, which means there are 128 difference characters (0 through 127).  We can mention characters directly in the program, using the syntax `\`c\``, where `c` is a printable ASCII character or a so-called *escape sequence*.  The usual printable ASCII characters are
+
+<code> !"#$%&'()*+,-./0123456789";<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ`abcdefghijklmnopqrstuvwxyz{|}~</code>
+
+where the first character is a space.  The only escape sequences you will ordinarily use are `\n` (for newline), `\t' (for horizontal tab), and `\"` (to include a doublequote in a string).  Here is the complete list, for reference:
+<table>
+<tr><th>esc seq</th><th>char code</th><th>hex value</th><th>meaning</th></tr>
+<tr><td><code>\0</code></td><td>NUL</td><td>0x00</td><td>nul, end-of-string</td></tr>
+<tr><td><code>\a</code></td><td>BEL</td><td>0x07</td><td>bell (alert)</td></tr>
+<tr><td><code>\b</code></td><td>BS</td><td>0x08</td><td>backspace</td></tr>
+<tr><td><code>\t</code></td><td>TAB</td><td>0x09</td><td>horizontal tab</td></tr>
+<tr><td><code>\n</code></td><td>LF</td><td>0x0A</td><td>line feed (newline)</td></tr>
+<tr><td><code>\v</code></td><td>VT</td><td>0x0B</td><td>vertical tab</td></tr>
+<tr><td><code>\f</code></td><td>FF</td><td>0x0C</td><td>form feed (newpage)</td></tr>
+<tr><td><code>\r</code></td><td>CR</td><td>0x0D</td><td>return</td></tr>
+<tr><td><code>\'</code></td><td>'</td><td></td><td>single quote</td></tr>
+<tr><td><code>\"</code></td><td>"</td><td></td><td>double quote</td></tr>
+</table>
