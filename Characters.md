@@ -2,10 +2,35 @@ Characters are a type to represent components of strings.  C0 uses the ancient A
 
 <code>&nbsp;!"#$%&amp;'()*+,-./0123456789:;&lt;=&gt;?@ABCDEFGHIJKLMNOPQRSTUVWXYZ`abcdefghijklmnopqrstuvwxyz{|}~</code>
 
-where the first character is a space.  The only escape sequences you will ordinarily use are <code>\n</code> (for newline), <code>\"</code> (to include a doublequote in a string), and perhaps <code>\t</code> for a horizontal tab to align output.  Here is the complete list, for reference:
+where the first character is a space.  The only escape sequences you will ordinarily use are <code>\n</code> (for newline), <code>\"</code> (to include a doublequote in a string), and perhaps <code>\t</code> for a horizontal tab to align output.  Even though in the program text these look like two characters, they actually just represent a single character internally.  The complete list of [escape sequences](#escape-sequences) is shown at the end of this page.
+
+The character <code>`\0`</code> (NUL) has a somewhat special status with respect to strings.  It cannot be used inside strings because it is considered and end-of-string character.  This is a C legacy we preserved because it does not affect typical C0 programs.  For further discussion, see [[strings]].
+
+Characters can be compared directly for equality (`==`, `!=`) and inequality (`<`, `<=`, `>=`, `>`), using their lexicographic ordering, which is the same as the numeric ordering using their ASCII code.
+
+<a name="wiki-library-functions">
+## Library functions
+</a>
+
+We can convert between ASCII codes and integers using the pair of functions
+
+```c
+int char_ord(char c)
+//@ensures 0 <= \result && \result < 128;
+  ;
+char char_chr(int n)
+//@requires 0 <= n && n < 128;
+  ;
+```
+
+
+<a name="wiki-escape-sequences">
+## Escape sequences
+</a>
+
 <table>
 <tr><th>esc seq</th><th>char code</th><th>hex value</th><th>meaning</th></tr>
-<tr><td><code>\0</code></td><td>NUL</td><td>0x00</td><td>nul, end-of-string</td></tr>
+<tr><td><code>\0</code></td><td>NUL</td><td>0x00</td><td>end-of-string</td></tr>
 <tr><td><code>\a</code></td><td>BEL</td><td>0x07</td><td>bell (alert)</td></tr>
 <tr><td><code>\b</code></td><td>BS</td><td>0x08</td><td>backspace</td></tr>
 <tr><td><code>\t</code></td><td>TAB</td><td>0x09</td><td>horizontal tab</td></tr>
@@ -16,3 +41,5 @@ where the first character is a space.  The only escape sequences you will ordina
 <tr><td><code>\'</code></td><td>'</td><td></td><td>single quote</td></tr>
 <tr><td><code>\"</code></td><td>"</td><td></td><td>double quote</td></tr>
 </table>
+
+
