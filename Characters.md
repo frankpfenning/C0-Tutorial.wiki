@@ -1,6 +1,6 @@
-Characters are a type to represent components of strings.  C0 uses the ancient ASCII encoding of characters, which means there are 128 difference characters (0 through 127).  We can mention characters directly in the program, using the syntax `\`c\``, where `c` is a printable ASCII character or a so-called *escape sequence*.  The usual printable ASCII characters are
+Characters are a type to represent components of strings.  C0 uses the ancient ASCII encoding of characters, which means there are 128 difference characters (0 through 127).  We can mention characters directly in the program, using the syntax <code>`c`</code>, where `c` is a printable ASCII character or a so-called *escape sequence*.  The usual printable ASCII characters are
 
-<code> !"#$%&'()*+,-./0123456789";<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ`abcdefghijklmnopqrstuvwxyz{|}~</code>
+<code>&nbsp;!"#$%&'()*+,-./0123456789";<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ`abcdefghijklmnopqrstuvwxyz{|}~</code>
 
 where the first character is a space.  The only escape sequences you will ordinarily use are `\n` (for newline), `\t' (for horizontal tab), and `\"` (to include a doublequote in a string).  Here is the complete list, for reference:
 <table>
