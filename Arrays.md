@@ -1,0 +1,113 @@
+We write `t[]` for the type of arrays with elements of type t.  Note that t is arbitrary: we can have an array of integers (`int[]`), and array of booleans (`bool[]`) or an array of arrays of characters (`char[][]`).  This syntax for the type of arrays is like Java, but is a minor departure from C; see [C arrays](#c-arrays) for more information.
+
+Arrays are of a fixed size, and they must be explicitly allocated using the expression `alloc_array(t, n)`.  Here t is the type of the array elements, and n is their number.  Let's try in coin:
+
+```c
+% coin
+Coin 0.2.6 "Penny" (r2087, Fri May 27 12:10:21 EDT 2011)
+Type `#help' for help or `#quit' to exit.
+--> int[] A = alloc_array(int, 10);
+A is 0xECE2FFF0 (int[] with 10 elements)
+--> 
+```
+
+The result may be surprising: A is an array of integers with 10 elements (obvious), but what does it mean to say
+
+```
+A is 0xECE2FFF0
+```
+
+?  As we discussed in the section on [[integers]], variables can only hold values of a fixed size, the *word size* of the machine.  An array of 10 integers would be 10 times this size, so we cannot hold it directly in the variable A.  Instead, the variable A holds the *address* in memory where the actual array elements are stored.  In this case, the address happens to be `0xECE2FFF0`, but their is no guarantee that the next time you run *coin* you will get the same address.  Fortunately, this is okay because you cannot actually ever do anything directly with this address as a number.  Instead we access the array elements using the syntax `A[i]` where 0 &leq; i < n, where n is the length of the array.  We say that arrays are *0-based* because elements are numbered starting at 0.  For example:
+
+```
+--> A[0];
+0 (int)
+--> A[1];
+0 (int)
+--> A[2];
+0 (int)
+--> A[10];
+Error: accessing element 10 in 10-element array
+Last position: <stdio>:1.1-1.5
+--> A[-1];
+Error: accessing element -1 in 10-element array
+Last position: <stdio>:1.1-1.5
+--> 
+```
+
+We notice that after allocating the array, all elements appear to be 0.  This is guaranteed by the implementation, which initializes all array elements to a default value which depends on the type.  The default value of type `int` is 0.  We also observe that trying to access an array element not in the specified range will lead to an error.  In this example, the valid accesses are A[0], A[1], ..., A[9] (which comes to 10 elements); everything else is illegal.  
+
+How do we change an element of an array?  We can use it on the left-hand size of an assignment.  We can set `A[i] = e` as long as e is an expression of the right type for an array element.  For example:
+
+```
+A[0] = 0; A[1] = 1; A[2] = 2;
+A[0] is 0 (int)
+A[1] is 1 (int)
+A[2] is 2 (int)
+```
+
+Recall that an assignment (like `A[0] = 0;`) is a statement and as such has an effect, but no value.  *coin* will print back the effect of the assignment.  Here we have given three statements together, so all three effects are shown.  Again, exceeding the array bounds will result in an error message and the program aborts.
+
+```
+--> A[10] = 10;
+Error: accessing element 10 in 10-element array
+Last position: <stdio>:1.1-1.11
+--> 
+```
+
+<a name="for-loops">
+## For Loops to Traverse Arrays
+</a>
+
+A common pattern of access and traversal of arrays is for-loops, where the index i is counted up from 0 to the length of the array.  To continue the example above, we can assign i to the ith element of the array as follows:
+
+```
+--> for (int i = 0; i < 10; i++)
+... A[i] = i;
+--> A[7];
+7 (int)
+--> 
+```
+
+Characteristically, the exit condition of the loop test `i < n` where i is the array index and n is the length of the array.
+
+After we type in the first line (the header of the for-loop), *coin* responds with the prompt `...` instead of `-->`.  This indicates that the expression or statement it has parsed so far is incomplete.  We complete it by supplying the body of the loop, the assignment `A[i] = i;`.  Note that no assignment effect is printed.  This is because the assignment is part of a loop.  In general, *coin* will only print effects of top-level statements such as assignments, because when a complicated program is executed, a huge number of effects could be taking place.
+
+<a name="loop-invariants">
+## Loop Invariants
+</a>
+
+When we use loops to traverse arrays, we need to make sure that all the array accesses are in bounds.  In many cases this is evident, but in can be tricky in particular if we have two-dimensional data (for example, images).  As an aid to this reasoning, we state an explicit [loop invariant](loop-invariants) which expresses what will be true on every iteration of the loop.
+
+The following example functions computes an array of the first n Fibonacci numbers, starting to count from 0.  It uses the recurrence:
+* f<sub>0</sub> = 0
+* f<sub>1</sub> = 1
+* f<sub>n+2</sub> = f<sub>n+1</sub> + f<sub>n</sub> (for n &geq; 2)
+
+```c
+/* file fib.c0 */
+#use <conio>
+
+int[] fib(int n)
+//@requires n >= 0;                                                                                                              
+//@ensures \length(\result) == n;                                                                                                
+{
+  int[]	F = alloc_array(int, n);
+  if (n	> 0) F[0] = 0;
+  if (n	> 1) F[1] = 1;
+  for (int i = 2; i < n; i++)
+    //@loop_invariant 2 <= i && i <= n;                                                                                           
+    F[i] = F[i-1] + F[i-2];
+  return F;
+}
+```
+
+<a name="aliasing">
+## Aliasing
+</a>
+
+
+
+If we are using integers, booleans, characters and string constants, all runtime values during the execution of a program are held in variables or on the stack.  Arrays are the prototypical built-in data structure whose values must be held in explicitly allocated memory.  Arrays must be allocated with a fixed size, and all elements of the array will be initialized to some default value, depending on the type of the element.
+
+Arrays holding values of type t are allocated with `alloc_array(t, n)` where n is the number of elements of the array.
