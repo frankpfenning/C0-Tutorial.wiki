@@ -17,7 +17,7 @@ The result may be surprising: A is an array of integers with 10 elements (obviou
 A is 0xECE2FFF0
 ```
 
-?  As we discussed in the section on [[integers]], variables can only hold values of a fixed size, the *word size* of the machine.  An array of 10 integers would be 10 times this size, so we cannot hold it directly in the variable A.  Instead, the variable A holds the *address* in memory where the actual array elements are stored.  In this case, the address happens to be `0xECE2FFF0`, but their is no guarantee that the next time you run *coin* you will get the same address.  Fortunately, this is okay because you cannot actually ever do anything directly with this address as a number.  Instead we access the array elements using the syntax `A[i]` where 0 &leq; i < n, where n is the length of the array.  We say that arrays are *0-based* because elements are numbered starting at 0.  For example:
+?  As we discussed in the section on [[integers]], variables can only hold values of a fixed size, the *word size* of the machine.  An array of 10 integers would be 10 times this size, so we cannot hold it directly in the variable A.  Instead, the variable A holds the *address* in memory where the actual array elements are stored.  In this case, the address happens to be `0xECE2FFF0`, but their is no guarantee that the next time you run *coin* you will get the same address.  Fortunately, this is okay because you cannot actually ever do anything directly with this address as a number.  Instead we access the array elements using the syntax `A[i]` where 0 &le; i < n, where n is the length of the array.  We say that arrays are *0-based* because elements are numbered starting at 0.  For example:
 
 ```
 --> A[0];
@@ -82,7 +82,7 @@ When we use loops to traverse arrays, we need to make sure that all the array ac
 The following example functions computes an array of the first n Fibonacci numbers, starting to count from 0.  It uses the recurrence:
 * f<sub>0</sub> = 0
 * f<sub>1</sub> = 1
-* f<sub>n+2</sub> = f<sub>n+1</sub> + f<sub>n</sub> (for n &geq; 2)
+* f<sub>n+2</sub> = f<sub>n+1</sub> + f<sub>n</sub> (for n &ge; 2)
 
 ```c
 /* file fib.c0 */
@@ -103,13 +103,13 @@ int[] fib(int n)
 ```
 
 The loop invariant states a property that must be true *just before the exit condition is tested*.  Clearly, i is incremented each time around the loop (with the step statement `i++` which is the same as `i = i+1`), so i will always be greater or equal to 2.  More precisely:
-* When we enter the loop the first time, i = 2 so i &geq 2.
-* Assume that i &geq 2 (the loop invariant) when we enter the loop, we have to show it still holds after we traverse the loop body once.  We obtain the next value of the loop by executing `i = i+1` so the new value of i (written i\`, read "i prime") will only be bigger, so it must still be greater of equalt to 2.
+* When we enter the loop the first time, i = 2 so i &ge; 2.
+* Assume that i &ge; 2 (the loop invariant) when we enter the loop, we have to show it still holds after we traverse the loop body once.  We obtain the next value of the loop by executing `i = i+1` so the new value of i (written i\`, read "i prime") will only be bigger, so it must still be greater of equalt to 2.
 
 Now let's verify that all array accesses are guaranteed to be in bounds.
 * In line 0, we assign to F[0].  If the length of the array F (which is n) were 0, this would be out of bounds.  But we check that n > 0 so that the assignment only takes place if there is at least one element in the array, labeled F[0].
 * Similarly, in line 1 we access F[1], but this is okay because we only access it if n > 1.
-* In line 2, we access F[i], F[i-1] and F[i-2].  By the loop invariant we know that i, i-1, and i-2 are all greater or equal to 0, because i &geq 2.  Since we only enter the loop body if i < n, and n is the length of array, we also know that i is less than the length of the array (and so are i-1 and i-2 because they are only smaller).  So all three access must always be in bounds.
+* In line 2, we access F[i], F[i-1] and F[i-2].  By the loop invariant we know that i, i-1, and i-2 are all greater or equal to 0, because i &ge; 2.  Since we only enter the loop body if i < n, and n is the length of array, we also know that i is less than the length of the array (and so are i-1 and i-2 because they are only smaller).  So all three access must always be in bounds.
 
 In the last case, we do not reason about how the loop operates but rely on the loop invariant instead.  This is crucial, since the loop invariant is supposed to contain all the relevant information.
 
