@@ -87,10 +87,12 @@ char char_tolower(char c) {
 }
 ```
 
-Now we use this in a function that takes a string and constructs a new string.  It views the input string as a character array A, and constructs the output in a new character array B which is turned into a string just before we return.
+Now we use this in a function that takes a string and constructs a new string.  It views the input string as a character array A, and constructs the output in a new character array B which is turned into a string just before we return.  We state in the postcondition that the length of the output string in the same as the input.  Of course, this is not a full specification, but states a useful invariant property.
 
 ```c
-string string_lower(string s) {
+string string_lower(string s)
+//@ensures string_length(s) == string_length(\result);                                                                           
+{
   int len = string_length(s);
   char[] A = string_to_chararray(s);
   char[] B = alloc_array(char, len+1);
@@ -105,7 +107,9 @@ Note that B (and also A) are arrays of length `len+1`, to account for the traili
 
 
 ```c
-string string_lower(string s) {
+string string_lower(string s)
+//@ensures string_length(s) == string_length(\result);                                                                           
+{
   int len = string_length(s);
   char[] A = string_to_chararray(s);
   char[] B = alloc_array(char, len+1);
