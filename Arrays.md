@@ -41,10 +41,11 @@ How do we change an element of an array?  We can use it on the left-hand size of
 
 
 ```
-A[0] = 0; A[1] = 1; A[2] = 2;
+--> A[0] = 0; A[1] = 1; A[2] = 2;
 A[0] is 0 (int)
 A[1] is 1 (int)
 A[2] is 2 (int)
+-->
 ```
 
 Recall that an assignment (like `A[0] = 0;`) is a statement and as such has an effect, but no value.  *coin* will print back the effect of the assignment.  Here we have given three statements together, so all three effects are shown.  Again, exceeding the array bounds will result in an error message and the program aborts.
