@@ -89,24 +89,55 @@ The following example functions computes an array of the first n Fibonacci numbe
 #use <conio>
 
 int[] fib(int n)
-//@requires n >= 0;                                                                                                              
-//@ensures \length(\result) == n;                                                                                                
+//@requires n >= 0;
+//@ensures \length(\result) == n;
 {
   int[]	F = alloc_array(int, n);
-  if (n	> 0) F[0] = 0;
-  if (n	> 1) F[1] = 1;
+  if (n	> 0) F[0] = 0;                      /* line 0 */
+  if (n	> 1) F[1] = 1;                      /* line 1 */
   for (int i = 2; i < n; i++)
-    //@loop_invariant 2 <= i && i <= n;                                                                                           
-    F[i] = F[i-1] + F[i-2];
+    //@loop_invariant 2 <= i;
+    F[i] = F[i-1] + F[i-2];                 /* line 2 */
   return F;
 }
 ```
+
+The loop invariant states a property that must be true *just before the exit condition is tested*.  Clearly, i is incremented each time around the loop (with the step statement `i++` which is the same as `i = i+1`), so i will always be greater or equal to 2.  More precisely:
+* When we enter the loop the first time, i = 2 so i &geq 2.
+* Assume that i &geq 2 (the loop invariant) when we enter the loop, we have to show it still holds after we traverse the loop body once.  We obtain the next value of the loop by executing `i = i+1` so the new value of i (written i\`, read "i prime") will only be bigger, so it must still be greater of equalt to 2.
+
+Now let's verify that all array accesses are guaranteed to be in bounds.
+* In line 0, we assign to F[0].  If the length of the array F (which is n) were 0, this would be out of bounds.  But we check that n > 0 so that the assignment only takes place if there is at least one element in the array, labeled F[0].
+* Similarly, in line 1 we access F[1], but this is okay because we only access it if n > 1.
+* In line 2, we access F[i], F[i-1] and F[i-2].  By the loop invariant we know that i, i-1, and i-2 are all greater or equal to 0, because i &geq 2.  Since we only enter the loop body if i < n, and n is the length of array, we also know that i is less than the length of the array (and so are i-1 and i-2 because they are only smaller).  So all three access must always be in bounds.
+
+In the last case, we do not reason about how the loop operates but rely on the loop invariant instead.  This is crucial, since the loop invariant is supposed to contain all the relevant information.
 
 <a name="aliasing">
 ## Aliasing
 </a>
 
+We have seen assignments to array elements, such as `A[0] = 0;`.  But we have also seen assignments to array variables themselves, such as
 
+```
+int[] A = alloc_array(int, n);
+```
+
+What do they mean?  To explore this, we separate the declaration of array variable (here: F and G) from assignment to them.
+
+```
+--> int[] F;
+--> int[] G;
+--> F = fib(15);
+F is 0xF6969A80 (int[] with 15 elements)
+--> G = F;
+G is 0xF6969A80 (int[] with 15 elements)
+--> G = fib(10);
+G is 0xF6969A30 (int[] with 10 elements)
+--> 
+```
+
+The first assignment to F is as expected: it is the address of an array of Fibonacci numbers with 15 elements.  When we set G = F, G and F (as variables) *hold the same address*!  Holding the same address means that F and G are *aliased*.  When we make the second assignment to G (changing its value) we get a new array, which is in fact smaller and definitely no longer aliased to F (not the different address).
 
 If we are using integers, booleans, characters and string constants, all runtime values during the execution of a program are held in variables or on the stack.  Arrays are the prototypical built-in data structure whose values must be held in explicitly allocated memory.  Arrays must be allocated with a fixed size, and all elements of the array will be initialized to some default value, depending on the type of the element.
 
