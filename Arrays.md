@@ -39,6 +39,7 @@ We notice that after allocating the array, all elements appear to be 0.  This is
 
 How do we change an element of an array?  We can use it on the left-hand size of an assignment.  We can set `A[i] = e` as long as e is an expression of the right type for an array element.  For example:
 
+
 ```
 A[0] = 0; A[1] = 1; A[2] = 2;
 A[0] is 0 (int)
@@ -80,6 +81,7 @@ After we type in the first line (the header of the for-loop), *coin* responds wi
 When we use loops to traverse arrays, we need to make sure that all the array accesses are in bounds.  In many cases this is evident, but in can be tricky in particular if we have two-dimensional data (for example, images).  As an aid to this reasoning, we state an explicit [loop invariant](loop-invariants) which expresses what will be true on every iteration of the loop.
 
 The following example functions computes an array of the first n Fibonacci numbers, starting to count from 0.  It uses the recurrence:
+
 * f<sub>0</sub> = 0
 * f<sub>1</sub> = 1
 * f<sub>n+2</sub> = f<sub>n+1</sub> + f<sub>n</sub> (for n &ge; 2)
@@ -103,10 +105,12 @@ int[] fib(int n)
 ```
 
 The loop invariant states a property that must be true *just before the exit condition is tested*.  Clearly, i is incremented each time around the loop (with the step statement `i++` which is the same as `i = i+1`), so i will always be greater or equal to 2.  More precisely:
+
 * When we enter the loop the first time, i = 2 so i &ge; 2.
 * Assume that i &ge; 2 (the loop invariant) when we enter the loop, we have to show it still holds after we traverse the loop body once.  We obtain the next value of the loop by executing `i = i+1` so the new value of i (written i\`, read "i prime") will only be bigger, so it must still be greater of equalt to 2.
 
 Now let's verify that all array accesses are guaranteed to be in bounds.
+
 * In line 0, we assign to F[0].  If the length of the array F (which is n) were 0, this would be out of bounds.  But we check that n > 0 so that the assignment only takes place if there is at least one element in the array, labeled F[0].
 * Similarly, in line 1 we access F[1], but this is okay because we only access it if n > 1.
 * In line 2, we access F[i], F[i-1] and F[i-2].  By the loop invariant we know that i, i-1, and i-2 are all greater or equal to 0, because i &ge; 2.  Since we only enter the loop body if i < n, and n is the length of array, we also know that i is less than the length of the array (and so are i-1 and i-2 because they are only smaller).  So all three access must always be in bounds.
