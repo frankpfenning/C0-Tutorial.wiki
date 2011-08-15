@@ -16,10 +16,10 @@ We can convert between ASCII codes and integers using the pair of functions
 
 ```c
 int char_ord(char c)
-//@ensures 0 <= \result && \result < 128;
+  //@ensures 0 <= \result && \result < 128;
   ;
 char char_chr(int n)
-//@requires 0 <= n && n < 128;
+  //@requires 0 <= n && n < 128;
   ;
 ```
 
