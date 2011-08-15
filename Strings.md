@@ -22,11 +22,12 @@ The C0 language does not provide any direct means of manipulating strings, but t
 </a>
 
 The `conio` library is included in C0 source files with `#use <conio>` at the top, or with `-l conio` when invoking *coin*.  It provides the following functions related to strings.
-<table>
-<tr><td><code>void print(string s);</code></td><td>print s to standard output (console)</td></tr>
-<tr><td><code>void println(string s);</code></td><td>print s to standard output followed by a newline</td></tr>
-<tr><td><code>string readline();</code></td><td>read a line from standard input (console) and return it <emph>without</emph> the trailing newline character</td></tr>
-</table>
+```c
+void print(string s);  /* print s to standard output (console) */
+void println(string s);  /* print s to standard output, with a trailing newline */
+void readline();  /* read a line from standard input (console); */
+                  /* return it without the trailing newline character */
+```
 
 <a name="string-library">
 ## String Library
