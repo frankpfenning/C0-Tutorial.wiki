@@ -66,3 +66,54 @@ string string_from_chararray(char[] A) /* characters of A up to (but not includi
   //@ensures string_length(\result) <= \length(A) - 1;
   ;
 ```
+
+<a name="sample-code">
+## Sample Code: string_lower
+</a>
+
+Here is some sample code that converts uppercase characters A-Z to their lowercase equivalent a-z.  We start with a function to convert individual characters, using the `char_ord` and `char_chr` functions to convert between characters and their ASCII code.  We exploit that characters in the range A-Z have consecutive codes, as do a-z.
+
+```c
+#use <string>
+
+char char_tolower(char c) {
+  int ccode = char_ord(c);
+  if (char_ord('A') <= ccode && ccode <= char_ord('Z')) {
+    int shift = char_ord('a') - char_ord('A');
+    return char_chr(ccode + shift);
+  } else {
+    return c;
+  }
+}
+```
+
+Now we use this in a function that takes a string and constructs a new string.  It views the input string as a character array A, and constructs the output in a new character array B which is turned into a string just before we return.
+
+```c
+string string_lower(string s) {
+  int len = string_length(s);
+  char[] A = string_to_chararray(s);
+  char[] B = alloc_array(char, len+1);
+  for (int i = 0; i < len; i++)
+    B[i] = char_tolower(A[i]);
+  B[len] = '\0';  /* redundant */
+  return string_from_chararray(B);
+}
+```
+
+Note that B (and also A) are arrays of length `len+1`, to account for the trailing `'\0'`.  Because `'\0'` is the default value of type `char`, the array B will be initialized with all NUL characters in all entries.  This makes the last assignment redundant, strictly speaking.  However, the code is much clearer, and the role of the extra character in the array B explicated, so it is good style to write the code as above.  A slightly less perspicuous alternative would be
+
+
+```c
+string string_lower(string s) {
+  int len = string_length(s);
+  char[] A = string_to_chararray(s);
+  char[] B = alloc_array(char, len+1);
+  for (int i = 0; i < len; i++)
+    B[i] = char_tolower(A[i]);
+  //@assert B[len] == '\0';
+  return string_from_chararray(B);
+}
+```
+
+where the assertion reminds the reader that `B[len]` will have been initialized to `'\0'`, and that this is important.
