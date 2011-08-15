@@ -40,6 +40,6 @@ char char_chr(int n)
 <tr><td><code>\r</code></td><td>CR</td><td>0x0D</td><td>return</td></tr>
 <tr><td><code>\'</code></td><td>'</td><td></td><td>single quote</td></tr>
 <tr><td><code>\"</code></td><td>"</td><td></td><td>double quote</td></tr>
+<tr><td><code>\\</code></td><td>\</td><td></td><td>backslash</td></tr>
 </table>
-
 
