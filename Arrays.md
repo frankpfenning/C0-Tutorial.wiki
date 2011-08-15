@@ -85,7 +85,7 @@ The following example functions computes an array of the first n Fibonacci numbe
 
 * f<sub>0</sub> = 0
 * f<sub>1</sub> = 1
-* f<sub>n+2</sub> = f<sub>n+1</sub> + f<sub>n</sub> (for n &ge; 2)
+* f<sub>n+2</sub> = f<sub>n+1</sub> + f<sub>n</sub> (for n &ge; 0)
 
 ```c
 /* file fib.c0 */
