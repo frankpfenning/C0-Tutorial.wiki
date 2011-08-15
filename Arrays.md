@@ -2,7 +2,7 @@ We write `t[]` for the type of arrays with elements of type t.  Note that t is a
 
 Arrays are of a fixed size, and they must be explicitly allocated using the expression `alloc_array(t, n)`.  Here t is the type of the array elements, and n is their number.  Let's try in coin:
 
-```c
+```
 % coin
 Coin 0.2.6 "Penny" (r2087, Fri May 27 12:10:21 EDT 2011)
 Type `#help' for help or `#quit' to exit.
