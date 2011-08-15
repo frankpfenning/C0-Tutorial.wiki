@@ -30,16 +30,16 @@ char char_chr(int n)
 
 <table>
 <tr><th>esc seq</th><th>char code</th><th>hex value</th><th>meaning</th></tr>
-<tr><td><code>\0</code></td><td>NUL</td><td>0x00</td><td>end-of-string</td></tr>
-<tr><td><code>\a</code></td><td>BEL</td><td>0x07</td><td>bell (alert)</td></tr>
-<tr><td><code>\b</code></td><td>BS</td><td>0x08</td><td>backspace</td></tr>
-<tr><td><code>\t</code></td><td>TAB</td><td>0x09</td><td>horizontal tab</td></tr>
-<tr><td><code>\n</code></td><td>LF</td><td>0x0A</td><td>line feed (newline)</td></tr>
-<tr><td><code>\v</code></td><td>VT</td><td>0x0B</td><td>vertical tab</td></tr>
-<tr><td><code>\f</code></td><td>FF</td><td>0x0C</td><td>form feed (newpage)</td></tr>
-<tr><td><code>\r</code></td><td>CR</td><td>0x0D</td><td>return</td></tr>
-<tr><td><code>\'</code></td><td>'</td><td></td><td>single quote</td></tr>
-<tr><td><code>\"</code></td><td>"</td><td></td><td>double quote</td></tr>
-<tr><td><code>\\</code></td><td>\</td><td></td><td>backslash</td></tr>
+<tr><td><code>\0</code></td><td>NUL</td><td><code>0x00</code></td><td>end-of-string</td></tr>
+<tr><td><code>\a</code></td><td>BEL</td><td><code>0x07</code></td><td>bell (alert)</td></tr>
+<tr><td><code>\b</code></td><td>BS</td><td><code>0x08</code></td><td>backspace</td></tr>
+<tr><td><code>\t</code></td><td>TAB</td><td><code>0x09</code></td><td>horizontal tab</td></tr>
+<tr><td><code>\n</code></td><td>LF</td><td><code>0x0A</code></td><td>line feed (newline)</td></tr>
+<tr><td><code>\v</code></td><td>VT</td><td><code>0x0B</code></td><td>vertical tab</td></tr>
+<tr><td><code>\f</code></td><td>FF</td><td><code>0x0C</code></td><td>form feed (newpage)</td></tr>
+<tr><td><code>\r</code></td><td>CR</td><td><code>0x0D</code></td><td>return</td></tr>
+<tr><td><code>\'</code></td><td>'</td><td><code>0x27</code></td><td>single quote</td></tr>
+<tr><td><code>\"</code></td><td>"</td><td><code>0x22</code></td><td>double quote</td></tr>
+<tr><td><code>\\</code></td><td>\</td><td><code>0x5D</code></td><td>backslash</td></tr>
 </table>
 
