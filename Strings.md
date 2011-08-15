@@ -22,6 +22,7 @@ The C0 language does not provide any direct means of manipulating strings, but t
 </a>
 
 The `conio` library is included in C0 source files with `#use <conio>` at the top, or with `-l conio` when invoking *coin*.  It provides the following functions related to strings.
+
 ```c
 void print(string s);  /* print s to standard output (console) */
 void println(string s);  /* print s to standard output, with a trailing newline */
