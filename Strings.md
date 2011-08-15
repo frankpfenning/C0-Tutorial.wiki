@@ -1,4 +1,4 @@
-Strings, used for input and output, are sequences of [[characters]].  To mention strings in program they must be enclosed in double quotes, such as <code>"Hello World!\n"</code>.  `\n` is a newline character, written as a so-called [escape sequence](character#wiki-escape-sequence).  There is an empty string, written as `""` which consists of 0 characters.
+Strings, used for input and output, are sequences of [[characters]].  To mention strings in program they must be enclosed in double quotes, such as <code>"Hello World!\n"</code>.  `\n` is a newline character, written as a so-called [escape sequence](characters#wiki-escape-sequences).  There is an empty string, written as `""` which consists of 0 characters.
 
 In C0, strings are *immutable*, which means we cannot modify a string once it has been constructed.  There are a few special cases: a string may not contain the `NUL` character `\0`, and a double quote character must be preceded by a backslash <code>\</code> so it is not mistaken for the end-of-string.  This in turn mean that a backslash itself must be preceded by a backslash, so it is not mistaken for the first character of an escape sequence.
 
