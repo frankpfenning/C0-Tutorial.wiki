@@ -17,7 +17,7 @@ The result may be surprising: A is an array of integers with 10 elements (obviou
 A is 0xECE2FFF0
 ```
 
-?  As we discussed in the section on [integers](ints), variables can only hold values of a fixed size, the *word size* of the machine.  An array of 10 integers would be 10 times this size, so we cannot hold it directly in the variable A.  Instead, the variable A holds the *address* in memory where the actual array elements are stored.  In this case, the address happens to be `0xECE2FFF0`, but their is no guarantee that the next time you run *coin* you will get the same address.  Fortunately, this is okay because you cannot actually ever do anything directly with this address as a number.  Instead we access the array elements using the syntax `A[i]` where 0 &le; i < n, where n is the length of the array.  We say that arrays are *0-based* because elements are numbered starting at 0.  For example:
+?  As we discussed in the section on [integers](ints), variables can only hold values of a fixed size, the *word size* of the machine.  An array of 10 integers would be 10 times this size, so we cannot hold it directly in the variable A.  Instead, the variable A holds the *address* in memory where the actual array elements are stored.  In this case, the address happens to be `0xECE2FFF0` (incidentally presented in [hexadecimal](integers#wiki-hexadecimal)), but there is no guarantee that the next time you run *coin* you will get the same address.  Fortunately, this is okay because you cannot actually ever do anything directly with this address as a number.  Instead we access the array elements using the syntax `A[i]` where 0 &le; i < n, where n is the length of the array.  We say that arrays are *0-based* because elements are numbered starting at 0.  For example:
 
 ```
 --> A[0];
@@ -193,12 +193,12 @@ A[9] is 17 (int)
 ```
 
 <a name="layout">
-## Layout
+## Implementation Note
 </a>
 
-Internally, arrays are stored in the area of the memory called the *heap*.  Memory is allocated with `alloc_array` (which returns the address of an array) and `alloc` (which returns a pointer).  In C0, memory is not explicitly deallocated, but it is *garbage collected* in the sense that memory that is can no longer be accessed from within the running program is freed so that it can be used to satisfy future allocation requests.
+Internally, arrays are stored in the area of the memory called the *heap*.  Memory on the heap is allocated with `alloc_array` (which returns the address of an array) and `alloc` (which returns a pointer).  In C0, memory is not explicitly deallocated, but it is *garbage collected* in the sense that memory that can no longer be accessed from within the running program is freed so that it can be used to satisfy future allocation requests.
 
-In order to check whether array accesses are in bounds, the C0 runtime system must store not only the array data, but also the length of the array.  In the running program, this information can not be accessed directly: given an array we cannot determine its length.  This is mostly in order to simulate safe programming practices in C; whenever arrays are passed, we usually also pass (a bound on) their length.
+In order to check whether array accesses are in bounds, the C0 runtime system must store not only the array data, but also the length of the array.  In the running program, this information can not be accessed directly: given an array we cannot obtain its length.  This is mostly in order to simulate safe programming practices in C.  For example, when arrays are passed as arguments to functions we usually also pass (a bound on) their length.
 
 However, in *contracts* (that is, function preconditions `@requires`, postconditions `@ensures`, loop invariations `@loop_invariant` and assertions `@assert`) we can refer to the length of an array using the special function `\length`.  We have already used this in the examples above.  For example, the copy function
 
@@ -209,4 +209,4 @@ int[] array_copy(int[] A, int n)
   ;
 ```
 
-requires n to be smaller than the length of the parameter array A and ensures that the result will have length n.
+requires n to be smaller than the length of the parameter array A and ensures that the result array will have length n.
