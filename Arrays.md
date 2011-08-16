@@ -192,7 +192,7 @@ A[9] is 17 (int)
 --> 
 ```
 
-<a name="layout">
+<a name="implementation-note">
 ## Implementation Note
 </a>
 
