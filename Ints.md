@@ -181,6 +181,14 @@ There are several operators on values of type `int` that are better understood b
 
 Negation (`~`) has highest precedence, followed by and (`&`), then exclusive-or (`^`), then or (`|`).  However, it is good style not to rely on operator precedence for binary operators but explicitly use parentheses to disambiguate bit-level operators to make the code easier to read and understand.
 
+<a name="hexadecimal-notation">
+## Hexadecimal Notation
+</a>
+
+When integers are considered as 32 bits words (as for the [bit-level operators](#bit-level-operators)) and also the [shift operators](#shift-operators), the decimal integer notation is awkward.  We might consider binary notation, but sequences of 32 0's and 1's are difficult to type and to parse.  A useful solution is to group the bits into segments of four.  A sequence of 4 bits can represent 2<sup>4</sup> = 16 different numbers, so the usual decimal notation for digits is not sufficient.  Instead, we use the 16 digits `0123456789ABCDEF`, representing the numbers 0 through 15.  So `A` represents 10, `B` 11, `C` 12, `D` 13, `E` 14, and `F` 15.
+
+Some numbers would be ambiguous.   For example, `11` could either by the (decimal) number 11, or it could be the hexadecimal number whose value would be 16+1 = 17 in decimal notation.  In order to disambiguate, we precede hexadecimal numbers with `0x` which can otherwise not be legal in the program except inside a string.  A 32-bit number is represented by 8 hexadecimal digits.  For example, the largest positive integer (one 0 followed by all 1's) would be written as `0x7FFFFFFF`; the minimal negative integer (one 1 followed by all 0s) would be written as `0x80000000`.
+
 <a name="wiki-shift-operators">
 ## Shift Operators
 </a>
