@@ -17,7 +17,7 @@ The result may be surprising: A is an array of integers with 10 elements (obviou
 A is 0xECE2FFF0
 ```
 
-?  As we discussed in the section on [[integers]], variables can only hold values of a fixed size, the *word size* of the machine.  An array of 10 integers would be 10 times this size, so we cannot hold it directly in the variable A.  Instead, the variable A holds the *address* in memory where the actual array elements are stored.  In this case, the address happens to be `0xECE2FFF0`, but their is no guarantee that the next time you run *coin* you will get the same address.  Fortunately, this is okay because you cannot actually ever do anything directly with this address as a number.  Instead we access the array elements using the syntax `A[i]` where 0 &le; i < n, where n is the length of the array.  We say that arrays are *0-based* because elements are numbered starting at 0.  For example:
+?  As we discussed in the section on [integers](ints), variables can only hold values of a fixed size, the *word size* of the machine.  An array of 10 integers would be 10 times this size, so we cannot hold it directly in the variable A.  Instead, the variable A holds the *address* in memory where the actual array elements are stored.  In this case, the address happens to be `0xECE2FFF0`, but their is no guarantee that the next time you run *coin* you will get the same address.  Fortunately, this is okay because you cannot actually ever do anything directly with this address as a number.  Instead we access the array elements using the syntax `A[i]` where 0 &le; i < n, where n is the length of the array.  We say that arrays are *0-based* because elements are numbered starting at 0.  For example:
 
 ```
 --> A[0];
@@ -142,8 +142,71 @@ G is 0xF6969A30 (int[] with 10 elements)
 --> 
 ```
 
-The first assignment to F is as expected: it is the address of an array of Fibonacci numbers with 15 elements.  When we set G = F, G and F (as variables) *hold the same address*!  Holding the same address means that F and G are *aliased*.  When we make the second assignment to G (changing its value) we get a new array, which is in fact smaller and definitely no longer aliased to F (not the different address).
+The first assignment to F is as expected: it is the address of an array of Fibonacci numbers with 15 elements.  When we set G = F, G and F (as variables) *hold the same address*!  Holding the same address means that F and G are *aliased*.  When we make the second assignment to G (changing its value) we get a new array, which is in fact smaller and definitely no longer aliased to F (not the different address).  Aliasing (or the lack thereof) is crucial, because modifying one of two aliased arrays will also change the other.  For example:
 
-If we are using integers, booleans, characters and string constants, all runtime values during the execution of a program are held in variables or on the stack.  Arrays are the prototypical built-in data structure whose values must be held in explicitly allocated memory.  Arrays must be allocated with a fixed size, and all elements of the array will be initialized to some default value, depending on the type of the element.
+```
+--> int[] A = alloc_array(int, 5);
+A is 0xE8176FF0 (int[] with 5 elements)
+--> int[] B = A;
+B is 0xE8176FF0 (int[] with 5 elements)
+--> A[0] = 42;
+A[0] is 42 (int)
+--> B[0];
+42 (int)
+--> 
+```
 
-Arrays holding values of type t are allocated with `alloc_array(t, n)` where n is the number of elements of the array.
+There is no built-in way to copy from one array to another, but here is a simple function to accomplish this.
+
+```c
+/* file copy.c0 */
+int[] array_copy(int[] A, int n)
+//@requires 0 <= n && n <= \length(A);
+//@ensures \length(\result) == n;
+{
+  int[] B = alloc_array(int, n);
+  for (int i = 0; i < n; i++)
+    //@loop_invariant 0 <= i;
+    B[i] = A[i];
+  return B;
+}
+```
+
+For example, we can create B as a copy of A, and now assigning to the copy of B will not affect A.  We will invoke *coin* with the `-d` flag to make sure that if a pre- or post-condition or loop invariant is violated we get an error message.
+
+```
+% coin copy.c0 -d
+Coin 0.2.6 "Penny" (r2087, Fri May 27 12:10:21 EDT 2011)
+Type `#help' for help or `#quit' to exit.
+--> int[] A = alloc_array(int, 10);
+A is 0xF3B8DFF0 (int[] with 10 elements)
+--> for (int i = 0; i < 10; i++) A[i] = i*i;
+--> int[] B = array_copy(A, 10);
+B is 0xF3B8DFB0 (int[] with 10 elements)
+--> B[9];
+81 (int)
+--> A[9] = 17;
+A[9] is 17 (int)
+--> B[9];
+81 (int)
+--> 
+```
+
+<a name="layout">
+## Layout
+</a>
+
+Internally, arrays are stored in the area of the memory called the *heap*.  Memory is allocated with `alloc_array` (which returns the address of an array) and `alloc` (which returns a pointer).  In C0, memory is not explicitly deallocated, but it is *garbage collected* in the sense that memory that is can no longer be accessed from within the running program is freed so that it can be used to satisfy future allocation requests.
+
+In order to check whether array accesses are in bounds, the C0 runtime system must store not only the array data, but also the length of the array.  In the running program, this information can not be accessed directly: given an array we cannot determine its length.  This is mostly in order to simulate safe programming practices in C; whenever arrays are passed, we usually also pass (a bound on) their length.
+
+However, in *contracts* (that is, function preconditions `@requires`, postconditions `@ensures`, loop invariations `@loop_invariant` and assertions `@assert`) we can refer to the length of an array using the special function `\length`.  We have already used this in the examples above.  For example, the copy function
+
+```c
+int[] array_copy(int[] A, int n)
+  //@requires 0 <= n && n <= \length(A);
+  //@ensures \length(\result) == n;
+  ;
+```
+
+requires n to be smaller than the length of the parameter array A and ensures that the result will have length n.
