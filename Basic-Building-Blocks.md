@@ -181,6 +181,7 @@ An important concept in programming languages is that of *variable scope*.  In C
 C0 uses a few predefined libraries that supply some standard functions.  The most commonly used ones are `conio` for input/ouput and `string` for string manipulation.  We import a library lib with `#use <lib>` at the top of a file.  The following example function `expprint(int b, int e)` prints the powers b<sup>0</sup>, b<sup>1</sup>, ..., b<sup>e-1</sup>, each on a separate line.
 
 ```c
+/* file expprint.c0 */
 #use <conio>
 
 int expprint(int b, int e)
