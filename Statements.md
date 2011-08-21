@@ -124,13 +124,12 @@ More generally, the left-hand side of an assignment can denote a *memory locatio
 
 <table>
 <tr><th>type</th><th>l-value</th>assignment</th><th>effect</th></tr>
-<tr><td>t</td><td>x</td><td>x = e</td><td>assign x the value of e</td></tr>
-<tr><td>t[]</td><td>lv[e1]</td>lv[e1] = e2</td><td>evaluate e1 to i and set lv[i] to value of e2</td></tr>
-<tr><td>t*</td><td>*lv</td><td>*lv = e</td><td>write value of e to location denoted by lv</td></tr>
-<tr><td>struct s*</td><td>lv->f</td><td>lv->f = e</td><td>write value of e to field f of struct at location denoted by lv</td></tr>
-<tr><td>struct s</td><td>lv.f</td><td>lv.f = e</td><td>write value of e to field f of struct lv</td></tr>
+<tr><td><code>t</code></td><td><code>x</code></td><td><code>x = e</code></td><td>assign x the value of e</td></tr>
+<tr><td><code>t[]</code></td><td><code>lv[e1]</code></td><td><code>lv[e1] = e2</code></td><td>evaluate e1 to i and set lv[i] to value of e2</td></tr>
+<tr><td><code>t*</code></td><td><code>*lv</code></td><td><code>*lv = e</code></td><td>write value of e to location denoted by lv</td></tr>
+<tr><td><code>struct s*</code></td><td><code>lv->f</code></td><td><code>lv->f = e</code></td><td>write value of e to field f of struct at location denoted by lv</td></tr>
+<tr><td><code>struct s</code></td><td><code>lv.f</code></td><td><code>lv.f = e</code></td><td>write value of e to field f of struct lv</td></tr>
 </table>
-
 
 
 <a name="blocks">
