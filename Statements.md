@@ -123,7 +123,7 @@ More generally, the left-hand side of an assignment can denote a *memory locatio
 (writing *lv* for short).  We enumerate by type:
 
 <table>
-<tr><th>type of <code>lv</code></th><th>l-value</th>assignment</th><th>effect</th></tr>
+<tr><th>type of <code>lv</code></th><th>l-value</th><th>assignment</th><th>effect</th></tr>
 <tr><td></td><td><code>x</code></td><td><code>x = e</code></td><td>assign x the value of e</td></tr>
 <tr><td><code>t[]</code></td><td><code>lv[e1]</code></td><td><code>lv[e1] = e2</code></td><td>evaluate e1 to i and set lv[i] to value of e2</td></tr>
 <tr><td><code>t*</code></td><td><code>*lv</code></td><td><code>*lv = e</code></td><td>write value of e to location denoted by lv</td></tr>
