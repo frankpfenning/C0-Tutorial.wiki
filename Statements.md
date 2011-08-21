@@ -1,6 +1,6 @@
 Statements (sometimes called *commands*) are executed for their effect.  Such effects can be on the values of variables, on the contents of the store, or externally visible effects such as input or output.  Statements form the body of functions, but they cannot be directly embedded into expressions.  However, we can cause a statement to be executed inside an expression by calling a function whose body (by definition) is again a statement.
 
-We broadly distinguish six classes of statements: [variable declarations](#wiki-variable-declarations), [assignments](#wiki-assignments), [conditionals](#wiki-conditionals), [loops](#wiki-loops), [blocks](#wiki-blocks), and [returns](#wiki-returns).
+We broadly distinguish six classes of statements: [variable declarations](#wiki-variable-declarations), [assignments](#wiki-assignments), [blocks](#wiki-blocks), [conditionals](#wiki-conditionals), [loops](#wiki-loops), and [returns](#wiki-returns).
 
 <a name="variable-declarations">
 ## Variable Declarations
@@ -85,3 +85,66 @@ Unable to load files, exiting...
 
 This is allowed, however, as long as the scopes of the two variables do not overlap.  For the following example, we clarify that in a for-loop (see [loop](#wiki-loops)), the scope of the variable declared in the initializer extends through the body of the loop.
 
+<a name="assignments">
+## Assignments
+</a>
+
+The effect of an assignment is to change the value of a variable, or the state of memory.  The simplest form of assignment, already liberally used in examples, is
+
+```c
+x = e;
+```
+
+where x is a variable and e is an expression.  The effect is to evaluate e to a value v and then assign v to x.  For an assignment to be correct, the variable x and the right-hand side e must have the same type.  This guarantees that the value of a variable always of the correct type, which is crucial when reasoning about the program.
+
+A variable declaration with an initializer e
+
+```c
+t x = e;
+```
+
+can be decomposed into a simple declaration and an assignment:
+
+```c
+t x;
+x = e;
+```
+
+Note that the expression e cannot itself mention x, because when e is evaluated x would not yet have a value.  A corresponding error message will be issued before the program is executed.
+
+```
+--> int x;
+--> x = x+1;
+Error: uninitialized value used
+Last position: <stdio>:1.1-1.8
+```
+
+More generally, the left-hand side of an assignment can denote a *memory location*, in which case the effect of the assignment is to write a value to that location.  We call the kind of expression that denotes a location a *l-value*
+(writing *lv* for short).  We enumerate by type:
+
+<table>
+<tr><th>type</th><th>l-value</th>assignment</th><th>effect</th></tr>
+<tr><td>t</td><td>x</td><td>x = e</td><td>assign x the value of e</td></tr>
+<tr><td>t[]</td><td>lv[e1]</td>lv[e1] = e2</td><td>evaluate e1 to i and set lv[i] to value of e2</td></tr>
+<tr><td>t*</td><td>*lv</td><td>*lv = e</td><td>write value of e to location denoted by lv</td></tr>
+<tr><td>struct s*</td><td>lv->f</td><td>lv->f = e</td><td>write value of e to field f of struct at location denoted by lv</td></tr>
+<tr><td>struct s</td><td>lv.f</td><td>lv.f = e</td><td>write value of e to field f of struct lv</td></tr>
+</table>
+
+
+
+<a name="blocks">
+## Blocks
+</a>
+
+<a name="conditionals">
+## Conditionals
+</a>
+
+<a name="loops">
+## Loops
+</a>
+
+<a name="returns">
+## Returns
+</a>
