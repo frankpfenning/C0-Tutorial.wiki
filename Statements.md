@@ -131,10 +131,23 @@ More generally, the left-hand side of an assignment can denote a *memory locatio
 <tr><td><code>struct s</code></td><td><code>lv.f</code></td><td><code>lv.f = e</code></td><td>write value of e to field f of struct lv</td></tr>
 </table>
 
-
 <a name="blocks">
 ## Blocks
 </a>
+
+A *block* is just a sequence of statements.  Because statements are part of other statements like [conditionals](#wiki-conditionals) or [loops](#wiki-loops), the sequence of statements must be surrounded by curly braces `{ ... }`.  So a block has the form `{ s1 s2 ... sn }` where s1, s2, ..., sn are statements.  As a special case, the empty block (which contains no statements and therefore has no effect) is written as `{ }`.  The body of a function definition is *always* a block of statements; defining a function g has the form:
+
+```c
+t g (t1 x1, ..., tn xn) {
+ s1
+ ...
+ sk
+}
+```
+
+where `{ s1 ... sk }` is a block.
+
+Blocks also limit the scope of [variable declarations](#wiki-variable-declarations).
 
 <a name="conditionals">
 ## Conditionals
@@ -147,3 +160,8 @@ More generally, the left-hand side of an assignment can denote a *memory locatio
 <a name="returns">
 ## Returns
 </a>
+
+<a name="semicolons">
+## Semicolons
+</a>
+
