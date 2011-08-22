@@ -147,11 +147,20 @@ t g (t1 x1, ..., tn xn) {
 
 where `{ s1 ... sk }` is a block.
 
-Blocks also limit the scope of [variable declarations](#wiki-variable-declarations).
+Blocks also limit the scope of [variable declarations](#wiki-variable-declarations): is s<sub>i</sub> is a declaration, its scope is s<sub>i+1</sub> ... s<sub>k</sub>.
 
 <a name="conditionals">
 ## Conditionals
 </a>
+
+Conditional statements have one of the following two forms:
+
+```c
+if (e) s1 else s2
+if (e) s1             /* same as if (e) s1 else { } */
+```
+
+The second form is equivalent to the second with an empty else clause.  The condition e must be of boolean type (evaluate to either `true` or `false`).  The following illustrates some common forms of conditionals.
 
 <a name="loops">
 ## Loops
