@@ -477,6 +477,6 @@ struct s {
 };
 ```
 
-where the trailing semicolon is an artifact of the way C interprets such definition.
+where the trailing semicolon is an artifact of the way C interprets such definitions.
 
 
