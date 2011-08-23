@@ -160,11 +160,184 @@ if (e) s1 else s2
 if (e) s1             /* same as if (e) s1 else { } */
 ```
 
-The second form is equivalent to the second with an empty else clause.  The condition e must be of boolean type (evaluate to either `true` or `false`).  The following illustrates some common forms of conditionals.
+The second form is equivalent to the second with an empty else clause.  The condition e must be of boolean type (evaluate to either `true` or `false`).  The following illustrates some common uses of conditionals.
+
+```c
+int abs1(int x) {
+  if (x < 0) return -x;
+  return x;       /* indented here: no else clause */
+}
+
+int abs2(int x) {
+  if (x < 0)
+    return -x;    /* single-statement: no { ... } */
+  else
+    return x;
+}
+
+int abs3(int x) {
+  if (x < 0) {
+    return -x;    /* some prefer braces even for single statements */
+  } else {
+    return x;
+  }
+}
+```
+
+All of these functions are somewhat problematic with a finite range and [two's complement representation](#wiki-twos-complement-representation) because the result is *not* guaranteed to be positive!  We have to rule out the minimal integer (which is -2<sup>31</sup>, for 32-bit numbers), so a better version of the absolute value would be the following:
+
+```c
+int abs(int x)
+//@requires x-1 < x;     /* x may not be minimal integer */
+//@ensures \result >= 0;
+{
+  if (x < 0) {
+    assert(-x > 0); /* abort on minimal integer */
+    return -x;
+  } else {
+    return x;
+  }
+}
+```
+
+We check if something is the *not* minimal integer by requiring that subtracting 1 will yield a smaller number.  This particular version of the function is defense is that it also uses the `assert` statement to abort if the `abs` function would have returned a negative number.  Like any `assert`, this should never fail, and it will not if the client satifies the stated requirement.
+
+Because the else-clause is optional, there is some ambiguity in statements such as
+
+```c
+if (e1) if (e2) s1 else s2
+```
+
+Do we read this as `if (e1) { if (e2) s1 else s2 }` or `if (e1) { if (e2) s1 } else s2`?  The rule is that the else-clause is paired with the most recent `if` that does not yet have an else-clause.  Relying on this can make code quite obscure and error-prone, so we suggest using indentation, blocks, and perhaps even redundant else-clauses with empty blocks to make the structure of the code as clear as possible.  Using the `<tab>` key in Emacs will find the proper indentative level for most statements and should help you read the code.
 
 <a name="loops">
 ## Loops
 </a>
+
+There are two forms of loops: for-loops and while-loops.
+
+<a name="for-loops">
+### For Loops
+</a>
+
+For loops have the form
+
+```c
+for (init ; exit ; step)
+  body
+```
+
+where `init` and `step` are simple statements, `exit` is a boolean expression, and `body` is an arbitrary statement.  It executes as follows:
+
+* Execute `init`.
+* Evaluate `exit`.  If it returns `true` proceed with 3; if it returns `false` exit the loop.
+* Execute `body`.
+* Execute `step`.
+* Go to 2.
+
+`init` and `step` are simple statements, which means [declarations](#wiki-declarations), [assignments](#wiki-assignments), or [expressions](#wiki-expressions) (executed for their effect).
+
+Here is a some simple example of a for-loop, summing the elements of an array (in modular arithmetic!):
+
+```c
+/* file for.c0 */
+int sum1(int[] A, int n)
+//@requires 0 <= n && n <= \length(A);
+{ int i;
+  int sum = 0;
+  for (i = 0; i < n; i = i+1)
+    sum = sum + A[i];
+  return sum;
+}
+```
+
+This is an appropriate use of a for loop, since we can read off the traversal pattern by looking at a single line `for (i = 0; i < n; i = i+1)` to see what we go from 0 to n, incrementing the index by 1 each time. Note that A is never accessed at n, because the last time through the body of the loop, i = n-1.  This is appropriate because an array of length n has valid indices 0, ..., n-1.  The precondition on the function is also typical for manipulating arrays in C0 (and C).
+
+There are a couple of idioms programmers like to use to make this even more conspicuous.  The first is to coalesce the declaration and initialization of i, and express that it is a *local variable* in the loop only and not used outside.  We do this by changing the initializer of the loop to a declaration, `int i = 0`.  The second change is to shorten `i = i+1` to `i++`, where the latter is merely a shorthand for the former.  A third change some programmers prefer is to always write the body of a loop as a block, to avoid any possible mistakes regarding which statements are part of the loop and which are not.
+
+```c
+int sum2(int[] A, int n)
+//@requires 0 <= n && n <= \length(A);
+{
+  int sum = 0;
+  for (int i = 0; i < n; i++) {
+    sum = sum + A[i];
+  }
+  return sum;
+}
+```
+
+There are a couple of additional statements specific to the flow of control in loops, and only permitted inside lloops.  One is `break;`, which exits the loop immediately when encountered (continuing with the statement following the loop).   Uses of `break;` make it more difficult to reason about loops because we now have to account for multiple ways to exit it, but it can sometimes be the best way to express the desired flow of control.
+
+For example, if we  want to stop the iteration once we encounter a negative number acting as a so-called *sentinal value*, we might write:
+
+```c
+int sum_to_neg1(int[] A, int n)
+//@requires 0 <= n && n <= \length(A);
+{
+  int sum = 0;
+  for (int i = 0; i < n; i++) {
+    if (A[i] < 0) break;  /* exit loop if encountering neg. num. */
+    sum = sum + A[i];
+  }
+  return sum;
+}
+```
+
+Alternatively, we can sometimes pack the exceptional condition into the exit condition.
+
+```c
+int sum_to_neg2(int[] A, int n)
+//@requires 0 <= n && n <= \length(A);
+{
+  int sum = 0;
+  for (int i = 0; i < n && A[i] >= 0; i++) {
+    sum = sum + A[i];
+  }
+  return sum;
+}
+```
+
+Which solution to chose is largely a matter of taste.  This is an example, by the way, where the *short-circuiting* nature of boolean conjunction `&&` is important.  It would be a bug to write
+
+```c
+  for (int i = 0; A[i] >= 0 && i < n; i++) /* bug! */
+    sum = sum + A[i];
+```
+
+because on the last iteration, i may be equal to n, and accessing A[n] is out-of-bounds.
+
+Another statement only valid inside loops is `continue;` which is rarely used.  When encountered it skips the rest of the body and goes immediately to the `step` statement.
+
+If there are *nested loops*, the `break;` or `continue;` statement will always apply to the innermost loop.
+
+<a name="while-loops">
+### While Loops
+</a>
+
+While-loops are simpler and more flexible than for-loops.  They are usually appropriate if the structure of the iteration is more complex so that it would be difficult to pack the conditions all on the same line as in a for-loop.  The general form is
+
+```c
+while (e) body
+```
+
+It is executed as follows:
+
+* Evaluate e.  If it returns `true` go to 2; otherwise exit the loop.
+* Execute `body`.
+* Go to 1.
+
+Here is
+
+<a name="selecting-control">
+## Selecting Control Structure
+</a>
+
+The main techniques for systematically repeated computation are *recursion* and *loops*.  Choosing between them is often not easy and sometimes a matter of taste.  Generally, the pattern of traversal of a data structure follows its definition, which suggests that we traverse "linear" data structures like arrays in loops and tree-like data structures with recursion.  Also, when computation appears highly imperative, making a lot of changes to memory, loops are often preferable while for pure computation, recursion tends to be more elegant.
+
+Once we have decided that a loop is appropriate, we still have to chose between two styles of loops: for-loops and while-loops.
+
+
 
 <a name="returns">
 ## Returns
