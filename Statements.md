@@ -143,6 +143,30 @@ A very common case is `increment by 1` or `decrement by 1`, so there are the add
 
 Stylistically we feel that the few characters saved are rarely worth using compound assignment, except for increment (`x++`) and decrement (`x--`) which yield easily recognizable patterns of iteration.
 
+<a name="expressions-as-statements">
+## Expressions as Statements
+</a>
+
+Instead of assignments `x = e;`, we can also calculate the value of an expression and throw away its value (if it has one) by simply giving the expression itself as a statement, `e;`.  The only reason to do this would be to obtain the effect of the expression e which would therefore be a function call.  Generally, it is good style if functions called in this manner do *not* return a value, but have the pseudo-return type `void`.  The following `print_array` function is executed only for its effect (namely, to display the content of the given array).  In its body, it calls `print` and `printint`, which are functions in the `conio` library`, each of which also has return type `void`.
+
+```c
+/* file print_array.c0 */
+#use <conio>
+
+void print_array(int[] A, int n, string array_name)
+//@requires 0 <= n && n <= \length(A);
+{
+  for (int i = 0; i < n; i++) {
+    print(array_name);
+    print("["); printint(i); print("] = ");
+    printint(A[i]);
+    print("\n");
+  }
+  return;
+}
+```
+
+
 <a name="blocks">
 ## Blocks
 </a>
@@ -382,12 +406,10 @@ In the case of `return e;`, we evaluate e and returns its value as the value of 
 
 The form `return;` is used for functions whose return "type" is the special keyword `void`.  This means the functions is to be only executed for effect, but does not actually return a value.  A trailing `return;` at the end of a function body may be omitted, but it is helpful to be explicit to avoid the impression is may have been forgotten.
 
-The `fib_array` function below computes an array of the first n Fibonacci numbers and returns it; the `print_array` function only prints the elements of an array but returns no value.
+The `fib_array` function below computes an array of the first n Fibonacci numbers and returns it; the `print_array` function (shown [above](#wiki-print-array)) just has an effect of display the array.
 
 ```c
-/* file print_array.c0 */
-#use <conio>
-
+/* file fib.c0 */
 int[] fib_array(int n)
 //@requires n >= 0;
 {
@@ -399,25 +421,12 @@ int[] fib_array(int n)
     A[i] = A[i-1] + A[i-2];
   return A;
 }
-
-void print_array(int[] A, int n, string array_name)
-//@requires 0 <= n && n <= \length(A);
-{
-  for (int i = 0; i < n; i++) {
-    print(array_name);
-    print("["); printint(i); print("] = ");
-    printint(A[i]);
-    print("\n");
-  }
-  return;
-}
 ```
 
-The final `return;` statement in the body of a function may be omitted, but this would be considered poor style.
 For example:
 
 ```
-% coin -d print_array.c0
+% coin -d fib.c0 print_array.c0
 Coin 0.2.8 'Penny'(r2229M, Mon Aug 22 12:16:27 EDT 2011)
 Type `#help' for help or `#quit' to exit.
 --> print_array(fib_array(20), 20, "fib");
@@ -447,4 +456,27 @@ fib[19] = 4181
 <a name="semicolons">
 ## Semicolons
 </a>
+
+Sometimes, error messages given by the compiler on omitted or extraneous semicolons can be difficult to understand.  It might help to understand the "logic" behind the use of semicolons (`;`).  In C0, `;` is not a separator for statements, but a terminator for certain statements.
+
+We call statement which contain other statements within them *complex statements*.  In C0, the complex statements are [conditionals](#wiki-conditionals) (`if`), [loops](#wiki-loops) (`for` and `while`), and [blocks](#wiki-blocks) (`{ ... }`).  The rule is that complex statements are **not** followed by a semicolon; all others are.  This usually means that one-line statements are followed by semicolons and others are not.  For example, the conditional
+
+```c
+if (x < 0) return -1;
+```
+
+is a complex statement (and therefore has *no* semicolon), but the then-branch `return -1;` is a simple statement and therefore is terminated by a semicolon.
+
+Also, at the top level in a file we have structure definitions, function definitions, and type definitions, as well as structure declarations, function declarations, and use declarations.  Only function definitions (whose bodies are complex statements) and use declarations (which go on a single line) are **not** followed by a semicolon.  A slight inconsistency here is present by struct definitions,
+
+```c
+struct s {
+  t1 f1;
+  ...
+  tn fn;
+};
+```
+
+where the trailing semicolon is an artifact of the way C interprets such definition.
+
 
