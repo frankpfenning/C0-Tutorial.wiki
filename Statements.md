@@ -1,6 +1,6 @@
 Statements (sometimes called *commands*) are executed for their effect.  Such effects can be on the values of variables, on the contents of the store, or externally visible effects such as input or output.  Statements form the body of functions, but they cannot be directly embedded into expressions.  However, we can cause a statement to be executed inside an expression by calling a function whose body (by definition) is again a statement.
 
-We broadly distinguish six classes of statements: [variable declarations](#wiki-variable-declarations), [assignments](#wiki-assignments), [blocks](#wiki-blocks), [conditionals](#wiki-conditionals), [loops](#wiki-loops), and [returns](#wiki-returns).
+We broadly distinguish seven classes of statements: [variable declarations](#wiki-variable-declarations), [assignments](#wiki-assignments), [expressions as statements](#wiki-expressions-as-statements), [blocks](#wiki-blocks), [conditionals](#wiki-conditionals), [loops](#wiki-loops), and [returns](#wiki-returns).
 
 <a name="variable-declarations">
 ## Variable Declarations
