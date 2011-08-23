@@ -131,6 +131,18 @@ More generally, the left-hand side of an assignment can denote a *memory locatio
 <tr><td><code>struct s</code></td><td><code>lv.f</code></td><td><code>lv.f = e</code></td><td>write value of e to field f of struct lv</td></tr>
 </table>
 
+<a name="compound-assignments">
+### Compound Assignments
+</a>
+
+C0, like C, offers some short-hands for certain kinds of assignments.  These shorthands exist primarily for historical reasons.  Informally, we might say "increment x by 5".  The straightforward code for this is `x = x + 5;`, which mentions the variable x twice.  The shorthand combines the assignment with the operator, and we can write `x += 5;` which expands into the previous assignment.  For any appropriate binary operator in the language, we have a corresponding compound operator (`+=`, `-=`, `*=`, `\=`, `%=`, `&=`, `^=`, `|=`, `<<=`, `>>=`).
+
+Compound operators can be applied to more complex values, which is marginally more useful.  For example, to mask the array element at `j*width+i` to the lowest 24 bits, we can write `A[j*width+i] &= 0x00FFFFFF;` which otherwise would seem more complicated (`A[j*width+i] = A[j*width+i] & 0x00FFFFFF;`).  However, we can also compute `j*width+i` as a temporary value and use it on both sides, or we can write a function `mask24`, or we can rely on the compiler to avoid the recomputation if the index expression has no function calls itself.  This last point is a subtlety: if we write `lv += e`, then `lv` will only be evaluated once, while in the expanded assignment `lv = lv + e`, `lv` would be evaluated twice.
+
+A very common case is `increment by 1` or `decrement by 1`, so there are the additional statements `lv++` and `lv--` for l-values `lv`, which expand into `lv += 1` and `lv -= 1` respectively.
+
+Stylistically we feel that the few characters saved are rarely worth using compound assignment, except for increment (`x++`) and decrement (`x--`) which yield easily recognizable patterns of iteration.
+
 <a name="blocks">
 ## Blocks
 </a>
@@ -327,7 +339,25 @@ It is executed as follows:
 * Execute `body`.
 * Go to 1.
 
-Here is
+Here is an example of Euclid's algorithm for the greatest common divisor on strictly positive numbers, written in the form of a loop.  It uses the recurrence
+
+* gcd(x,0) = x
+* gcd(x,y) = gcd(y, x mod y)
+
+```c
+int gcd(int x, int y)
+//@requires x > 0 && y > 0;
+{
+  while (y != 0) {
+    int r = x % y;
+    x = y;
+    y = r;
+  }
+  return x;
+}
+```
+
+Again, we have `break;` (to exit the loop) and `continue;` (to skip the remaining statements in the loop body) as additional control constructs.  Since there is no `step` statement as in for-loops, `continue;` will simply proceed directly to apply the exit test.
 
 <a name="selecting-control">
 ## Selecting Control Structure
@@ -335,13 +365,84 @@ Here is
 
 The main techniques for systematically repeated computation are *recursion* and *loops*.  Choosing between them is often not easy and sometimes a matter of taste.  Generally, the pattern of traversal of a data structure follows its definition, which suggests that we traverse "linear" data structures like arrays in loops and tree-like data structures with recursion.  Also, when computation appears highly imperative, making a lot of changes to memory, loops are often preferable while for pure computation, recursion tends to be more elegant.
 
-Once we have decided that a loop is appropriate, we still have to chose between two styles of loops: for-loops and while-loops.
-
-
+Once we have decided that a loop is appropriate, we still have to chose between two styles of loops: for-loops and while-loops.  The rule of thumb is to use for-loops for simple iterations through arrays as long as initializer, exit condition and step all fit onto one line, and while-loops for more complicated iterations.
 
 <a name="returns">
 ## Returns
 </a>
+
+Because the body of a function is a block (and therefore a statement), it does not return a value.  Therefore, we need an explicit return statement.  It has two forms
+
+```c
+return e;  /* return value of e */
+return;    /* return void */
+```
+
+In the case of `return e;`, we evaluate e and returns its value as the value of the current function's invocation.  This requires that the return type of the function is the same as the type of e; otherwise the compiler will give an error message.  We have already seen this form of return statement in the examples.
+
+The form `return;` is used for functions whose return "type" is the special keyword `void`.  This means the functions is to be only executed for effect, but does not actually return a value.  A trailing `return;` at the end of a function body may be omitted, but it is helpful to be explicit to avoid the impression is may have been forgotten.
+
+The `fib_array` function below computes an array of the first n Fibonacci numbers and returns it; the `print_array` function only prints the elements of an array but returns no value.
+
+```c
+/* file print_array.c0 */
+#use <conio>
+
+int[] fib_array(int n)
+//@requires n >= 0;
+{
+  int[] A = alloc_array(int, n);
+  if (n > 0) A[0] = 0;
+  if (n > 1) A[1] = 1;
+  for (int i = 2; i < n; i++)
+    //@loop_invariant i >= 2;
+    A[i] = A[i-1] + A[i-2];
+  return A;
+}
+
+void print_array(int[] A, int n, string array_name)
+//@requires 0 <= n && n <= \length(A);
+{
+  for (int i = 0; i < n; i++) {
+    print(array_name);
+    print("["); printint(i); print("] = ");
+    printint(A[i]);
+    print("\n");
+  }
+  return;
+}
+```
+
+The final `return;` statement in the body of a function may be omitted, but this would be considered poor style.
+For example:
+
+```
+% coin -d print_array.c0
+Coin 0.2.8 'Penny'(r2229M, Mon Aug 22 12:16:27 EDT 2011)
+Type `#help' for help or `#quit' to exit.
+--> print_array(fib_array(20), 20, "fib");
+fib[0] = 0
+fib[1] = 1
+fib[2] = 1
+fib[3] = 2
+fib[4] = 3
+fib[5] = 5
+fib[6] = 8
+fib[7] = 13
+fib[8] = 21
+fib[9] = 34
+fib[10] = 55
+fib[11] = 89
+fib[12] = 144
+fib[13] = 233
+fib[14] = 377
+fib[15] = 610
+fib[16] = 987
+fib[17] = 1597
+fib[18] = 2584
+fib[19] = 4181
+--> 
+```
 
 <a name="semicolons">
 ## Semicolons
