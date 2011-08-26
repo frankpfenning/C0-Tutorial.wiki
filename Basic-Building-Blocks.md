@@ -22,7 +22,7 @@ The following are the basic types of C0:
 
 Expressions in C0 have a unique type.  They are evaluated to return a value of the given type; what happens with this value depends on where the expression occurs in a program.  In the simplest scenario, we are in the [[coin]] interpreter so the value of an expression is simply printed back.  For example:
 
-```
+```coin
 % coin
 Coin 0.2.6 "Penny" (r2087, Fri May 27 12:10:21 EDT 2011)
 Type `#help' for help or `#quit' to exit.
@@ -35,7 +35,7 @@ Here, the first line `% coin` starts up *coin* from a shell.  The expression we 
 
 As a second example we write a boolean expression.
 
-```
+```coin
 --> 3 == 8;
 false (bool)
 --> 
@@ -45,7 +45,7 @@ false (bool)
 
 Most types have some built-in constants.  The value of a constant is the constant itself.  We show a few examples; more can be found under the discussion of the individual types.
 
-```
+```coin
 --> 42;
 42 (int)
 --> true;
@@ -59,7 +59,7 @@ true (bool)
 
 Variables in C0 must be declared explicitly with their type.  They can be initialized at the declaration site, or separately by a later assignment. In the example below, we show the two ways variables can be declared and initialized.
 
-```
+```coin
 --> int x = 42;
 x is 42 (int)
 --> int y;
@@ -106,7 +106,7 @@ The `@requires` clause specifies that the exponent e should be greater or equal 
 
 To experiment with this function, we give the file name (`exp.c0`) as an argument when we invoke *coin*.
 
-```
+```coin
 % coin exp.c0
 Coin 0.2.6 "Penny" (r2087, Fri May 27 12:10:21 EDT 2011)
 Type `#help' for help or `#quit' to exit.
@@ -121,7 +121,7 @@ Type `#help' for help or `#quit' to exit.
 
 We can examine all functions that are loaded using the `#functions` directive.  You can see a list of all available *coin* directives with `#help`.
 
-```
+```coin
 --> #functions
 int exp(int b, int e);
 --> 
@@ -202,7 +202,7 @@ Here, `print("\n")` prints the newline character `\n` (the only character in the
 
 Here is a sample run of this function in *coin*.
 
-```
+```coin
 % coin expprint.c0
 Coin 0.2.6 "Penny" (r2087, Fri May 27 12:10:21 EDT 2011)
 Type `#help' for help or `#quit' to exit.
