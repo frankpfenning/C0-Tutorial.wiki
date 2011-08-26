@@ -1,37 +1,31 @@
 <!DOCTYPE html>
-
 <html>
-  <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
-    <title>{{ page.title }}</title>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
     <link rel="stylesheet" href="{{ wiki.base_path }}css/gollum.css" type="text/css" charset="utf-8" />
     <link rel="stylesheet" href="{{ wiki.base_path }}css/template.css" type="text/css" charset="utf-8" />
-  </head>
 
-  <body>
-    <div id="main">
-      <div class="site">
-        <div id="guides">
-          <div class="guide">
-            <div class="main">
-              <div class="actions">
-                <div>
-                  <a href="{{ wiki.base_path }}Home.html">Home</a>
-                </div>
-              </div>
-              <h1>{{ page.title }}</h1>
-              <div class="content wikistyle gollum {{ page.format }}">
-                {{ page.content }}
-              </div>
-            </div>
-          </div>
-          <div class="admin">
-            <div style="float: left;">
-              <small>Last edited by <b>{{ page.author }}</b>, {{ page.date }}</small>
-            </div>
-          </div>
-        </div>
-      </div>
+  <title>C0 Tutorial - {{ page.title }}</title>
+</head>
+<body>
+    
+<div id="wiki-wrapper" class="page">
+<div id="head">
+  <h1>Home</h1>
+</div>
+<div id="wiki-content">
+  <div class="wrap  ">
+    <div id="wiki-body" class="gollum-{{ page.format }}-content">
+      <div id="template">
+{{ page.content }}
+      </div> 
     </div>
-  </body>
+  </div>
+</div>
+<div id="footer">
+  <p id="last-edit">Last edited by <b>{{ page.author }}</b>, {{ page.date }}</p>
+</div>
+</div>
+
+</body>
 </html>
