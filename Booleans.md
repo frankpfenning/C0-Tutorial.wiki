@@ -23,7 +23,7 @@ You can see this from the definitions in terms of conditional expressions above.
 
 Here is a simple example where this is important.  `find(x, A, n)` is intended to return an index i such that A[i] = x or -1 (if no such i exists).  We write a partial specification of this behavior, stating that the result i must either be -1, or it is in the range from 0 to n-1 and then A[i] must be equal to x.
 
-```c
+```c0
 int find(int x, int[] A, int n)
 //@requires 0 <= n && n <= \length(A);
 //@ensures \result == -1 || (0 <= \result && \result < n && A[\result] == x);
