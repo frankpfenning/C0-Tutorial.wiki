@@ -57,7 +57,7 @@ Last position: <stdio>:1.1-1.11
 --> 
 ```
 
-<a name="for-loops">
+<a name="wiki-for-loops">
 ## For Loops to Traverse Arrays
 </a>
 
@@ -75,7 +75,7 @@ Characteristically, the exit condition of the loop test `i < n` where i is the a
 
 After we type in the first line (the header of the for-loop), *coin* responds with the prompt `...` instead of `-->`.  This indicates that the expression or statement it has parsed so far is incomplete.  We complete it by supplying the body of the loop, the assignment `A[i] = i;`.  Note that no assignment effect is printed.  This is because the assignment is part of a loop.  In general, *coin* will only print effects of top-level statements such as assignments, because when a complicated program is executed, a huge number of effects could be taking place.
 
-<a name="loop-invariants">
+<a name="wiki-loop-invariants">
 ## Loop Invariants
 </a>
 
@@ -118,7 +118,7 @@ Now let's verify that all array accesses are guaranteed to be in bounds.
 
 In the last case, we do not reason about how the loop operates but rely on the loop invariant instead.  This is crucial, since the loop invariant is supposed to contain all the relevant information.
 
-<a name="aliasing">
+<a name="wiki-aliasing">
 ## Aliasing
 </a>
 
@@ -192,7 +192,7 @@ A[9] is 17 (int)
 --> 
 ```
 
-<a name="implementation-note">
+<a name="wiki-implementation-note">
 ## Implementation Note
 </a>
 

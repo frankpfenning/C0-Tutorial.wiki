@@ -79,7 +79,7 @@ Besides constants and variables, expressions are constructed with *operators* an
 
 In addition to operators, C0 expressions can also call functions which are either defined in a C0 library or in a program.  A function called g is called as `g(e1,...,en)`, where `e1` through `en` are expressions and the function takes n arguments.
 
-<a name="functions">
+<a name="wiki-functions">
 ## Functions
 </a>
 
@@ -174,7 +174,7 @@ We also see here the sequencing of statements, `{ s1 s2 ... sk }`, enclosed in c
 
 An important concept in programming languages is that of *variable scope*.  In C0, variables have so-called *lexical scope*, which means that variables can be used only after they have been declared, and only in the block that they are declared in.  Similarly, variables denoting functions parameters (here: b and e) can only be used inside this function.  Both are examples of *local variables*.  Variables declared in different functions never have anything to do with each other, because C0 does not have so-called *global* variables.
 
-<a name="libraries">
+<a name="wiki-libraries">
 ## Libraries
 </a>
 

@@ -56,7 +56,7 @@ p->age is 48 (int)
 --> 
 ```
 
-<a name="type-definitions">
+<a name="wiki-type-definitions">
 ## Type Definitions
 </a>
 
@@ -88,7 +88,7 @@ p->id is 15122 (int)
 
 C0 does not get confused, because a *type name* `person` is distinct from a *struct name* `person`.  A struct name can only appear right after `struct` and forms a type, while a type name by itself stands for a type.
 
-<a name="data-structure-invariants">
+<a name="wiki-data-structure-invariants">
 ## Data Structure Invariants
 </a>
 
@@ -118,7 +118,7 @@ Recall that the type `person` stands for `struct person*`, so the argument to `i
 
 Remember: **We must be able to show from the contracts that every dereference of a pointer (with `*p` or `p->f`) in a correct program is safe in the sense that p is not `NULL`**.
 
-<a name="recursive-structs">
+<a name="wiki-recursive-structs">
 ## Recursive Structs
 </a>
 
