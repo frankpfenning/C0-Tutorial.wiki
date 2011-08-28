@@ -12,7 +12,8 @@ Type `#help' for help or `#quit' to exit.
 You have to escape backslash (\) and doublequote (") but not single quote (')
 --> print("Write \\\\ for \\ and \\\" for \" inside strings\n");
 Write \\ for \ and \" for " inside strings
--->```
+-->
+```
 
 The C0 language does not provide any direct means of manipulating strings, but the `conio` (console input/output) and `string` libraries provides some basic functionality.
 
