@@ -23,7 +23,7 @@ The C0 language does not provide any direct means of manipulating strings, but t
 
 The `conio` library is included in C0 source files with `#use <conio>` at the top, or with `-l conio` when invoking *coin*.  It provides the following functions related to strings.
 
-```c
+```c0
 void print(string s);  /* print s to standard output (console) */
 void println(string s);  /* print s to standard output, with a trailing newline */
 void readline();  /* read a line from standard input (console); */
@@ -36,7 +36,7 @@ void readline();  /* read a line from standard input (console); */
 
 The `string` library has a few simple primitives for manipulating strings.  In addition, it provides a general and efficient way to convert between character arrays and strings.  Here are some of the salient functions; you should consult the library specification for more.
 
-```c
+```c0
 int string_length(string s);  /* number of characters in s */
 string string_join(string a, string b);  /* concatenate a and b */
 string string_sub(string a, int start, int end)  /* substring a[start..end) */
@@ -57,7 +57,7 @@ string string_fromchar(char c)
 
 Finally, the general conversions between strings and character arrays.  In deference to the C conventions, a character array we would like to treat as a string has to have the `NUL` character (`\0`), which is not included in string itself but is seen to terminate it.  This means that a character array will hold one more character than the string.  This is a common source of errors in C programming, so you have to remind yourself of this.
 
-```c
+```c0
 char[] string_to_chararray(string s)  /* characters of s, adding a trailing '\0' */
   //@ensures \length(\result) == string_length(s) + 1;
   ;
@@ -73,7 +73,7 @@ string string_from_chararray(char[] A) /* characters of A up to (but not includi
 
 Here is some sample code that converts uppercase characters A-Z to their lowercase equivalent a-z.  We start with a function to convert individual characters, using the `char_ord` and `char_chr` functions to convert between characters and their ASCII code.  We exploit that characters in the range A-Z have consecutive codes, as do a-z.
 
-```c
+```c0
 #use <string>
 
 char char_tolower(char c) {
@@ -89,7 +89,7 @@ char char_tolower(char c) {
 
 Now we use this in a function that takes a string and constructs a new string.  It views the input string as a character array A, and constructs the output in a new character array B which is turned into a string just before we return.  We state in the postcondition that the length of the output string in the same as the input.  Of course, this is not a full specification, but states a useful invariant property.
 
-```c
+```c0
 string string_lower(string s)
 //@ensures string_length(s) == string_length(\result);                                                                           
 {
@@ -106,7 +106,7 @@ string string_lower(string s)
 Note that B (and also A) are arrays of length `len+1`, to account for the trailing `'\0'`.  Because `'\0'` is the default value of type `char`, the array B will be initialized with all NUL characters in all entries.  This makes the last assignment redundant, strictly speaking.  However, the code is much clearer, and the role of the extra character in the array B explicated, so it is good style to write the code as above.  A slightly less perspicuous alternative would be
 
 
-```c
+```c0
 string string_lower(string s)
 //@ensures string_length(s) == string_length(\result);                                                                           
 {
