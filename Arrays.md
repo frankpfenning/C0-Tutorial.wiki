@@ -2,7 +2,7 @@ We write `t[]` for the type of arrays with elements of type t.  Note that t is a
 
 Arrays are of a fixed size, and they must be explicitly allocated using the expression `alloc_array(t, n)`.  Here t is the type of the array elements, and n is their number.  Let's try in coin:
 
-```
+```coin
 % coin
 Coin 0.2.6 "Penny" (r2087, Fri May 27 12:10:21 EDT 2011)
 Type `#help' for help or `#quit' to exit.
@@ -13,13 +13,13 @@ A is 0xECE2FFF0 (int[] with 10 elements)
 
 The result may be surprising: A is an array of integers with 10 elements (obvious), but what does it mean to say
 
-```
+```c
 A is 0xECE2FFF0
 ```
 
 ?  As we discussed in the section on [integers](ints), variables can only hold values of a fixed size, the *word size* of the machine.  An array of 10 integers would be 10 times this size, so we cannot hold it directly in the variable A.  Instead, the variable A holds the *address* in memory where the actual array elements are stored.  In this case, the address happens to be `0xECE2FFF0` (incidentally presented in [hexadecimal](integers#wiki-hexadecimal)), but there is no guarantee that the next time you run *coin* you will get the same address.  Fortunately, this is okay because you cannot actually ever do anything directly with this address as a number.  Instead we access the array elements using the syntax `A[i]` where 0 &le; i < n, where n is the length of the array.  We say that arrays are *0-based* because elements are numbered starting at 0.  For example:
 
-```
+```coin
 --> A[0];
 0 (int)
 --> A[1];
@@ -40,7 +40,7 @@ We notice that after allocating the array, all elements appear to be 0.  This is
 How do we change an element of an array?  We can use it on the left-hand size of an assignment.  We can set `A[i] = e` as long as e is an expression of the right type for an array element.  For example:
 
 
-```
+```coin
 --> A[0] = 0; A[1] = 1; A[2] = 2;
 A[0] is 0 (int)
 A[1] is 1 (int)
@@ -50,7 +50,7 @@ A[2] is 2 (int)
 
 Recall that an assignment (like `A[0] = 0;`) is a statement and as such has an effect, but no value.  *coin* will print back the effect of the assignment.  Here we have given three statements together, so all three effects are shown.  Again, exceeding the array bounds will result in an error message and the program aborts.
 
-```
+```coin
 --> A[10] = 10;
 Error: accessing element 10 in 10-element array
 Last position: <stdio>:1.1-1.11
@@ -63,7 +63,7 @@ Last position: <stdio>:1.1-1.11
 
 A common pattern of access and traversal of arrays is for-loops, where the index i is counted up from 0 to the length of the array.  To continue the example above, we can assign i to the ith element of the array as follows:
 
-```
+```coin
 --> for (int i = 0; i < 10; i++)
 ... A[i] = i;
 --> A[7];
@@ -124,13 +124,13 @@ In the last case, we do not reason about how the loop operates but rely on the l
 
 We have seen assignments to array elements, such as `A[0] = 0;`.  But we have also seen assignments to array variables themselves, such as
 
-```
+```c
 int[] A = alloc_array(int, n);
 ```
 
 What do they mean?  To explore this, we separate the declaration of array variable (here: F and G) from assignment to them.
 
-```
+```coin
 --> int[] F;
 --> int[] G;
 --> F = fib(15);
@@ -144,7 +144,7 @@ G is 0xF6969A30 (int[] with 10 elements)
 
 The first assignment to F is as expected: it is the address of an array of Fibonacci numbers with 15 elements.  When we set G = F, G and F (as variables) *hold the same address*!  Holding the same address means that F and G are *aliased*.  When we make the second assignment to G (changing its value) we get a new array, which is in fact smaller and definitely no longer aliased to F (not the different address).  Aliasing (or the lack thereof) is crucial, because modifying one of two aliased arrays will also change the other.  For example:
 
-```
+```coin
 --> int[] A = alloc_array(int, 5);
 A is 0xE8176FF0 (int[] with 5 elements)
 --> int[] B = A;
@@ -174,7 +174,7 @@ int[] array_copy(int[] A, int n)
 
 For example, we can create B as a copy of A, and now assigning to the copy of B will not affect A.  We will invoke *coin* with the `-d` flag to make sure that if a pre- or post-condition or loop invariant is violated we get an error message.
 
-```
+```coin
 % coin copy.c0 -d
 Coin 0.2.6 "Penny" (r2087, Fri May 27 12:10:21 EDT 2011)
 Type `#help' for help or `#quit' to exit.
