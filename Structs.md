@@ -12,7 +12,7 @@ declares `struct person` to a type whose values are tuples consisting of an `id`
 
 The C0 programming language does not provide any explicit notation for values of type `struct s`.  Such values are *large* and cannot be held directly in a variable.  Instead, they must be in allocated memory.  For example, trying to declare a variable of struct type will fail:
 
-```
+```coin
 % coin struct.c0
 Coin 0.2.7 "Penny" (r2209M, Thu Aug 18 14:07:47 EDT 2011)
 Type `#help' for help or `#quit' to exit.
@@ -25,7 +25,7 @@ use struct person*
 
 Instead, the variable must be a *pointer to* a struct, which at some point should be allocated in memory before we access it.
 
-```
+```coin
 --> struct person* p;
 --> p = alloc(struct person);
 p is 0xFFAFFF80 (struct person*)
@@ -34,7 +34,7 @@ p is 0xFFAFFF80 (struct person*)
 
 Note that `struct person*` should be read as `(struct person)*`, although the latter is not legal syntax.  Once we have a pointer to a struct, we can read its component values value using the `p -> f` notation, where p is a pointer to a struct s and f is a valid field for a struct s.
 
-```
+```coin
 --> p->id;
 0 (int)
 --> p->name;
@@ -46,7 +46,7 @@ Note that `struct person*` should be read as `(struct person)*`, although the la
 
 We see that each field has been initialized to the default value of the given type.  We can explicitly write the fields of a struct by using this notation on the left-hand side of an assignment.
 
-```
+```coin
 --> p->id = 15122;
 p->id is 15122 (int)
 --> p->name = "Cap'n Crunch";
@@ -62,7 +62,7 @@ p->age is 48 (int)
 
 Because structs cannot be held directly in variables (must be in memory), they occur only at memory addresses of array elements, pointers, or possibly as parts of other structs.  By far the most common case is the use of pointers to structs, like `struct person *` in the example above.  Because this is an awkward phrase, it is common to define a new type which is a synonym for a pointer to a struct.  We do this with a `typedef t a;` definition, where t is an arbitrary type, and a is its new name.  Rephrasing the example above:
 
-```
+```coin
 /* file struct.c0 */
 struct person {
   int id;
@@ -74,7 +74,7 @@ typedef struct person* person;
 
 Now we can use `person` as a shorthand for `struct person*`.
 
-```
+```coin
 % coin struct.c0 
 Coin 0.2.7 "Penny" (r2209M, Thu Aug 18 14:07:47 EDT 2011)
 Type `#help' for help or `#quit' to exit.
@@ -159,7 +159,7 @@ list cons(int x, list l) {
 
 For example, we can build a list of two elements using the functions above and then examine the elements using the arrow (`->`) notation.
 
-```
+```coin
 % coin list.c0
 Coin 0.2.7 "Penny" (r2209M, Thu Aug 18 14:07:47 EDT 2011)
 Type `#help' for help or `#quit' to exit.
