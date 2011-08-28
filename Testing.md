@@ -1,4 +1,9 @@
 ```c0
+struct foo foo(int a);
+foo bar(int b);
+struct foo foo(int a) {}
+foo bar(jnt b) {}
+
 int main(int foo) {
   t x = 4 ;
   int y = 0x12;
