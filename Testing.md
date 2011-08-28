@@ -1,8 +1,8 @@
 ```c0
 int main(int foo) {
   t x = 4 ;
-  int y = 7;
-  x + 6;
+  int y = 0x12;
+  x + 0xFF ;
   q s = 19;
 
   while ()
