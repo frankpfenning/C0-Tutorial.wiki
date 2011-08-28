@@ -8,14 +8,14 @@ We broadly distinguish seven classes of statements: [variable declarations](#wik
 
 Variables in C0 must be declared with their type.  This serves as unambiguous documentation as to the values the variable may hold and enables the compiler to issue an error message should a variable be used incorrectly.  There are two forms of variable declarations
 
-```c
+```c0
 t x;      /* uninitialized variable */
 t x = e;  /* initialized variable */
 ```
 
 where `t` is a type, `x` is a variable, and `e` is an expression.  Variables also have a definitive scope, and they can only be used within that scope.  The scope extends from the statement immediately following the declaration until the end of the current [block](#wiki-blocks) of statements.  Here is a simple example, computing the factorial function.
 
-```c
+```c0
 /* file fact.c0 */
 int factorial(int n)
 //@requires n >= 0;
@@ -33,7 +33,7 @@ int factorial(int n)
 The body of the function is a block of four statements: two declarations (`result`, `i`), a while-loop, and a return statement.  The scope of variable `result` is lines 2-6; the scope if `i` is lines 3-6.  The following function would be an error:
 
 
-```c
+```c0
 /* file fact-e1.c0 */
 int factorial(int n)
 //@requires n >= 0;
