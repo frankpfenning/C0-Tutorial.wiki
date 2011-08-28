@@ -90,7 +90,7 @@ A simple example of a function is the exponential function, which takes a base b
 
 and applies when the exponent is positive (greater or equal to 0).  In particular, we define 0<sup>0</sup> = 1.  The definition of the function has to be in a file, here called `exp.c0`.  A file can contain the definitions of multiple functions, although in the example we have only one.
 
-```c
+```c0
 /* file exp.c0 */
 int exp(int b, int e)
 //@requires e >= 0;                                                                          
@@ -135,7 +135,7 @@ We do not see the definition of the function, but we see its *declaration*.  We 
 
 We give here a short introduction; see [[statements]] for more thorough coverage.  The body of a function definition is a *statement*.  As such it is executed for its effect, but a function is supposed to return a value (unless its return type is `void`).  Thus we have a special statement, `return e;`, which is used to return the value of the expression e from the current function.  We see this in the exponential function shown above.
 
-```c
+```c0
 /* file exp.c0 */
 int exp(int b, int e)
 //@requires e >= 0;                                                                          
@@ -153,7 +153,7 @@ Another example of a statement is a while loop, `while (e) s` which first tests 
 
 As an example, here is a version of the exponential function using a loop, which also uses variable declarations, variable assignments, and sequences of statements.
 
-```c
+```c0
 /* file exploop.c0 */
 int exploop(int b, int e)
 //@requires e >= 0;
@@ -180,7 +180,7 @@ An important concept in programming languages is that of *variable scope*.  In C
 
 C0 uses a few predefined libraries that supply some standard functions.  The most commonly used ones are `conio` for input/ouput and `string` for string manipulation.  We import a library lib with `#use <lib>` at the top of a file.  The following example function `expprint(int b, int e)` prints the powers b<sup>0</sup>, b<sup>1</sup>, ..., b<sup>e-1</sup>, each on a separate line.
 
-```c
+```c0
 /* file expprint.c0 */
 #use <conio>
 

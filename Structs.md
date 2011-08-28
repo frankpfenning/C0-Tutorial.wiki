@@ -1,6 +1,6 @@
 A *struct* aggregates data of different type.  Structs must be declared so that the compiler can check that its components are used at the correct types.  For example,
 
-```c
+```c0
 struct person {
   int id;
   string name;
@@ -94,7 +94,7 @@ C0 does not get confused, because a *type name* `person` is distinct from a *str
 
 Not all values of a given type actually make sense as an instance of a data structure.  The purpose of *data structure invariants* is to capture some requirements on valid instances of the data structure, which often comes down to properties of the structs used to implement them.  In the example above, we might require both the `id` and the `age` to be positive, and also put some sanity check on it.  First, informally as a comment:
 
-```c
+```c0
 /* file struct.c0 */
 struct person {
   int id;       /* id > 0 */
@@ -105,7 +105,7 @@ struct person {
 
 As a second step, we write a function to check the validity of the data structure that incorporates the invariants.  Such a function should return a boolean, and it is intended to be used in pre- and post-conditions for functions and loop invariants.
 
-```c
+```c0
 bool is_person(person p) {
   if (p == NULL) return false;        /* test this first! */
   if (!(p->id > 0)) return false;     /* so that this dereference is safe */
@@ -124,7 +124,7 @@ Remember: **We must be able to show from the contracts that every dereference of
 
 A very common case in the implementation of data structures are *recursive structs*, which are a particular form of *recursive types* in programming languages in general.  The following states that a list has a `data` and a `next` field, where the `next` field points to another list.  This kind of structure is usually called a *linked list*.
 
-```c
+```c0
 struct list {
   int data;
   struct list* next;
@@ -136,7 +136,7 @@ This is a description of the structure of a data structure, it is not code that 
 
 The first function below, `nil()`, constructs the empty list, while the second function `cons(x,l)` adds an additional item x to the front of the list l.
 
-```c
+```c0
 /* file list.c0 */
 struct list {
   int data;
@@ -180,7 +180,7 @@ Note that p itself is printed as an address, as is `p->next`.
 
 A deceptively simple problem is that computing the length of a linked list.  The problem is that a list could by cyclic, with the `next` pointer addressing some earlier element in the list.  It is possible to check for this, but here we just make it an informally stated requirement.  The code below will abort if given a cyclic list, because eventually the `assert` statement will fail and an error will be signaled.
 
-```c
+```c0
 /* length(l) = length of l */
 /* l must be acyclic and shorter than 2^31 elements */
 int length(list l)

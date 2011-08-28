@@ -58,7 +58,7 @@ Unable to load files, exiting...
 
 Because it is a frequent source of error in an imperative language, we disallow that a variable is redeclared in its scope, even it would be with the same type as before.  For example:
 
-```c
+```c0
 /* file fact-e2.c0 */
 
 int factorial(int n)
@@ -91,7 +91,7 @@ This is allowed, however, as long as the scopes of the two variables do not over
 
 The effect of an assignment is to change the value of a variable, or the state of memory.  The simplest form of assignment, already liberally used in examples, is
 
-```c
+```c0
 x = e;
 ```
 
@@ -99,13 +99,13 @@ where x is a variable and e is an expression.  The effect is to evaluate e to a 
 
 A variable declaration with an initializer e
 
-```c
+```c0
 t x = e;
 ```
 
 can be decomposed into a simple declaration and an assignment:
 
-```c
+```c0
 t x;
 x = e;
 ```
@@ -149,7 +149,7 @@ Stylistically we feel that the few characters saved are rarely worth using compo
 
 Instead of assignments `x = e;`, we can also calculate the value of an expression and throw away its value (if it has one) by simply giving the expression itself as a statement, `e;`.  The only reason to do this would be to obtain the effect of the expression e which would therefore be a function call.  Generally, it is good style if functions called in this manner do *not* return a value, but have the pseudo-return type `void`.  The following `print_array` function is executed only for its effect (namely, to display the content of the given array).  In its body, it calls `print` and `printint`, which are functions in the `conio` library, each of which also has return type `void`.
 
-```c
+```c0
 /* file print_array.c0 */
 #use <conio>
 
@@ -173,7 +173,7 @@ void print_array(int[] A, int n, string array_name)
 
 A *block* is just a sequence of statements.  Because statements are part of other statements like [conditionals](#wiki-conditionals) or [loops](#wiki-loops), the sequence of statements must be surrounded by curly braces `{ ... }`.  So a block has the form `{ s1 s2 ... sn }` where s1, s2, ..., sn are statements.  As a special case, the empty block (which contains no statements and therefore has no effect) is written as `{ }`.  The body of a function definition is *always* a block of statements; defining a function g has the form:
 
-```c
+```c0
 t g (t1 x1, ..., tn xn) {
  s1
  ...
@@ -191,14 +191,14 @@ Blocks also limit the scope of [variable declarations](#wiki-variable-declaratio
 
 Conditional statements have one of the following two forms:
 
-```c
+```c0
 if (e) s1 else s2
 if (e) s1             /* same as if (e) s1 else { } */
 ```
 
 The second form is equivalent to the second with an empty else clause.  The condition e must be of boolean type (evaluate to either `true` or `false`).  The following illustrates some common uses of conditionals.
 
-```c
+```c0
 int abs1(int x) {
   if (x < 0) return -x;
   return x;       /* indented here: no else clause */
@@ -222,7 +222,7 @@ int abs3(int x) {
 
 All of these functions are somewhat problematic with a finite range and [two's complement representation](#wiki-twos-complement-representation) because the result is *not* guaranteed to be positive!  We have to rule out the minimal integer (which is -2<sup>31</sup>, for 32-bit numbers), so a better version of the absolute value would be the following:
 
-```c
+```c0
 int abs(int x)
 //@requires x-1 < x;     /* x may not be minimal integer */
 //@ensures \result >= 0;
@@ -240,7 +240,7 @@ We check if something is the *not* minimal integer by requiring that subtracting
 
 Because the else-clause is optional, there is some ambiguity in statements such as
 
-```c
+```c0
 if (e1) if (e2) s1 else s2
 ```
 
@@ -258,7 +258,7 @@ There are two forms of loops: for-loops and while-loops.
 
 For loops have the form
 
-```c
+```c0
 for (init ; exit ; step)
   body
 ```
@@ -275,7 +275,7 @@ where `init` and `step` are simple statements, `exit` is a boolean expression, a
 
 Here is a some simple example of a for-loop, summing the elements of an array (in modular arithmetic!):
 
-```c
+```c0
 /* file for.c0 */
 int sum1(int[] A, int n)
 //@requires 0 <= n && n <= \length(A);
@@ -291,7 +291,7 @@ This is an appropriate use of a for loop, since we can read off the traversal pa
 
 There are a couple of idioms programmers like to use to make this even more conspicuous.  The first is to coalesce the declaration and initialization of i, and express that it is a *local variable* in the loop only and not used outside.  We do this by changing the initializer of the loop to a declaration, `int i = 0`.  The second change is to shorten `i = i+1` to `i++`, where the latter is merely a shorthand for the former.  A third change some programmers prefer is to always write the body of a loop as a block, to avoid any possible mistakes regarding which statements are part of the loop and which are not.
 
-```c
+```c0
 int sum2(int[] A, int n)
 //@requires 0 <= n && n <= \length(A);
 {
@@ -307,7 +307,7 @@ There are a couple of additional statements specific to the flow of control in l
 
 For example, if we  want to stop the iteration once we encounter a negative number acting as a so-called *sentinal value*, we might write:
 
-```c
+```c0
 int sum_to_neg1(int[] A, int n)
 //@requires 0 <= n && n <= \length(A);
 {
@@ -322,7 +322,7 @@ int sum_to_neg1(int[] A, int n)
 
 Alternatively, we can sometimes pack the exceptional condition into the exit condition.
 
-```c
+```c0
 int sum_to_neg2(int[] A, int n)
 //@requires 0 <= n && n <= \length(A);
 {
@@ -336,7 +336,7 @@ int sum_to_neg2(int[] A, int n)
 
 Which solution to chose is largely a matter of taste.  This is an example, by the way, where the *short-circuiting* nature of boolean conjunction `&&` is important.  It would be a bug to write
 
-```c
+```c0
   for (int i = 0; A[i] >= 0 && i < n; i++) /* bug! */
     sum = sum + A[i];
 ```
@@ -353,7 +353,7 @@ If there are *nested loops*, the `break;` or `continue;` statement will always a
 
 While-loops are simpler and more flexible than for-loops.  They are usually appropriate if the structure of the iteration is more complex so that it would be difficult to pack the conditions all on the same line as in a for-loop.  The general form is
 
-```c
+```c0
 while (e) body
 ```
 
@@ -368,7 +368,7 @@ Here is an example of Euclid's algorithm for the greatest common divisor on stri
 * gcd(x,0) = x
 * gcd(x,y) = gcd(y, x mod y)
 
-```c
+```c0
 int gcd(int x, int y)
 //@requires x > 0 && y > 0;
 {
@@ -397,7 +397,7 @@ Once we have decided that a loop is appropriate, we still have to chose between 
 
 Because the body of a function is a block (and therefore a statement), it does not return a value.  Therefore, we need an explicit return statement.  It has two forms
 
-```c
+```c0
 return e;  /* return value of e */
 return;    /* return void */
 ```
@@ -408,7 +408,7 @@ The form `return;` is used for functions whose return "type" is the special keyw
 
 The `fib_array` function below computes an array of the first n Fibonacci numbers and returns it; the `print_array` function (shown [above](#wiki-print-array)) just has an effect of display the array.
 
-```c
+```c0
 /* file fib.c0 */
 int[] fib_array(int n)
 //@requires n >= 0;
@@ -461,7 +461,7 @@ Sometimes, error messages given by the compiler on omitted or extraneous semicol
 
 We call statement which contain other statements within them *complex statements*.  In C0, the complex statements are [conditionals](#wiki-conditionals) (`if`), [loops](#wiki-loops) (`for` and `while`), and [blocks](#wiki-blocks) (`{ ... }`).  The rule is that complex statements are **not** followed by a semicolon; all others are.  This usually means that one-line statements are followed by semicolons and others are not.  For example, the conditional
 
-```c
+```c0
 if (x < 0) return -1;
 ```
 
@@ -469,7 +469,7 @@ is a complex statement (and therefore has *no* semicolon), but the then-branch `
 
 Also, at the top level in a file we have structure definitions, function definitions, and type definitions, as well as structure declarations, function declarations, and use declarations.  Only function definitions (whose bodies are complex statements) and use declarations (which go on a single line) are **not** followed by a semicolon.  A slight inconsistency here is present by struct definitions,
 
-```c
+```c0
 struct s {
   t1 f1;
   ...

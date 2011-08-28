@@ -14,7 +14,7 @@ Characters can be compared directly for equality (`==`, `!=`) and inequality (`<
 
 We can convert between ASCII codes and integers using the pair of functions
 
-```c
+```c0
 int char_ord(char c)
   //@ensures 0 <= \result && \result < 128;
   ;

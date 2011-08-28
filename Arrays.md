@@ -13,7 +13,7 @@ A is 0xECE2FFF0 (int[] with 10 elements)
 
 The result may be surprising: A is an array of integers with 10 elements (obvious), but what does it mean to say
 
-```c
+```c0
 A is 0xECE2FFF0
 ```
 
@@ -87,7 +87,7 @@ The following example functions computes an array of the first n Fibonacci numbe
 * f<sub>1</sub> = 1
 * f<sub>n+2</sub> = f<sub>n+1</sub> + f<sub>n</sub> (for n &ge; 0)
 
-```c
+```c0
 /* file fib.c0 */
 #use <conio>
 
@@ -124,7 +124,7 @@ In the last case, we do not reason about how the loop operates but rely on the l
 
 We have seen assignments to array elements, such as `A[0] = 0;`.  But we have also seen assignments to array variables themselves, such as
 
-```c
+```c0
 int[] A = alloc_array(int, n);
 ```
 
@@ -158,7 +158,7 @@ A[0] is 42 (int)
 
 There is no built-in way to copy from one array to another, but here is a simple function to accomplish this.
 
-```c
+```c0
 /* file copy.c0 */
 int[] array_copy(int[] A, int n)
 //@requires 0 <= n && n <= \length(A);
@@ -202,7 +202,7 @@ In order to check whether array accesses are in bounds, the C0 runtime system mu
 
 However, in *contracts* (that is, function preconditions `@requires`, postconditions `@ensures`, loop invariations `@loop_invariant` and assertions `@assert`) we can refer to the length of an array using the special function `\length`.  We have already used this in the examples above.  For example, the copy function
 
-```c
+```c0
 int[] array_copy(int[] A, int n)
   //@requires 0 <= n && n <= \length(A);
   //@ensures \length(\result) == n;
