@@ -1,11 +1,18 @@
 ```c0
 int main(int foo) {
   t x = 4;
-  int y	= 7;
+  int y = 7;
   x + 6;
-  q s =	19;
+  q s = 19;
 
-}
+  while ()
+
+    if else;
+  val fal = "FOOBAR"
+
+   char fal = 'q';
+
+} true false NULL alloc alloc_array struct typedef if else while for continue break return assert \result x
 
 /*@ annotation *@/                                                              
 /* Annotation */
@@ -17,4 +24,17 @@ x + 5; //@assert foo
 
 t q = 12;
 t t q t q q t t q t q t q t q q =
+\result 
+\old 
+requires
+ensures 
+assert 
+  loop_invariant;
+f*** a = 12;
+x*** foo = 12;
+struct bob **** b ;
+f ***** a;
+x * y;
+
+y = 123 15 1 2 1;
 ```
