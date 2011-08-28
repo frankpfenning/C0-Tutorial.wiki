@@ -1,6 +1,6 @@
 ```c0
 int main(int foo) {
-  t x = 4;
+  t x = 4 ;
   int y = 7;
   x + 6;
   q s = 19;
