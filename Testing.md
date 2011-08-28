@@ -1,4 +1,17 @@
 ```c0
+int factorial(int n)
+//@requires n >= 0;
+{
+  int result = 1;      /* line 1 */
+  int i = 1;           /* line 2 */
+  while (i <= n) {     /* line 3 */
+    result = result*i; /* line 4 */
+    i = i+1;           /* line 5 */
+  }
+  return result;       /* line 6 */
+}
+
+
 struct foo foo(int a);
 foo bar(int b);
 struct foo foo(int a) {}
