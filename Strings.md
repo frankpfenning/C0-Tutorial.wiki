@@ -4,7 +4,8 @@ In C0, strings are *immutable*, which means we cannot modify a string once it ha
 
 To illustrate, we start coin with the `conio` and `string` libraries by invoking it with two `-l` specifications.  `conio` provides the `print` function which takes a string as an argument.
 
-```% coin -l conio -l string
+```
+% coin -l conio -l string
 Coin 0.2.6 "Penny" (r2087, Fri May 27 12:10:21 EDT 2011)
 Type `#help' for help or `#quit' to exit.
 --> print("You have to escape backslash (\\) and doublequote (\") but not single quote (')\n");
