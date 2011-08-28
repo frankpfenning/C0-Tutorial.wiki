@@ -75,7 +75,7 @@ Addition, subtraction, multiplication, and negation are the standard operations 
 
 Since C0 does not have rational numbers or real numbers in floating point format, division `e1 / e2` is *integer division*.  In order to return an integer it rounds its result toward 0.  For example:
 
-```
+```coin
 % coin
 Coin 0.2.6 "Penny" (r2087, Fri May 27 12:10:21 EDT 2011)
 Type `#help' for help or `#quit' to exit.
@@ -90,7 +90,7 @@ Type `#help' for help or `#quit' to exit.
 
 For negative numbers, we follow the same rule rounding toward 0, which means that (-a)/b = -(a/b).
 
-```
+```coin
 --> -1/2;
 0 (int)
 --> -7/8;
@@ -106,7 +106,7 @@ Now the modulus `e1 % e2` is defined by the property
 
 Rounding negative results towards 0 actually increases their value, so `a % b` must be negative to compensate for that in some cases.  Consider that 1/7 = -1/7 = 1/-7 = -1/-7 = 0, so for the equation above we need:
 
-```
+```coin
 --> 1%7;
 1 (int)
 --> -1%7;
@@ -209,7 +209,7 @@ But what do we do with the most significant bit after the right shift?  We could
 
 The following experiments confirm this.
 
-```
+```coin
 % coin
 Coin 0.2.6 "Penny" (r2087, Fri May 27 12:10:21 EDT 2011)
 Type `#help' for help or `#quit' to exit.
