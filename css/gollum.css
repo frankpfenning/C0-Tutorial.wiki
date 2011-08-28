@@ -44,6 +44,14 @@ a:hover, a:visited {
     padding: 0.08em 0 0 0;
   }
   
+  #head h2 {
+    font-size: 1em;
+    float: left;
+    line-height: normal;
+    margin: 0;
+    padding: 0.08em 0 0 0;
+  }
+
   #head ul.actions {
     float: right;
   }
