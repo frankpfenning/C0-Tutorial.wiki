@@ -1,4 +1,4 @@
-We write `t[]` for the type of arrays with elements of type t.  Note that t is arbitrary: we can have an array of integers (`int[]`), and array of booleans (`bool[]`) or an array of arrays of characters (`char[][]`).  This syntax for the type of arrays is like Java, but is a minor departure from C; see [C arrays](#c-arrays) for more information.
+We write `t[]` for the type of arrays with elements of type t.  Note that t is arbitrary: we can have an array of integers (`int[]`), and array of booleans (`bool[]`) or an array of arrays of characters (`char[][]`).  This syntax for the type of arrays is like Java, but is a minor departure from C; see [C arrays](#wiki-c-arrays) for more information.
 
 Arrays are of a fixed size, and they must be explicitly allocated using the expression `alloc_array(t, n)`.  Here t is the type of the array elements, and n is their number.  Let's try in coin:
 

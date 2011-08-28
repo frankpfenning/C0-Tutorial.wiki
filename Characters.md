@@ -2,7 +2,7 @@ Characters are a type to represent components of strings.  C0 uses the ancient A
 
 <code>&nbsp;!"#$%&amp;'()*+,-./0123456789:;&lt;=&gt;?@ABCDEFGHIJKLMNOPQRSTUVWXYZ`abcdefghijklmnopqrstuvwxyz{|}~</code>
 
-where the first character is a space.  The only escape sequences you will ordinarily use are <code>\n</code> (for newline), <code>\"</code> (to include a doublequote in a string), and perhaps <code>\t</code> for a horizontal tab to align output.  Even though in the program text these look like two characters, they actually just represent a single character internally.  The complete list of [escape sequences](#escape-sequences) is shown at the end of this page.
+where the first character is a space.  The only escape sequences you will ordinarily use are <code>\n</code> (for newline), <code>\"</code> (to include a doublequote in a string), and perhaps <code>\t</code> for a horizontal tab to align output.  Even though in the program text these look like two characters, they actually just represent a single character internally.  The complete list of [escape sequences](#wiki-escape-sequences) is shown at the end of this page.
 
 The character <code>`\0`</code> (NUL) has a somewhat special status with respect to strings.  It cannot be used inside strings because it is considered and end-of-string character.  This is a C legacy we preserved because it does not affect typical C0 programs.  For further discussion, see [[strings]].
 

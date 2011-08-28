@@ -17,7 +17,7 @@ Write \\ for \ and \" for " inside strings
 
 The C0 language does not provide any direct means of manipulating strings, but the `conio` (console input/output) and `string` libraries provides some basic functionality.
 
-<a name="conio-library">
+<a name="wiki-conio-library">
 ## Conio Library
 </a>
 
@@ -30,7 +30,7 @@ void readline();  /* read a line from standard input (console); */
                   /* return it without the trailing newline character */
 ```
 
-<a name="string-library">
+<a name="wiki-string-library">
 ## String Library
 </a>
 
@@ -67,7 +67,7 @@ string string_from_chararray(char[] A) /* characters of A up to (but not includi
   ;
 ```
 
-<a name="sample-code">
+<a name="wiki-sample-code">
 ## Sample Code: string_lower
 </a>
 

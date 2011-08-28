@@ -46,7 +46,7 @@ q is 0xF50DDFF0 (int*)
 
 Pointers are usually used in conjunction with [[structs]] to implement data structures such as linked lists or binary trees; by themselves they are not particularly common.  We therefore put off further examples to the section on [[structs]].
 
-<a name="aliasing">
+<a name="wiki-aliasing">
 ## Aliasing
 </a>
 

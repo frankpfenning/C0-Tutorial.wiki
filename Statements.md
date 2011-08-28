@@ -167,7 +167,7 @@ void print_array(int[] A, int n, string array_name)
 ```
 
 
-<a name="blocks">
+<a name="wiki-blocks">
 ## Blocks
 </a>
 
@@ -185,7 +185,7 @@ where `{ s1 ... sk }` is a block.
 
 Blocks also limit the scope of [variable declarations](#wiki-variable-declarations): is s<sub>i</sub> is a declaration, its scope is s<sub>i+1</sub> ... s<sub>k</sub>.
 
-<a name="conditionals">
+<a name="wiki-conditionals">
 ## Conditionals
 </a>
 
@@ -246,13 +246,13 @@ if (e1) if (e2) s1 else s2
 
 Do we read this as `if (e1) { if (e2) s1 else s2 }` or `if (e1) { if (e2) s1 } else s2`?  The rule is that the else-clause is paired with the most recent `if` that does not yet have an else-clause.  Relying on this can make code quite obscure and error-prone, so we suggest using indentation, blocks, and perhaps even redundant else-clauses with empty blocks to make the structure of the code as clear as possible.  Using the `<tab>` key in Emacs will find the proper indentative level for most statements and should help you read the code.
 
-<a name="loops">
+<a name="wiki-loops">
 ## Loops
 </a>
 
 There are two forms of loops: for-loops and while-loops.
 
-<a name="for-loops">
+<a name="wiki-for-loops">
 ### For Loops
 </a>
 
@@ -347,7 +347,7 @@ Another statement only valid inside loops is `continue;` which is rarely used.  
 
 If there are *nested loops*, the `break;` or `continue;` statement will always apply to the innermost loop.
 
-<a name="while-loops">
+<a name="wiki-while-loops">
 ### While Loops
 </a>
 
@@ -383,7 +383,7 @@ int gcd(int x, int y)
 
 Again, we have `break;` (to exit the loop) and `continue;` (to skip the remaining statements in the loop body) as additional control constructs.  Since there is no `step` statement as in for-loops, `continue;` will simply proceed directly to apply the exit test.
 
-<a name="selecting-control">
+<a name="wiki-selecting-control">
 ## Selecting Control Structure
 </a>
 
@@ -391,7 +391,7 @@ The main techniques for systematically repeated computation are *recursion* and 
 
 Once we have decided that a loop is appropriate, we still have to chose between two styles of loops: for-loops and while-loops.  The rule of thumb is to use for-loops for simple iterations through arrays as long as initializer, exit condition and step all fit onto one line, and while-loops for more complicated iterations.
 
-<a name="returns">
+<a name="wiki-returns">
 ## Returns
 </a>
 
@@ -453,7 +453,7 @@ fib[19] = 4181
 --> 
 ```
 
-<a name="semicolons">
+<a name="wiki-semicolons">
 ## Semicolons
 </a>
 

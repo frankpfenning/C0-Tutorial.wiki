@@ -1,4 +1,4 @@
-The type `int` is the only numeric type in C0.  We would like to think of it as the type of integers ..., -3, -2, -1, 0, 1, 2, 3, ... but this is not quite correct because its values only cover a fixed range, namely from -2<sup>31</sup> to 2<sup>31</sup>-1, inclusively.  To understand the reasons requires a brief detour to talk about the underlying [machine model](#machine-model); to understand what this means for the usual arithmetic operations requires a brief detour to talk about [modular arithmetic](#modular-arithmetic) and [two's complement representation](#twos-complement-representation).  After this we discuss the [arithmetic operators](#arithmetic-operators), [bit-level operators](#bit-level-operators), and [shift operators](#shift-operators).
+The type `int` is the only numeric type in C0.  We would like to think of it as the type of integers ..., -3, -2, -1, 0, 1, 2, 3, ... but this is not quite correct because its values only cover a fixed range, namely from -2<sup>31</sup> to 2<sup>31</sup>-1, inclusively.  To understand the reasons requires a brief detour to talk about the underlying [machine model](#wiki-machine-model); to understand what this means for the usual arithmetic operations requires a brief detour to talk about [modular arithmetic](#wiki-modular-arithmetic) and [two's complement representation](#wiki-twos-complement-representation).  After this we discuss the [arithmetic operators](#wiki-arithmetic-operators), [bit-level operators](#wiki-bit-level-operators), and [shift operators](#wiki-shift-operators).
 
 <a name="wiki-machine-model">
 ## Machine Model
@@ -6,7 +6,7 @@ The type `int` is the only numeric type in C0.  We would like to think of it as 
 
 C0 is a relatively low-level, imperative language that was designed to have a close relationship to the code executed by the processor of your computer.  This processor's instructions directly operate on registers that have a fixed size.  This native *word size* is the number of bits (0 or 1) that can be stored and manipulated by single instructions.  Throughout history the word size of processors has increased, as design and manufacturing techniques have improved.  Modern processors have a word size of 64 bits, although they are often used as if the word size was just 32 bits.  In order for the basic operators to map directly to machine instructions, the size of the basic representation of integers in C0 was chosen to be 32 bits.
 
-How many different values of type `int` are there?  One bit can have 2 values (0 or 1), two bits have 2 * 2 = 4 values, three bits have 2 * 2 * 2 = 8 values, etc., since we can chose the bits independently.  In general, a word of k bits can have 2<sup>k</sup> different values.  So the type `int` has 2<sup>32</sup> = 4,294,967,296 (about 4 billion) different values.  If you know something about the binary number system, you might expect these values to be 0, 1, 2, 3, ..., 4,294,967,295, where 0 is represented as `00000000000000000000000000000000` and 4,294,967,295 as `11111111111111111111111111111111`.  However, this would mean we would have no negative numbers at all (and it would seem pretty convenient to have, for example, -1 as a value).  Furthermore, we have to consider what happens if operations such as addition overflow.  To understand these two issues, we need a basic understanding of [modular arithmetic](#modular-arithmetic) and [two's complement representation](#twos-complement-representation).
+How many different values of type `int` are there?  One bit can have 2 values (0 or 1), two bits have 2 * 2 = 4 values, three bits have 2 * 2 * 2 = 8 values, etc., since we can chose the bits independently.  In general, a word of k bits can have 2<sup>k</sup> different values.  So the type `int` has 2<sup>32</sup> = 4,294,967,296 (about 4 billion) different values.  If you know something about the binary number system, you might expect these values to be 0, 1, 2, 3, ..., 4,294,967,295, where 0 is represented as `00000000000000000000000000000000` and 4,294,967,295 as `11111111111111111111111111111111`.  However, this would mean we would have no negative numbers at all (and it would seem pretty convenient to have, for example, -1 as a value).  Furthermore, we have to consider what happens if operations such as addition overflow.  To understand these two issues, we need a basic understanding of [modular arithmetic](#wiki-modular-arithmetic) and [two's complement representation](#wiki-twos-complement-representation).
 
 <a name="wiki-modular-arithmetic">
 ## Modular Arithmetic
@@ -52,7 +52,7 @@ Two's complement representation has many remarkable properties.  Several importa
 * The most significant bit of the underlying binary representation is 1 for negative numbers, 0 for positive numbers (including 0).
 * We can compute -a by complementing each bit in the representation of a and then adding 1.
 
-<a name="arithmetic-operators">
+<a name="wiki-arithmetic-operators">
 ## Arithmetic Operators
 </a>
 
@@ -71,7 +71,7 @@ The arithmetic operators of C0 are:
 
 The operators grouped together (first `*`, `/`, `%` and second `+`, `-) have the same precedence and are disambiguated from left to right.  For example, `a+b/c*d` is parsed as `a+((b/c)*d)`.  If the precedence of the operators is not obvious, it is good style to write explicit parenthesis to make code more readable and prevent misinterpretations.  A good way to write the expression above would be `a + (b/c)*d`.
 
-Addition, subtraction, multiplication, and negation are the standard operations from [modular arithmetic](#modular arithmetic); the integer division (`/`) and modulus (`%`) are a little trickier and explained next.
+Addition, subtraction, multiplication, and negation are the standard operations from [modular arithmetic](#wiki-modular arithmetic); the integer division (`/`) and modulus (`%`) are a little trickier and explained next.
 
 Since C0 does not have rational numbers or real numbers in floating point format, division `e1 / e2` is *integer division*.  In order to return an integer it rounds its result toward 0.  For example:
 
@@ -132,7 +132,7 @@ The effect of an arithmetic overflow (**only the two special cases mentioned in 
 ## Comparison Operators
 </a>
 
-Besides the [arithmetic operators](#arithmetic-operators) that take integers to integers, we also have comparison operators that take integers to booleans.  Some of these are *overloaded* in that they also apply at other types.  They are summarized in the table below.
+Besides the [arithmetic operators](#wiki-arithmetic-operators) that take integers to integers, we also have comparison operators that take integers to booleans.  Some of these are *overloaded* in that they also apply at other types.  They are summarized in the table below.
 
 <table>
 <tr><td><code>e1 < e2</code></td><td>less than</td></tr>
@@ -181,11 +181,11 @@ There are several operators on values of type `int` that are better understood b
 
 Negation (`~`) has highest precedence, followed by and (`&`), then exclusive-or (`^`), then or (`|`).  However, it is good style not to rely on operator precedence for binary operators but explicitly use parentheses to disambiguate bit-level operators to make the code easier to read and understand.
 
-<a name="hexadecimal-notation">
+<a name="wiki-hexadecimal-notation">
 ## Hexadecimal Notation
 </a>
 
-When integers are considered as 32 bits words (as for the [bit-level operators](#bit-level-operators)) and also the [shift operators](#shift-operators), the decimal integer notation is awkward.  We might consider binary notation, but sequences of 32 0's and 1's are difficult to type and to parse.  A useful solution is to group the bits into segments of four.  A sequence of 4 bits can represent 2<sup>4</sup> = 16 different numbers, so the usual decimal notation for digits is not sufficient.  Instead, we use the 16 digits `0123456789ABCDEF`, representing the numbers 0 through 15.  So `A` represents 10, `B` 11, `C` 12, `D` 13, `E` 14, and `F` 15.
+When integers are considered as 32 bits words (as for the [bit-level operators](#wiki-bit-level-operators)) and also the [shift operators](#wiki-shift-operators), the decimal integer notation is awkward.  We might consider binary notation, but sequences of 32 0's and 1's are difficult to type and to parse.  A useful solution is to group the bits into segments of four.  A sequence of 4 bits can represent 2<sup>4</sup> = 16 different numbers, so the usual decimal notation for digits is not sufficient.  Instead, we use the 16 digits `0123456789ABCDEF`, representing the numbers 0 through 15.  So `A` represents 10, `B` 11, `C` 12, `D` 13, `E` 14, and `F` 15.
 
 Some numbers would be ambiguous.   For example, `11` could either by the (decimal) number 11, or it could be the hexadecimal number whose value would be 16+1 = 17 in decimal notation.  In order to disambiguate, we precede hexadecimal numbers with `0x` which can otherwise not be legal in the program except inside a string.  A 32-bit number is represented by 8 hexadecimal digits.  For example, the largest positive integer (one 0 followed by all 1's) would be written as `0x7FFFFFFF`; the minimal negative integer (one 1 followed by all 0s) would be written as `0x80000000`.
 
