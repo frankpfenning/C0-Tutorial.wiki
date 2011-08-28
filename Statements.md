@@ -50,7 +50,7 @@ int factorial(int n)
 
 This is because the reference to `i` in line 2 is *out of scope* since it comes before the declaration of `i`.  The error message just notes an undeclared variable:
 
-```
+```coin
 % coin fact-e1.c0
 fact-e1.c0:5.10-5.11:error:undeclared variable `i'
 Unable to load files, exiting...
@@ -58,7 +58,7 @@ Unable to load files, exiting...
 
 Because it is a frequent source of error in an imperative language, we disallow that a variable is redeclared in its scope, even it would be with the same type as before.  For example:
 
-```
+```c
 /* file fact-e2.c0 */
 
 int factorial(int n)
@@ -77,7 +77,7 @@ int factorial(int n)
 
 The error message indicates that the variable cannot be "doubly declared":
 
-```
+```coin
 % coin fact-e2.c0
 fact-e2.c0:7.5-7.14:error:variable `i' doubly declared
 Unable to load files, exiting...
@@ -112,7 +112,7 @@ x = e;
 
 Note that the expression e cannot itself mention x, because when e is evaluated x would not yet have a value.  A corresponding error message will be issued before the program is executed.
 
-```
+```coin
 --> int x;
 --> x = x+1;
 Error: uninitialized value used
@@ -425,7 +425,7 @@ int[] fib_array(int n)
 
 For example:
 
-```
+```coin
 % coin -d fib.c0 print_array.c0
 Coin 0.2.8 'Penny'(r2229M, Mon Aug 22 12:16:27 EDT 2011)
 Type `#help' for help or `#quit' to exit.
