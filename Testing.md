@@ -14,7 +14,7 @@ int main(int foo) {
 
 } true false NULL alloc alloc_array struct typedef if else while for continue break return assert \result x
 
-/*@ annotation *@/                                                              
+/*@ annotation @*/                                                              
 /* Annotation */
 string value(); // Line comment
 //@ annotation                                                                  
