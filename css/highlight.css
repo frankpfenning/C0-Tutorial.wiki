@@ -9,7 +9,7 @@
 .highlight .k   { color: #000; font-weight: bold }  /* Keyword */
 .highlight .kt  { color: #458; font-weight: bold }  /* Keyword.Type */
 .highlight .mi  { color: #099; }                    /* Number.Integer */
-
+.highlight .n   { color: #000; }                    /* Name */
 .highlight .nf  { color: #900; font-weight:bold }   /* Name.Function */
 .highlight .o   { color: #000; font-weight: bold }  /* Operator */
 .highlight .p   { color: #000; }                    /* Punctuation */
