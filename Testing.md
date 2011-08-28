@@ -12,7 +12,9 @@ int main(int foo) {
 
    char fal = 'q';
 
-} true false NULL alloc alloc_array struct typedef if else while for continue break return assert \result \length \old x
+} true false NULL alloc alloc_array 
+struct typedef if else while for continue break 
+return assert \result \length \old x
  
 /*@ annotation @*/                                                              
 /* Annotation */
