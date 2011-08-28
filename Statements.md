@@ -2,7 +2,7 @@ Statements (sometimes called *commands*) are executed for their effect.  Such ef
 
 We broadly distinguish seven classes of statements: [variable declarations](#wiki-variable-declarations), [assignments](#wiki-assignments), [expressions as statements](#wiki-expressions-as-statements), [blocks](#wiki-blocks), [conditionals](#wiki-conditionals), [loops](#wiki-loops), and [returns](#wiki-returns).
 
-<a name="variable-declarations">
+<a name="wiki-variable-declarations">
 ## Variable Declarations
 </a>
 
@@ -85,7 +85,7 @@ Unable to load files, exiting...
 
 This is allowed, however, as long as the scopes of the two variables do not overlap.  For the following example, we clarify that in a for-loop (see [loop](#wiki-loops)), the scope of the variable declared in the initializer extends through the body of the loop.
 
-<a name="assignments">
+<a name="wiki-assignments">
 ## Assignments
 </a>
 
@@ -131,7 +131,7 @@ More generally, the left-hand side of an assignment can denote a *memory locatio
 <tr><td><code>struct s</code></td><td><code>lv.f</code></td><td><code>lv.f = e</code></td><td>write value of e to field f of struct lv</td></tr>
 </table>
 
-<a name="compound-assignments">
+<a name="wiki-compound-assignments">
 ### Compound Assignments
 </a>
 
@@ -143,7 +143,7 @@ A very common case is `increment by 1` or `decrement by 1`, so there are the add
 
 Stylistically we feel that the few characters saved are rarely worth using compound assignment, except for increment (`x++`) and decrement (`x--`) which yield easily recognizable patterns of iteration.
 
-<a name="expressions-as-statements">
+<a name="wiki-expressions-as-statements">
 ## Expressions as Statements
 </a>
 
