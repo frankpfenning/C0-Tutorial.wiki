@@ -1,0 +1,16 @@
+/* Pygments syntax highlit */
+
+.highlight { color: #a61717; background: #fff }
+.highlight .err { color: #a61717; background-color: #e3d2d2 }
+
+.highlight .cm  { color: #998; font-style: italic } /* Comment.Multiline */
+.highlight .c1  { color: #998; font-style: italic } /* Comment.Line */
+.highlight .cp  { color: #999; font-weight: bold }  /* Comment.Preproc */
+.highlight .k   { font-weight: bold }               /* Keyword */
+.highlight .kt  { color: #458; font-weight: bold }  /* Keyword.Type */
+.highlight .mi  { color: #099; }                    /* Number.Integer */
+
+.highlight .nf  { color: #900; font-weight:bold }   /* Name.Function */
+.highlight .o   { font-weight: bold }               /* Operator */
+.highlight .p   { color: #000; }                    /* Punctuation */
+
