@@ -1,6 +1,6 @@
 Characters are a type to represent components of strings.  C0 uses the ancient ASCII encoding of characters, which means there are 128 difference characters (0 through 127).  We can mention characters directly in the program, using the syntax <code>`c`</code>, where `c` is a printable ASCII character or a so-called *escape sequence*.  The usual printable ASCII characters, in the lexicographic order, are
 
-<code>&nbsp;!"#$%&amp;'()*+,-./0123456789:;&lt;=&gt;?@ABCDEFGHIJKLMNOPQRSTUVWXYZ`abcdefghijklmnopqrstuvwxyz{|}~</code>
+<code>&nbsp;!"#$%&amp;'()*+,-./0123456789:;&lt;=&gt;?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`abcdefghijklmnopqrstuvwxyz{|}~</code>
 
 where the first character is a space.  The only escape sequences you will ordinarily use are <code>\n</code> (for newline), <code>\"</code> (to include a doublequote in a string), and perhaps <code>\t</code> for a horizontal tab to align output.  Even though in the program text these look like two characters, they actually just represent a single character internally.  The complete list of [escape sequences](#wiki-escape-sequences) is shown at the end of this page.
 
