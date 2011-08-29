@@ -111,7 +111,7 @@ The following special "pragmas" allow you to pass commands to Coin.
 --> 
 ```
 
-Generally, it is best to run coin with the `-d` flag which checks adherence to all [[contracts]] while running your programs.  We strongly recommend this as the default, since it helps you test your programs and find bugs early.  For example, the exponential function does not work correctly when the exponent is negative because the result may not be an integer.  In the code we accounted for this with the contract `//@requires e >= 0;'.
+Generally, it is best to run coin with the `-d` flag which checks adherence to all [[Contracts]] while running your programs.  We strongly recommend this as the default, since it helps you test your programs and find bugs early.  For example, the exponential function does not work correctly when the exponent is negative because the result may not be an integer.  In the code we accounted for this with the contract `//@requires e >= 0;'.
 
 ```c0
 /* file exp.c0 */
