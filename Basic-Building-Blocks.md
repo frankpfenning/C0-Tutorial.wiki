@@ -20,7 +20,7 @@ The following are the basic types of C0:
 ## Expressions 
 </a>
 
-Expressions in C0 have a unique type.  They are evaluated to return a value of the given type; what happens with this value depends on where the expression occurs in a program.  In the simplest scenario, we are in the [coin](running-c0-programs.html#wiki-coin) interpreter so the value of an expression is simply printed back.  For example:
+Expressions in C0 have a unique type.  They are evaluated to return a value of the given type; what happens with this value depends on where the expression occurs in a program.  In the simplest scenario, we are in the [[running-c0-programs#wiki-coin|coin]] interpreter so the value of an expression is simply printed back.  For example:
 
 ```coin
 % coin
