@@ -27,6 +27,7 @@ Nothing special to do here: the offical gollum-site is the one you want:
     $ [sudo] gem install rmarkdown
 
 Now you can build the tutorial statically:
+
     $ cd C0-Tutorial
     $ gollum-site --base_path /path/to/static/wiki/ generate
 
@@ -47,7 +48,9 @@ https://github.com/robsimmons/gollum-c0
 You may have to replace 1.3.1 with whatever version "gem build" reports.
 
 Then, you can build and edit the tutorial from your web browser, locally:
+
     $ cd C0-Tutorial
     $ gollum
 
-(Now go to http://localhost:4567/ in your web broswer)
+(Now go to http://localhost:4567/ in your web broswer to view and edit the 
+site "live.")
