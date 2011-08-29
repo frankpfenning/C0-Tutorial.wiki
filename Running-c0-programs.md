@@ -180,3 +180,71 @@ Usage: /afs/andrew.cmu.edu/course/15/122/bin/coin.exe [OPTONS_AND_SOURCEFILES...
 ## cc0
 </a>
 
+Like *coin*, the cc0 compiler also takes a list of C0 source files as an argument.  However, instead of allowing the user to interactively explore the function defined in these files, it either issues an error message or produces an *executable file*, by default called `a.out`.  This file can then be invoked from the shell (where you invoke *coin* or cc0).  This executable is much more efficient than running the *coin* interpreter because it is expressed directly in machine language, so it is probably the more common form of testing your programs.  Your solutions to programming assignments will also be compiled with cc0.
+
+If we reconsider the file `exp.c0` from the [coin](#wiki-coin) examples above, it is not clear what is actually supposed to be executed because the file just contains a function.  To solve this, the cc0 compiler expects a special function `main` to be present in the files that it compiles and will run that function.  Let's make a file to test the exponential function.
+
+```c0
+/* file exp-test.c0 */
+
+#use <conio>
+
+int main() {
+  assert(exp(0,0) == 1);
+  assert(exp(0,1) == 0);
+  assert(exp(1,0) == 1);
+  assert(exp(1,17) == 1);
+  assert(exp(2,7) == 128);
+  assert(exp(-2,7) == -128);
+  assert(exp(3,4) == 81);
+  assert(exp(-3,4) == 81);
+  assert(exp(2,30) == (1<<30)); /* exp(2,k) == (1 << k) */
+  print("All tests passed!\n");
+  return 0;
+}
+```
+
+We use the [[library]] `conio` (with `#use <conio>') so we can print the success message near the end.  The function `main` takes no arguments and asserts that a number of equalities must all be true, using the `assert` statement.  Execution will abort, if any of them is false.  Then we print a success message and return 0, which by convention is a status code indicating success.  When we compile this, we must load both the implementation of the `exp` function, and the file above with the `main` function.
+
+```
+% cc0 -d exp.c0 exp-test.c0
+% ./a.out
+All tests passed!
+0
+%
+```
+
+The first line produces only the file `a.out`, which we then call in the second line.  If we create an error in this file (here, erroneously thinking that `2<<k` computes 2<sup>k</sup> when it really gives you 2<sup>k-1</sup>
+
+```c0
+/* file exp-test-err.c0 */
+
+#use <conio>
+
+int main() {
+  assert(exp(0,0) == 1);
+  assert(exp(0,1) == 0);
+  assert(exp(1,0) == 1);
+  assert(exp(1,17) == 1);
+  assert(exp(2,7) == 128);
+  assert(exp(-2,7) == -128);
+  assert(exp(3,4) == 81);
+  assert(exp(-3,4) == 81);
+  assert(exp(2,30) == (2<<30));	/* oops, should be 1 << 30 */
+  print("All tests passed!\n");
+  return 0;
+}
+```
+
+then the file will still compile (since syntax and types are all correct), but executing the result will yield an error message.
+
+```
+% cc0 -d exp.c0 exp-test-err.c0
+% ./a.out
+exp-test-err.c0:14.3-14.29: assert failed
+Abort (core dumped)
+%
+```
+
+And, indeed, line 15 is the line with the failing assertion.
+
