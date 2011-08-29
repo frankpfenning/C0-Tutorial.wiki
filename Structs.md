@@ -62,7 +62,7 @@ p->age is 48 (int)
 
 Because structs cannot be held directly in variables (must be in memory), they occur only at memory addresses of array elements, pointers, or possibly as parts of other structs.  By far the most common case is the use of pointers to structs, like `struct person *` in the example above.  Because this is an awkward phrase, it is common to define a new type which is a synonym for a pointer to a struct.  We do this with a `typedef t a;` definition, where t is an arbitrary type, and a is its new name.  Rephrasing the example above:
 
-```coin
+```c0
 /* file struct.c0 */
 struct person {
   int id;
