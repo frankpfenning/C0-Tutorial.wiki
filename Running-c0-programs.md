@@ -204,7 +204,7 @@ int main() {
 }
 ```
 
-We use the [[library]] `conio` (with `#use <conio>') so we can print the success message near the end.  The function `main` takes no arguments and asserts that a number of equalities must all be true, using the `assert` statement.  Execution will abort, if any of them is false.  Then we print a success message and return 0, which by convention is a status code indicating success.  When we compile this, we must load both the implementation of the `exp` function, and the file above with the `main` function.
+We use the [[library]] `conio` (with `#use <conio>') so we can print the success message near the end.  The function `main` takes no arguments and asserts that a number of equalities must all be true, using the `assert` statement.  Execution will abort, if any of them is false.  Then we print a success message and return 0, which by convention is a status code indicating success.  When we compile this, we must load both the implementation of the `exp` function, and the file above with the `main` function.  We pass the `-d` flag to make sure that contracts are checked during execution.  You should always do this unless low-level efficience or timing information is important for a particular run.
 
 ```
 % cc0 -d exp.c0 exp-test.c0
@@ -248,3 +248,27 @@ Abort (core dumped)
 
 And, indeed, line 15 is the line with the failing assertion.
 
+cc0, like [coin](#wiki-coin), takes a number of arguments besides the `-d` switch already mentioned.  You can see the currently allowed options using the `-h` or `--help` option.  A useful shortcut, for example, is `-x` that will immediately execute the `a.out` file instead of requiring you invoke it yourself.
+
+```
+% cc0 -h
+C0 reference compiler (cc0) revision 2085 (built Mon May 16 17:32:22 EDT 2011)
+Usage: /afs/andrew.cmu.edu/course/15/122/bin/cc0 [OPTION...] SOURCEFILE
+where OPTION is
+  -v         --verbose         Give verbose status and error messages
+  -h         --help            Give short usage message and exit
+  -d         --dyn-check       Check contracts dynamically
+  -l <lib>   --library=<lib>   Include the library <lib>
+  -L <dir>                     Add <dir> to the search path for libraries
+  -V         --version         Print version number and compile info
+             --dump-ast        Pretty print the program's abstract syntax tree
+  -s         --save-files      Save the .c and .h files produced by the compiler
+  -r <rt>    --runtime=<rt>    Select a runtime (default "c0rt")
+  -O <opt>   --optimize=<opt>  Optimize to level <opt> (default 0, >0 may be unsound)
+  -b         --bytecode        Generate bytecode instead of executable
+  -o <file>  --output=<file>   Place the executable output into <file>
+  -n         --no-log          Disable logging for this compile
+  -x         --exec            Execute compiled file
+```
+
+Generally, you should avoid specifying libraries on the command line with `-l`; include them in the source files with the `#use <lib>` pragma at the beginning of the file that requires a library.  The cc0 compiler (and also *coin*) will not reload libraries even if they appear multiple times.
