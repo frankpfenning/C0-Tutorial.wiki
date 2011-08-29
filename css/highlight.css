@@ -1,4 +1,4 @@
-/* Pygments syntax highlit */
+/* Pygments syntax highlighting for C0, Emacs-style */
 
 .highlight      { color: #000; background: #fff }
 .highlight .err { color: #a61717; background-color: #e3d2d2 }
@@ -6,7 +6,7 @@
 .highlight .cm  { color: #998; font-style: italic } /* Comment.Multiline */
 .highlight .c1  { color: #998; font-style: italic } /* Comment.Line */
 .highlight .cp  { color: #999; font-weight: bold }  /* Comment.Preproc */
-.highlight .cs  { color: #999; }                    /* Comment.Special */
+.highlight .cs  { color: #000; }                    /* Comment.Special */
 .highlight .k   { color: #000; font-weight: bold }  /* Keyword */
 .highlight .kr  { color: #909; }                    /* Keyword.Reserved */
 .highlight .kt  { color: #090; }                    /* Keyword.Type */
@@ -20,5 +20,6 @@
 .highlight .o   { color: #000; font-weight: bold }  /* Operator */
 .highlight .p   { color: #000; }                    /* Punctuation */
 .highlight .sc  { color: #C99; font-weight:bold }   /* String.Char */
+.highlight .se  { color: #C99; font-style:italic }  /* String.Escape */
 .highlight .s2  { color: #C99; font-weight:bold }   /* String.Double */
 
