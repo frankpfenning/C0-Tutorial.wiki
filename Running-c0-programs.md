@@ -3,7 +3,7 @@ There are two ways to run C0 programs.  We can use the [coin](#wiki-coin) *inter
 If you are a student at Carnegie Mellon University, you should familiarize yourself with the Andrew environment and refer to the instructions for [running C0 on Andrew](http://www.andrew.cmu.edu/course/15-122/recitations/recitation01.html) on how to set up your environment.
 
 <a name="wiki-coin">
-## Coin
+## coin
 </a>
 
 *Coin* is an interactive interpreter which is useful for small explorations and testing.  Once you have set up your environment, you should be able to invoke *coin* from the Unix shell, whose prompt with indicate with `% `.  If you just want to test expressions, you need to give it no arguments, but its utility is limited since you cannot defined any new functions.
@@ -52,9 +52,42 @@ Type `#help' for help or `#quit' to exit.
 --> 
 ```
 
+When your file contains an error that can be detected when the file is loaded, such as incorrect syntax, wrong types, undefined functions, etc., *coin* will refuse to start up and print an error message.  This is because incorrect code cannot be executed.  For example, we have omitted the semicolon `;` from the first statement.
+
+```c0
+/* file exp-err.c0 */
+
+int exp(int b, int e)
+//@requires e >= 0;                                                                                           
+{
+  if (e == 0)
+    return 1
+  else
+    return b * exp(b, e-1);
+}
+```
+
+```coin
+% coin exp-err.c0
+exp-err.c0:8.3-8.3:error:Malformed expression
+Unable to load files, exiting...
+%
+```
+
+The error message here point at line 8, column 3.  Counting lines in the source (or using an editor such as Emacs and commands such as `M-x goto-line`) leads us to the line
+
+```c0
+   else
+```
+
+This is the place where the parser realizes that something is wrong, because `else` cannot appear inside an expression, and the expression whose value we return started as `1` on the previous line.  The error messages given by *coin* are the same as the ones issued by the [cc0](#wiki-cc0) compiler since they share the so-called *front end* of the C0 language implementation.
+
 We can see a list of all function with the `#functions` *coin* directive, and `#help` to see a list of all directives.
 
 ```coin
+$ coin exp.c0
+Coin 0.2.6 "Penny" (r2087, Fri May 27 12:10:21 EDT 2011)
+Type `#help' for help or `#quit' to exit.
 --> #functions
 int exp(int b, int e);
 --> #help
@@ -122,4 +155,28 @@ Last position: exp.c0:7.12-7.26
 --> 
 ```
 
-Here we typed `control-c` on the keyboard in order to interrupt the execution.  We see that we have made 456972 recursive called to `exp` when execution was stopped.
+Here we typed `control-c` on the keyboard (holding down the "control" key while hitting "c") in order to interrupt the execution.  We see that we have made 456972 recursive called to `exp` when execution was stopped.
+
+*coin* has several options which may change somewhat over time.  To see the current set of options when you invoke coin, try
+
+```coin
+% coin -h
+Coin 0.2.6 "Penny" (r2087, Fri May 27 12:10:21 EDT 2011)
+Usage: /afs/andrew.cmu.edu/course/15/122/bin/coin.exe [OPTONS_AND_SOURCEFILES...]
+  -v        --verbose        Give verbose status and error messages
+  -h        --help           Give short usage message and exit
+  -d        --dyn-check      Check contracts dynamically
+  -l <lib>  --library=<lib>  Include the library <lib>
+  -L <dir>                   Add <dir> to the search path for libraries
+  -V        --version        Print version number and compile info
+  -t        --trace          Trace execution of interpreted code
+            --print-codes    Print out the internal language's representation
+%
+```
+
+*coin* is a tool in progress, so some of these options may at present be of limited utility.
+
+<a name="wiki-cc0">
+## cc0
+</a>
+
