@@ -1,4 +1,4 @@
-The basic building blocks of C0 program are [types](#wiki-types), [expressions](#wiki-expressions), [functions](#wiki-functions), [statements](#wiki-statements), and [libraries](#wiki-libraries). We first review them in general before going into more detail on each.
+The basic building blocks of C0 program are [[types|#wiki-types]], [expressions](#wiki-expressions), [functions](#wiki-functions), [statements](#wiki-statements), and [libraries](#wiki-libraries). We first review them in general before going into more detail on each.
 
 <a name="wiki-types">
 ## Types
