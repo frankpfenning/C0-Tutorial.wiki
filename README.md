@@ -16,7 +16,7 @@ First, get the source:
 
 Then, install pygments from source
 
-    $ [sudo] pyton setup.py install
+    $ [sudo] python setup.py install
 
 Gollum-site
 -----------
