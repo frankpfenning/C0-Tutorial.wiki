@@ -103,7 +103,7 @@ int log(int x)
 }
 ```
 
-You should convince yourself that this is indeed a valid loop invariant, and that it is sufficient to prove the postcondition of the function.  We do not explain this reasoning process here, but refer to the lecture notes of the course on [Principles of Imperative Computation](http://www.cs.cmu.edu/~fp/15122).  If we want the stronger postcondition, we should also have a stronger loop invariant, something that often requires considerable ingenuity.  Here is a possibility for this function.
+You should convince yourself that this is indeed a valid loop invariant, and that it is sufficient to prove the postcondition of the function.  We do not explain this reasoning process here, but refer to the lecture notes of the course on [Principles of Imperative Computation](http://www.cs.cmu.edu/~fp/courses/15122).  If we want the stronger postcondition, we should also have a stronger loop invariant, something that often requires considerable ingenuity.  Here is a possibility for this function.
 
 ```c0
 /* file log5.c0 */
