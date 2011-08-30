@@ -58,7 +58,7 @@ When your file contains an error that can be detected when the file is loaded, s
 /* file exp-err.c0 */
 
 int exp(int b, int e)
-//@requires e >= 0;                                                                                           
+//@requires e >= 0;
 {
   if (e == 0)
     return 1
