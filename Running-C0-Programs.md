@@ -141,7 +141,7 @@ Last position: exp.c0:1-7.26
 
 If you forgot the `-d` flag, contracts are **not** checked and spurious computation may result.  In this example, we can see that a negative exponent will lead to a succession of calls to `exp` with larger and larger negative numbers, in effect never terminating.  This masks the fact that the error is in the call, and not in the program.
 
-```
+```coin
 % coin exp.c0
 Coin 0.2.6 "Penny" (r2087, Fri May 27 12:10:21 EDT 2011)
 Type `#help' for help or `#quit' to exit.
@@ -204,9 +204,9 @@ int main() {
 }
 ```
 
-We use the [[library]] `conio` (with `#use <conio>') so we can print the success message near the end.  The function `main` takes no arguments and asserts that a number of equalities must all be true, using the `assert` statement.  Execution will abort, if any of them is false.  Then we print a success message and return 0, which by convention is a status code indicating success.  When we compile this, we must load both the implementation of the `exp` function, and the file above with the `main` function.  We pass the `-d` flag to make sure that contracts are checked during execution.  You should always do this unless low-level efficience or timing information is important for a particular run.
+We use the [[library]] `conio` (with `#use <conio>`) so we can print the success message near the end.  The function `main` takes no arguments and asserts that a number of equalities must all be true, using the `assert` statement.  Execution will abort, if any of them is false.  Then we print a success message and return 0, which by convention is a status code indicating success.  When we compile this, we must load both the implementation of the `exp` function, and the file above with the `main` function.  We pass the `-d` flag to make sure that contracts are checked during execution.  You should always do this unless low-level efficience or timing information is important for a particular run.
 
-```
+```coin
 % cc0 -d exp.c0 exp-test.c0
 % ./a.out
 All tests passed!
