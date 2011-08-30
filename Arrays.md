@@ -58,7 +58,7 @@ Last position: <stdio>:1.1-1.11
 ```
 
 <a name="wiki-for-loops">
-## For Loops to Traverse Arrays
+## For-Loops to Traverse Arrays
 </a>
 
 A common pattern of access and traversal of arrays is for-loops, where the index i is counted up from 0 to the length of the array.  To continue the example above, we can assign i to the ith element of the array as follows:
