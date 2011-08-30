@@ -1,4 +1,4 @@
-Welcome to the C0 Tutorial wiki!  It provides an introduction to the C0 language.
+Welcome to the C0 Tutorial wiki!  C0 is a small safe subset of the C programming language, augmented with *contracts*, specifically developed for teaching the course 15-122 [Principles of Imperative Computation](http://www.cs.cmu.edu/~fp/courses/15122/) at Carnegie Mellon University.
 
 Here is a suggested reading order, after this home page:
 
@@ -16,12 +16,10 @@ Here is a suggested reading order, after this home page:
 * [[Characters]]
 * [[Comments]]
 
-Some external authoritative sources:
+Some external authoritative sources on C0:
 
 * [C0 language reference](http://www.cs.cmu.edu/~fp/courses/15122-s11/misc/c0-reference.pdf)
 * [C0 library reference](http://www.cs.cmu.edu/~fp/courses/15122-s11/misc/c0-libraries.pdf)
-
-C0 is a small safe subset of the C programming language, augmented with *contracts*, specifically developed for teaching the course 15-122 [Principles of Imperative Computation](http://www.cs.cmu.edu/~fp/courses/15122/) at Carnegie Mellon University.
 
 C0 has not yet been publicly released; a first beta distribution is anticipated for the Fall of 2012.  You may email the maintainer Frank Pfenning for more information.
 
