@@ -178,7 +178,7 @@ An important concept in programming languages is that of *variable scope*.  In C
 ## Contracts
 </a>
 
-Contracts are annotations that explain and specify what the program does.  They are dynamically checked when the [[coin|running-c0-programs#coin]] interpreter or the [[cc0|running-c0-programs#cc0]] compiler are invoked with the `-d` flag.  We highly recommend using this flag during normal development to catch errors as early as possible.
+Contracts are annotations that explain and specify what the program does.  They are dynamically checked when the [[coin|running-c0-programs#wiki-coin]] interpreter or the [[cc0|running-c0-programs#wiki-cc0]] compiler are invoked with the `-d` flag.  We highly recommend using this flag during normal development to catch errors as early as possible.
 
 All forms of contracts contain a boolean expression e.  The contract fails, aborting the program, when e evaluates to false.  The expression e should be carefully written so it has no effect, so that the program executes the same way, whether contracts are checked or not.
 
