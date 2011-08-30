@@ -108,7 +108,7 @@ Note that B (and also A) are arrays of length `len+1`, to account for the traili
 
 ```c0
 string string_lower(string s)
-//@ensures string_length(s) == string_length(\result);                                                                           
+//@ensures string_length(s) == string_length(\result);
 {
   int len = string_length(s);
   char[] A = string_to_chararray(s);
