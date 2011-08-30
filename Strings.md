@@ -91,7 +91,7 @@ Now we use this in a function that takes a string and constructs a new string.  
 
 ```c0
 string string_lower(string s)
-//@ensures string_length(s) == string_length(\result);                                                                           
+//@ensures string_length(s) == string_length(\result);
 {
   int len = string_length(s);
   char[] A = string_to_chararray(s);
