@@ -79,7 +79,7 @@ After we type in the first line (the header of the for-loop), *coin* responds wi
 ## Loop Invariants
 </a>
 
-When we use loops to traverse arrays, we need to make sure that all the array accesses are in bounds.  In many cases this is evident, but in can be tricky in particular if we have two-dimensional data (for example, images).  As an aid to this reasoning, we state an explicit [[loop invariant|contracts#wiki-loop-invariants]] which expresses what will be true on every iteration of the loop.
+When we use loops to traverse arrays, we need to make sure that all the array accesses are in bounds.  In many cases this is evident, but in can be tricky in particular if we have two-dimensional data (for example, images).  As an aid to this reasoning, we state an explicit [[loop invariant|Contracts#wiki-loop-invariant]] which expresses what will be true on every iteration of the loop.
 
 The following example functions computes an array of the first n Fibonacci numbers, starting to count from 0.  It uses the recurrence:
 
