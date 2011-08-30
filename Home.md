@@ -1,8 +1,19 @@
-Welcome to the C0-Tutorial wiki!
+Welcome to the C0 Tutorial wiki!  It provides an introduction to the C0 language.
 
-**This site is under initial construction**
+Here is a suggested reading order, after this home page:
 
 * [[Basic Building Blocks]]
+* [[Running C0 Programs]]
+* [[Ints]]
+* [[Booleans]]
+* [[Statements]]
+* [[Contracts]]
+* [[Strings]]
+* [[Arrays]]
+* [[Pointers]]
+* [[Structs]]
+* [[Chars]]
+* [[Comments]]
 
 C0 is a small safe subset of the C programming language, augmented with *contracts*, specifically developed for teaching the course 15-122 [Principles of Imperative Computation](http://www.cs.cmu.edu/~fp/courses/15122/) at Carnegie Mellon University.
 
