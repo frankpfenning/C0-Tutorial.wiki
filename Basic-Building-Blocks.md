@@ -1,4 +1,4 @@
-The basic building blocks of C0 program are [types](#wiki-types), [expressions](#wiki-expressions), [functions](#wiki-functions), [statements](#wiki-statements), and [libraries](#wiki-libraries). We first review them in general before going into more detail on each.
+The basic building blocks of C0 program are [types](#wiki-types), [expressions](#wiki-expressions), [functions](#wiki-functions), [statements](#wiki-statements), [contracts](#wiki-contracts), and [libraries](#wiki-libraries). We first review them in general before going into more detail on each.
 
 <a name="wiki-types">
 ## Types
@@ -102,7 +102,7 @@ int exp(int b, int e)
 }
 ```
 
-The `@requires` clause specifies that the exponent e should be greater or equal to 0.  This is an example of a *precondition* for the function, which is a particular case of a [[contract]].
+The `@requires` clause specifies that the exponent e should be greater or equal to 0.  This is an example of a *precondition* for the function, which is a particular case of a [[contract|contracts]].
 
 To experiment with this function, we give the file name (`exp.c0`) as an argument when we invoke *coin*.
 
@@ -173,6 +173,21 @@ Note that each time around the loop, `result` is b<sup>i</sup>, so when the test
 We also see here the sequencing of statements, `{ s1 s2 ... sk }`, enclosed in curly braces.  First, the body of the function itself consists of four statements (two variable declarations, a while loop, and a return statements) and the body of the while loop consists of two statements, both of which are assignment statements.  We call such a sequence of statements a *block*.
 
 An important concept in programming languages is that of *variable scope*.  In C0, variables have so-called *lexical scope*, which means that variables can be used only after they have been declared, and only in the block that they are declared in.  Similarly, variables denoting functions parameters (here: b and e) can only be used inside this function.  Both are examples of *local variables*.  Variables declared in different functions never have anything to do with each other, because C0 does not have so-called *global* variables.
+
+<a name="contracts">
+## Contracts
+</a>
+
+Contracts are annotations that explain and specify what the program does.  They are dynamically checked when the [[coin|running-c0-programs#coin]] interpreter or the [[cc0|running-c0-programs#cc0]] compiler are invoked with the `-d` flag.  We highly recommend using this flag during normal development to catch errors as early as possible.
+
+All forms of contracts contain a boolean expression e.  The contract fails, aborting the program, when e evaluates to false.  The expression e should be carefully written so it has no effect, so that the program executes the same way, whether contracts are checked or not.
+
+* `@requires e;` for function preconditions.  e is checked before the function body executes.
+* `@ensures e;` for function postconditions.  e is checked after the return statement.  e can use the special variable `\\result` to refer to the functions return value.
+* `@loop_invariant e;` for loops.  e is checked on every iteration *just before* the loop exit test is performed.
+* `@assert e;` for statements.  e is checked just before the following statement.
+
+See [[Contracts]] for more information.
 
 <a name="wiki-libraries">
 ## Libraries
