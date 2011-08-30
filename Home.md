@@ -1,5 +1,5 @@
 Welcome to the C0 Tutorial wiki!
- 
+
 C0 is a small safe subset of the C programming language, augmented with *contracts*, specifically developed for teaching the course 15-122 [Principles of Imperative Computation](http://www.cs.cmu.edu/~fp/courses/15122/) at Carnegie Mellon University.
 
 Here is a suggested reading order, after this home page:
