@@ -10,10 +10,6 @@ We can use conditional expression to explain the meaning of several operators th
 </table>
 Here, logical negation (`!`) has higher precedence than conjunction (`&&`) which in turn has higher precedence than disjunction (`||`).  Explicit parentheses are suggested when both conjunction and disjunction are used, to make expressions easier to understand and avoid errors.  We can also compare booleans for equality (`b1 == b2`) or disequality (`b1 != b2`).
 
-### Exercise
-
-> Express equality and disequality in terms of conditional expressions and the constants `true` and `false`.
-
 The conjunction (`&&`) and disjunction (`||`) operator have *short-circuiting* behavior in the following sense:
 
 * `b1 && b2` does *not* evaluate b2 if b1 is false

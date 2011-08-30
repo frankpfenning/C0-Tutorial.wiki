@@ -17,7 +17,7 @@ The result may be surprising: A is an array of integers with 10 elements (obviou
 A is 0xECE2FFF0
 ```
 
-?  As we discussed in the section on [integers](ints), variables can only hold values of a fixed size, the *word size* of the machine.  An array of 10 integers would be 10 times this size, so we cannot hold it directly in the variable A.  Instead, the variable A holds the *address* in memory where the actual array elements are stored.  In this case, the address happens to be `0xECE2FFF0` (incidentally presented in [hexadecimal](integers#wiki-hexadecimal)), but there is no guarantee that the next time you run *coin* you will get the same address.  Fortunately, this is okay because you cannot actually ever do anything directly with this address as a number.  Instead we access the array elements using the syntax `A[i]` where 0 &le; i < n, where n is the length of the array.  We say that arrays are *0-based* because elements are numbered starting at 0.  For example:
+?  As we discussed in the section on [[integers|ints]], variables can only hold values of a fixed size, the *word size* of the machine.  An array of 10 integers would be 10 times this size, so we cannot hold it directly in the variable A.  Instead, the variable A holds the *address* in memory where the actual array elements are stored.  In this case, the address happens to be `0xECE2FFF0` (incidentally presented in [[hexadecimal notation|ints#wiki-hexadecimal-notation]], but there is no guarantee that the next time you run *coin* you will get the same address.  Fortunately, this is okay because you cannot actually ever do anything directly with this address as a number.  Instead we access the array elements using the syntax `A[i]` where 0 &le; i < n, where n is the length of the array.  We say that arrays are *0-based* because elements are numbered starting at 0.  For example:
 
 ```coin
 --> A[0];
@@ -35,7 +35,7 @@ Last position: <stdio>:1.1-1.5
 --> 
 ```
 
-We notice that after allocating the array, all elements appear to be 0.  This is guaranteed by the implementation, which initializes all array elements to a default value which depends on the type.  The default value of type `int` is 0.  We also observe that trying to access an array element not in the specified range will lead to an error.  In this example, the valid accesses are A[0], A[1], ..., A[9] (which comes to 10 elements); everything else is illegal.  
+We notice that after allocating the array, all elements appear to be 0.  This is guaranteed by the implementation, which initializes all array elements to a default value which depends on the type.  The default value of type `int` is 0.  We also observe that trying to access an array element not in the specified range will lead to an error.  In this example, the valid accesses are `A[0]`, `A[1]`, ..., `A[9]` (which comes to 10 elements); everything else is illegal.  
 
 How do we change an element of an array?  We can use it on the left-hand size of an assignment.  We can set `A[i] = e` as long as e is an expression of the right type for an array element.  For example:
 
@@ -58,7 +58,7 @@ Last position: <stdio>:1.1-1.11
 ```
 
 <a name="wiki-for-loops">
-## For Loops to Traverse Arrays
+## For-Loops to Traverse Arrays
 </a>
 
 A common pattern of access and traversal of arrays is for-loops, where the index i is counted up from 0 to the length of the array.  To continue the example above, we can assign i to the ith element of the array as follows:
@@ -79,7 +79,7 @@ After we type in the first line (the header of the for-loop), *coin* responds wi
 ## Loop Invariants
 </a>
 
-When we use loops to traverse arrays, we need to make sure that all the array accesses are in bounds.  In many cases this is evident, but in can be tricky in particular if we have two-dimensional data (for example, images).  As an aid to this reasoning, we state an explicit [loop invariant](loop-invariants) which expresses what will be true on every iteration of the loop.
+When we use loops to traverse arrays, we need to make sure that all the array accesses are in bounds.  In many cases this is evident, but in can be tricky in particular if we have two-dimensional data (for example, images).  As an aid to this reasoning, we state an explicit [[loop invariant|Contracts#wiki-loop-invariant]] which expresses what will be true on every iteration of the loop.
 
 The following example functions computes an array of the first n Fibonacci numbers, starting to count from 0.  It uses the recurrence:
 

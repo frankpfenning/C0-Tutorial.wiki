@@ -122,12 +122,6 @@ Another special consideration introduced by division and modulus is *arithmetic 
 
 The effect of an arithmetic overflow (**only the two special cases mentioned in the preceding paragraph!**) is to terminate the execution of the current program immediately and print a short message indicating that an overflow occurred (for more exceptions that might occur, see [[exceptions]]).
 
-<a name="wiki-aside-odd">
-### Aside: testing if a number is odd
-</a>
-
-> The laws regarding integer division and modulus means that we cannot reliable test if a number a is odd by checking `a % 2 == 1`.  Why not?  Give three simple and correct versions.
-
 <a name="wiki-comparison-operators">
 ## Comparison Operators
 </a>

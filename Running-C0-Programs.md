@@ -6,7 +6,7 @@ If you are a student at Carnegie Mellon University, you should familiarize yours
 ## coin
 </a>
 
-*Coin* is an interactive interpreter which is useful for small explorations and testing.  Once you have set up your environment, you should be able to invoke *coin* from the Unix shell, whose prompt with indicate with `% `.  If you just want to test expressions, you need to give it no arguments, but its utility is limited since you cannot defined any new functions.
+*coin* is an interactive interpreter which is useful for small explorations and testing.  Once you have set up your environment, you should be able to invoke *coin* from the Unix shell, whose prompt with indicate with `% `.  If you just want to test expressions, you need to give it no arguments, but its utility is limited since you cannot defined any new functions.
 
 ```coin
 % coin
@@ -44,7 +44,7 @@ int exp(int b, int e)
 In order to experiment with this function, we pass the filename to *coin*.
 
 ```coin
-$ coin exp.c0
+% coin exp.c0
 Coin 0.2.6 "Penny" (r2087, Fri May 27 12:10:21 EDT 2011)
 Type `#help' for help or `#quit' to exit.
 --> exp(-2,3);
@@ -85,7 +85,7 @@ This is the place where the parser realizes that something is wrong, because `el
 We can see a list of all function with the `#functions` *coin* directive, and `#help` to see a list of all directives.
 
 ```coin
-$ coin exp.c0
+% coin exp.c0
 Coin 0.2.6 "Penny" (r2087, Fri May 27 12:10:21 EDT 2011)
 Type `#help' for help or `#quit' to exit.
 --> #functions
@@ -111,7 +111,7 @@ The following special "pragmas" allow you to pass commands to Coin.
 --> 
 ```
 
-Generally, it is best to run coin with the `-d` flag which checks adherence to all [[contracts]] while running your programs.  We strongly recommend this as the default, since it helps you test your programs and find bugs early.  For example, the exponential function does not work correctly when the exponent is negative because the result may not be an integer.  In the code we accounted for this with the contract `//@requires e >= 0;'.
+Generally, it is best to run coin with the `-d` flag which checks adherence to all [[Contracts]] while running your programs.  We strongly recommend this as the default, since it helps you test your programs and find bugs early.  For example, the exponential function does not work correctly when the exponent is negative because the result may not be an integer.  In the code we accounted for this with the contract `//@requires e >= 0;'.
 
 ```c0
 /* file exp.c0 */
@@ -142,7 +142,7 @@ Last position: exp.c0:1-7.26
 If you forgot the `-d` flag, contracts are **not** checked and spurious computation may result.  In this example, we can see that a negative exponent will lead to a succession of calls to `exp` with larger and larger negative numbers, in effect never terminating.  This masks the fact that the error is in the call, and not in the program.
 
 ```
-$ coin exp.c0
+% coin exp.c0
 Coin 0.2.6 "Penny" (r2087, Fri May 27 12:10:21 EDT 2011)
 Type `#help' for help or `#quit' to exit.
 --> exp(2,-3);
@@ -238,7 +238,7 @@ int main() {
 
 then the file will still compile (since syntax and types are all correct), but executing the result will yield an error message.
 
-```
+```coin
 % cc0 -d exp.c0 exp-test-err.c0
 % ./a.out
 exp-test-err.c0:14.3-14.29: assert failed
@@ -250,7 +250,7 @@ And, indeed, line 15 is the line with the failing assertion.
 
 cc0, like [coin](#wiki-coin), takes a number of arguments besides the `-d` switch already mentioned.  You can see the currently allowed options using the `-h` or `--help` option.  A useful shortcut, for example, is `-x` that will immediately execute the `a.out` file instead of requiring you invoke it yourself.
 
-```
+```coin
 % cc0 -h
 C0 reference compiler (cc0) revision 2085 (built Mon May 16 17:32:22 EDT 2011)
 Usage: /afs/andrew.cmu.edu/course/15/122/bin/cc0 [OPTION...] SOURCEFILE
@@ -271,4 +271,4 @@ where OPTION is
   -x         --exec            Execute compiled file
 ```
 
-Generally, you should avoid specifying libraries on the command line with `-l`; include them in the source files with the `#use <lib>` pragma at the beginning of the file that requires a library.  The cc0 compiler (and also *coin*) will not reload libraries even if they appear multiple times.
+Generally, you should avoid specifying libraries on the command line with `-l`; include them in the source files with the `#use <lib>` directive at the beginning of the file that requires a library.  The cc0 compiler (and also *coin*) will not reload libraries even if they appear multiple times.

@@ -1,4 +1,4 @@
-The basic building blocks of C0 program are [[types|#wiki-types]], [expressions](#wiki-expressions), [functions](#wiki-functions), [statements](#wiki-statements), and [libraries](#wiki-libraries). We first review them in general before going into more detail on each.
+The basic building blocks of C0 program are [types](#wiki-types), [expressions](#wiki-expressions), [functions](#wiki-functions), [statements](#wiki-statements), [contracts](#wiki-contracts), and [libraries](#wiki-libraries). We first review them in general before going into more detail on each.
 
 <a name="wiki-types">
 ## Types
@@ -10,7 +10,7 @@ The following are the basic types of C0:
 
 * `int`. This is the basic numeric type, with integers in the range from -2<sup>31</sup> to 2<sup>31</sup>-1. See [[Ints]].
 * `bool`. This is the type of booleans, containing only truth values `true` and `false`. They are used pervasively in conditionals, loops, and annotations. See [[Booleans]].
-* `char`. This is the type of ASCII characters, written as `'c'`. For details, see [[Characters]].
+* `char`. This is the type of ASCII characters, written as `'c'` for a character `c`. For details, see [[Characters]].
 * `string`. This is the type of strings, which are enclosed in double quotes such as `"this is a string!"`. See [[Strings]].
 * `t[]` (arrays). For any type `t`, there is a type `t[]` for arrays whose elements have type `t`. Arrays must be explicitly allocated with a fixed size; array accesses (reads and writes) are checked to be in bounds. See [[Arrays]].
 * `t*` (pointers). For any type `t`, there is a type `t*` for pointers to a value of type `t`. Pointers are either null or the result of explicit allocation. Dereferencing a pointer to obtain the stored value will explicitly check that the pointer is not null. See [[Pointers]].
@@ -67,7 +67,7 @@ x is 42 (int)
 y is 43 (int)
 ```
 
-Note that the line `int y;` does not print a value.  It is a [[declaration]] and does not have a value as such.  An assignment like `y = x+1;` is a [[statement]] and as such does not have a value either but a so-called *effect*.  The effect here is to assign the value `43` to the variable `y`, so *coin* prints `y is 43` to indicate this effect.
+Note that the line `int y;` does not print a value.  It is a [[variable declaration|statements#variable-declarations]] and does not have a value as such.  An assignment like `y = x+1;` is a [[statement|statements]] and as such does not have a value either but a so-called *effect*.  The effect here is to assign the value `43` to the variable `y`, so *coin* prints `y is 43` to indicate this effect.
 
 Notice the difference between the *expression* `3 == 8` earlier (which has value `false` and no effect) and the *statement* `y = x+1;` (which has no value and the effect to assign `y` the value `43`).
 
@@ -102,7 +102,7 @@ int exp(int b, int e)
 }
 ```
 
-The `@requires` clause specifies that the exponent e should be greater or equal to 0.  This is an example of a *precondition* for the function, which is a particular case of a [[contract]].
+The `@requires` clause specifies that the exponent e should be greater or equal to 0.  This is an example of a *precondition* for the function, which is a particular case of a [[contract|contracts]].
 
 To experiment with this function, we give the file name (`exp.c0`) as an argument when we invoke *coin*.
 
@@ -133,7 +133,7 @@ We do not see the definition of the function, but we see its *declaration*.  We 
 ## Statements
 </a>
 
-We give here a short introduction; see [[statements]] for more thorough coverage.  The body of a function definition is a *statement*.  As such it is executed for its effect, but a function is supposed to return a value (unless its return type is `void`).  Thus we have a special statement, `return e;`, which is used to return the value of the expression e from the current function.  We see this in the exponential function shown above.
+We give here a short introduction; see [[Statements]] for more thorough coverage.  The body of a function definition is a *statement*.  As such it is executed for its effect, but a function is supposed to return a value (unless its return type is `void`).  Thus we have a special statement, `return e;`, which is used to return the value of the expression e from the current function.  We see this in the exponential function shown above.
 
 ```c0
 /* file exp.c0 */
@@ -173,6 +173,21 @@ Note that each time around the loop, `result` is b<sup>i</sup>, so when the test
 We also see here the sequencing of statements, `{ s1 s2 ... sk }`, enclosed in curly braces.  First, the body of the function itself consists of four statements (two variable declarations, a while loop, and a return statements) and the body of the while loop consists of two statements, both of which are assignment statements.  We call such a sequence of statements a *block*.
 
 An important concept in programming languages is that of *variable scope*.  In C0, variables have so-called *lexical scope*, which means that variables can be used only after they have been declared, and only in the block that they are declared in.  Similarly, variables denoting functions parameters (here: b and e) can only be used inside this function.  Both are examples of *local variables*.  Variables declared in different functions never have anything to do with each other, because C0 does not have so-called *global* variables.
+
+<a name="contracts">
+## Contracts
+</a>
+
+Contracts are annotations that explain and specify what the program does.  They are dynamically checked when the [[coin|running-c0-programs#wiki-coin]] interpreter or the [[cc0|running-c0-programs#wiki-cc0]] compiler are invoked with the `-d` flag.  We highly recommend using this flag during normal development to catch errors as early as possible.
+
+All forms of contracts contain a boolean expression e.  The contract fails, aborting the program, when e evaluates to false.  The expression e should be carefully written so it has no effect, so that the program executes the same way, whether contracts are checked or not.
+
+* `@requires e;` for function preconditions.  e is checked before the function body executes.
+* `@ensures e;` for function postconditions.  e is checked after the return statement.  e can use the special variable `\\result` to refer to the functions return value.
+* `@loop_invariant e;` for loops.  e is checked on every iteration *just before* the loop exit test is performed.
+* `@assert e;` for statements.  e is checked just before the following statement.
+
+See [[Contracts]] for more information.
 
 <a name="wiki-libraries">
 ## Libraries

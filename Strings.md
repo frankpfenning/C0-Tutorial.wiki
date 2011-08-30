@@ -1,4 +1,4 @@
-Strings, used for input and output, are sequences of [[characters]].  To mention strings in program they must be enclosed in double quotes, such as:```"Hello World!\n"```. `\n` is a newline character, written as a so-called [escape sequence](characters#wiki-escape-sequences).  There is an empty string, written as `""` which consists of 0 characters.
+Strings, used for input and output, are sequences of [[characters]].  To mention strings in program they must be enclosed in double quotes, such as: `"Hello World!\n"`. `\n` is a newline character, written as a so-called [[escape sequence|Characters#wiki-escape-sequences]].  There is an empty string, written as `""` which consists of 0 characters.
 
 In C0, strings are *immutable*, which means we cannot modify a string once it has been constructed.  There are a few special cases: a string may not contain the `NUL` character `\0`, and a double quote character must be preceded by a backslash ```\``` so it is not mistaken for the end-of-string.  This in turn mean that a backslash itself must be preceded by a backslash, so it is not mistaken for the first character of an escape sequence.
 
@@ -18,7 +18,7 @@ Write \\ for \ and \" for " inside strings
 The C0 language does not provide any direct means of manipulating strings, but the `conio` (console input/output) and `string` libraries provides some basic functionality.
 
 <a name="wiki-conio-library">
-## Conio Library
+## conio Library
 </a>
 
 The `conio` library is included in C0 source files with `#use <conio>` at the top, or with `-l conio` when invoking *coin*.  It provides the following functions related to strings.
@@ -31,7 +31,7 @@ void readline();  /* read a line from standard input (console); */
 ```
 
 <a name="wiki-string-library">
-## String Library
+## string Library
 </a>
 
 The `string` library has a few simple primitives for manipulating strings.  In addition, it provides a general and efficient way to convert between character arrays and strings.  Here are some of the salient functions; you should consult the library specification for more.
@@ -91,7 +91,7 @@ Now we use this in a function that takes a string and constructs a new string.  
 
 ```c0
 string string_lower(string s)
-//@ensures string_length(s) == string_length(\result);                                                                           
+//@ensures string_length(s) == string_length(\result);
 {
   int len = string_length(s);
   char[] A = string_to_chararray(s);
@@ -108,7 +108,7 @@ Note that B (and also A) are arrays of length `len+1`, to account for the traili
 
 ```c0
 string string_lower(string s)
-//@ensures string_length(s) == string_length(\result);                                                                           
+//@ensures string_length(s) == string_length(\result);
 {
   int len = string_length(s);
   char[] A = string_to_chararray(s);
