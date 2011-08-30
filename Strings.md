@@ -18,7 +18,7 @@ Write \\ for \ and \" for " inside strings
 The C0 language does not provide any direct means of manipulating strings, but the `conio` (console input/output) and `string` libraries provides some basic functionality.
 
 <a name="wiki-conio-library">
-## Conio Library
+## conio Library
 </a>
 
 The `conio` library is included in C0 source files with `#use <conio>` at the top, or with `-l conio` when invoking *coin*.  It provides the following functions related to strings.
@@ -31,7 +31,7 @@ void readline();  /* read a line from standard input (console); */
 ```
 
 <a name="wiki-string-library">
-## String Library
+## string Library
 </a>
 
 The `string` library has a few simple primitives for manipulating strings.  In addition, it provides a general and efficient way to convert between character arrays and strings.  Here are some of the salient functions; you should consult the library specification for more.
