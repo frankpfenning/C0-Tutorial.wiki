@@ -35,7 +35,7 @@ Last position: <stdio>:1.1-1.5
 --> 
 ```
 
-We notice that after allocating the array, all elements appear to be 0.  This is guaranteed by the implementation, which initializes all array elements to a default value which depends on the type.  The default value of type `int` is 0.  We also observe that trying to access an array element not in the specified range will lead to an error.  In this example, the valid accesses are A[0], A[1], ..., A[9] (which comes to 10 elements); everything else is illegal.  
+We notice that after allocating the array, all elements appear to be 0.  This is guaranteed by the implementation, which initializes all array elements to a default value which depends on the type.  The default value of type `int` is 0.  We also observe that trying to access an array element not in the specified range will lead to an error.  In this example, the valid accesses are `A[0]`, `A[1]`, ..., `A[9]` (which comes to 10 elements); everything else is illegal.  
 
 How do we change an element of an array?  We can use it on the left-hand size of an assignment.  We can set `A[i] = e` as long as e is an expression of the right type for an array element.  For example:
 
