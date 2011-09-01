@@ -25,4 +25,4 @@ Some external authoritative sources on C0:
 
 C0 has not yet been publicly released; a first beta distribution is anticipated for the Fall of 2012.  You may email the maintainer Frank Pfenning for more information.
 
-Many people have contributed to C0 and its tool suite.  The principal designers are Rob Arnold and Frank Pfenning; additional contributors include Laura Abbott, Tom Cortina, Jason Koenig, William Lovas, Karl Naden, Rob Simmons, Nathan Snyder, Anand Subramanian, and Jakob Uecker. 
+Many people have contributed to C0 and its tool suite.  The principal designers are Rob Arnold and Frank Pfenning; additional contributors include Laura Abbott, Tom Cortina, Jason Koenig, William Lovas, Karl Naden, Rob Simmons, Nathan Snyder, Anand Subramanian, and Jakob Uecker.
