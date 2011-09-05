@@ -50,7 +50,7 @@ Pointers are usually used in conjunction with [[structs]] to implement data stru
 ## Aliasing
 </a>
 
-Like [arrays](arrays#wiki-aliasing), pointers can be *aliased* in that there are two pointers to the same memory location.  The writing to one, will change the other.  This can lead to inscrutable bugs, so it is very important to understand this.
+Like [[arrays|arrays#wiki-aliasing]], pointers can be *aliased* in that there are two pointers to the same memory location.  The writing to one, will change the other.  This can lead to inscrutable bugs, so it is very important to understand this.
 
 ```coin
 --> int* p = alloc(int);
