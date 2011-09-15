@@ -20,8 +20,8 @@ Here is a suggested reading order, after this home page:
 
 Some external authoritative sources on C0:
 
-* [C0 language reference](http://www.cs.cmu.edu/~fp/courses/15122-s11/misc/c0-reference.pdf)
-* [C0 library reference](http://www.cs.cmu.edu/~fp/courses/15122-s11/misc/c0-libraries.pdf)
+* [C0 language reference](http://c0.typesafety.net/doc/c0-reference.pdf)
+* [C0 library reference](http://c0.typesafety.net/doc/c0-libraries.pdf)
 
 C0 has not yet been publicly released; a first beta distribution is anticipated for the Fall of 2012.  You may email the maintainer Frank Pfenning for more information.
 
