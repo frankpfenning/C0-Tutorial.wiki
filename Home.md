@@ -17,6 +17,7 @@ Here is a suggested reading order, after this home page:
 * [[Structs]]
 * [[Characters]]
 * [[Comments]]
+* [[Debugging C0 Programs]]
 
 Some external authoritative sources on C0:
 
