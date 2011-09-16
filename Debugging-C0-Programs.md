@@ -12,6 +12,8 @@ Next are the *dynamic* errors which arise during execution.
 * Contract errors, like `f(-1)` if f requires it argument to be positive.
 * Logical errors, where the program does not abort but does not give the right answer.
 
+No matter what you suspect your bug is, you should always use the `-d` flag to enable dynamic checking unless it makes the program too slow to exhibit the problem.
+
 <a name="wiki-contracts">
 ## Debugging with Contracts
 </a>
