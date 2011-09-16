@@ -37,7 +37,7 @@ In each case we can add assertions (or other contracts) to close in on the locat
 ## Debugging with Print Statements
 </a>
 
-Sometimes it is helpful to see the values of variables, or verify that certain places in the code have been reached.  For this, you should include `#use <conio>' at the beginning of the file and then add print statements in strategic places in your function.
+Sometimes it is helpful to see the values of variables, or verify that certain places in the code have been reached.  For this, you should include `#use <conio>` at the beginning of the file and then add print statements in strategic places in your function.  An alternative to print statements is to add one ore more `assert(false);` statements, which are guaranteed to abort the program when reached and will print the line of the statement state aborted.
 
 But beware!  Output in C0 (like C and some other languages) may be *buffered*, which means that the output to the console does not take place immediately, but only when a line of output is complete.  So you should always add newlines (as in `print("Got here!\n");`) or print newlines by themselves (as in `print("i = "); printint(i); print("\n");`).
 
