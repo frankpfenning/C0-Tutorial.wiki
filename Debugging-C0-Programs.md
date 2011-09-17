@@ -33,12 +33,12 @@ Recall that to check contracts, you must compile code with the `-d` flag.  Also 
 
 The types of runtime errors in C0 are:
 
-* Division by 0, as in `1/0`.  This prints `Floating exception`, even though no floating point numbers are involved.  You should find divisions a/b and reason whether b might be 0.  Use functions' pre- and post-conditions, loop invariants, and other assertions you already have.  If you are not sure add a contract `//@assert b != 0;` somewhere before the division to check.  Now the error message will report a file and line number of the assertion that failed 
+* Division by 0, as in `1/0`.  This prints `Floating exception`, even though no floating point numbers are involved.  You should find divisions a/b and reason whether b might be 0.  Use functions' pre- and post-conditions, loop invariants, and other assertions you already have.  If you are not sure add a contract `//@assert b != 0;` somewhere before the division.  Now the error message will report a file and line number of the assertion that failed 
 (for example, `assert-div0.c0:3.3-3.16: assert failed`) and `Abort` to indicate a failure of contracts.
-* Array reference out of bounds, as in `A[-1]`.  This prints `Out of bounds array access` and  `Segmentation fault`.  You should find array access A[e] and reason how it might be out of bounds.  If you are not sure, guard the access with a contract `//@assert 0 <= e && e < \length(A);`.  Now the error message will report a file and line number of the assertion that failed.
-* Null pointer dereference, as in `**alloc(int*)`;  This print `attempt to dereference null pointer` and `Segmentation fault`.  You should find pointer dereferences (either `p->f` or `*p`) and reason whether p might be null.  If you are not sure add a contract `//@assert p != NULL;`.  Now the error message will report a file and line number of the assertion that failed.
+* Array reference out of bounds, as in `A[-1]`.  This prints `Out of bounds array access` and  `Segmentation fault`.  You should find array accesses A[e] and reason how they might be out of bounds.  If you are not sure, guard the access with a contract `//@assert 0 <= e && e < \length(A);`.  Now the error message will report a file and line number of the assertion that failed.
+* Null pointer dereference, as in `**alloc(int*)`;  This prints `Attempt to dereference null pointer` and `Segmentation fault`.  You should find pointer dereferences (either `p->f` or `*p`) and reason whether p might be null.  If you are not sure add a contract `//@assert p != NULL;`.  Now the error message will report a file and line number of the assertion that failed.
 
-In each case we can add assertions (or other contracts) to close in on the location and course of the runtime error.
+In each case we can add assertions (or other contracts) to close in on the location and cause of the runtime error.
 
 <a name="wiki-debugging-print">
 ## Debugging with Print Statements
