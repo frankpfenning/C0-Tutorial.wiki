@@ -1,20 +1,29 @@
 This page collects some hints and advice on debugging C0 programs.  Soon, some examples will be added here; for now there are just some brief words of advice.
 
+One important piece of advice you won't want to miss is regarding the buffering of [print statements](#wiki-debugging-print): output with print and related functions is not immediately displayed, but buffered until the output of a newline character (`\n`), at which point the whole accumulated line of is shown.  So debugging statements such as `print("I got here!");` may never appear if the program aborts subsequently; you should write `print("I got here!\n");` instead.
+
 There are several types of errors that can arise in C0 programs.  First, there are the *static* errors which arise before your program is ever executed.
 
 * Lexical errors, like `0a4` which is not a legal number of identifier.
 * Syntax errors, like `f(,3)` which is not a legal function call.
 * Type errors, like `true != 3` which attempts to compare a boolean and an integer.
+* Static semantics errors, like using a variable before it is initialized.
 
 Next are the *dynamic* errors which arise during execution.
 
 * Runtime errors, like `1 / 0` which raises an exception.
-* Contract errors, like `f(-1)` if f requires it argument to be positive.
+* Contract errors, like `f(-1)` if f requires its argument to be positive.
 * Logical errors, where the program does not abort but does not give the right answer.
 
-No matter what you suspect your bug is, you should always use the `-d` flag to enable dynamic checking unless it makes the program too slow to exhibit the problem.
+No matter what you suspect your bug is, you should always use the `-d` flag to enable dynamic checking unless it makes the program too slow to exhibit the problem, or if you are trying to find a [performance bug](#wiki-performance-bugs).
 
-<a name="wiki-contracts">
+On this page we have some hints regarding
+
+* [Debugging with contracts](#wiki-debugging-contracts)
+* [Debugging with print statements](#wiki-debugging-print)
+* [Performance debugging](#wiki-performance-bugs)
+
+<a name="wiki-debugging-contracts">
 ## Debugging with Contracts
 </a>
 
@@ -26,19 +35,30 @@ Recall that to check contracts, you must compile code with the `-d` flag.  Also 
 
 The types of runtime errors in C0 are:
 
-* Division by 0, as in `1/0`.  This prints `Floating exception`, even though no floating point numbers are involved.  You should find divisions a/b and reason whether b might be 0.  Use functions' pre- and post-conditions, loop invariants, and other assertions you already have.  If you are not sure add a contract `//@assert b != 0;` somewhere before the division to check.  Now the error message will report a file and line number of the assertion that failed 
+* Division by 0, as in `1/0`.  This prints `Floating exception`, even though no floating point numbers are involved.  You should find divisions a/b and reason whether b might be 0.  Use functions' pre- and post-conditions, loop invariants, and other assertions you already have.  If you are not sure add a contract `//@assert b != 0;` somewhere before the division.  Now the error message will report a file and line number of the assertion that failed 
 (for example, `assert-div0.c0:3.3-3.16: assert failed`) and `Abort` to indicate a failure of contracts.
-* Array reference out of bounds, as in `A[-1]`.  This prints `Out of bounds array access` and  `Segmentation fault`.  You should find array access A[e] and reason how it might be out of bounds.  If you are not sure, guard the access with a contract `//@assert 0 <= e && e < \length(A);`.  Now the error message will report a file and line number of the assertion that failed.
-* Null pointer dereference, as in `**alloc(int*)`;  This print `attempt to dereference null pointer` and `Segmentation fault`.  You should find pointer dereferences (either `p->f` or `*p`) and reason whether p might be null.  If you are not sure add a contract `//@assert p != NULL;`.  Now the error message will report a file and line number of the assertion that failed.
+* Array reference out of bounds, as in `A[-1]`.  This prints `Out of bounds array access` and  `Segmentation fault`.  You should find array accesses A[e] and reason how they might be out of bounds.  If you are not sure, guard the access with a contract `//@assert 0 <= e && e < \length(A);`.  Now the error message will report a file and line number of the assertion that failed.
+* Null pointer dereference, as in `**alloc(int*)`;  This prints `Attempt to dereference null pointer` and `Segmentation fault`.  You should find pointer dereferences (either `p->f` or `*p`) and reason whether p might be null.  If you are not sure add a contract `//@assert p != NULL;`.  Now the error message will report a file and line number of the assertion that failed.
 
-In each case we can add assertions (or other contracts) to close in on the location and course of the runtime error.
+In each case we can add assertions (or other contracts) to close in on the location and cause of the runtime error.
 
-<a name="wiki-statements">
+<a name="wiki-debugging-print">
 ## Debugging with Print Statements
 </a>
 
-Sometimes it is helpful to see the values of variables, or verify that certain places in the code have been reached.  For this, you should include `#use <conio>' at the beginning of the file and then add print statements in strategic places in your function.
+Sometimes it is helpful to see the values of variables, or verify that certain places in the code have been reached.  For this, you should include `#use <conio>` at the beginning of the file and then add print statements in strategic places in your function.  An alternative to print statements is to add one ore more `assert(false);` statements, which are guaranteed to abort the program when reached and will print the line of the statement state aborted.
 
 But beware!  Output in C0 (like C and some other languages) may be *buffered*, which means that the output to the console does not take place immediately, but only when a line of output is complete.  So you should always add newlines (as in `print("Got here!\n");`) or print newlines by themselves (as in `print("i = "); printint(i); print("\n");`).
 
 **If you forget the newline character, `\n` in strings, then the string may never show and you may be misled as to whether certain places in the code are reached!**
+
+<a name="wiki-performance-bugs">
+## Performance Bugs
+</a>
+
+A performance bug is a situation where you have a functionally correct program (delivers the right answer), but it is too slow to finish on some sample inputs.  An unintended infinite loop is an extreme example of a performance bug.  If you do not have a clear idea how long something is expected to take, performance bugs can be hard to identify and harder to fix.  If you are lucky, it could just be a problem in the way you are testing your code!  Here is a short checklist:
+
+* Use the `cc0` compiler, not coin.  Coin is an interpreter and as such too slow in many cases when the input becomes large.
+* Omit the `-d` flag.  Dynamic checking of contracts can change the asymptotic complexity of functions.  Do not be deterred by this, however: write expressive contracts (even if they are slow) and test your code on small examples, then run it without dynamic checking on large ones.
+* Remove any computations you might have introduced for the purpose of debugging.  For example, if you decided to compute and then print the length of a queue each time around the loop to make sure it is as expected, then you may need to comment out the print statement *and* the computation of the length to avoid unnecessary computation.
+* Clarify, in comments, the expected computational complexity of the critical functions in your program.  For example, a linear search through an unsorted array should be O(n).  Then test the functions separately multiple times and verify that the actual runtime is consistent with your expectation.
