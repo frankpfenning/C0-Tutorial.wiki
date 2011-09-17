@@ -1,5 +1,7 @@
 This page collects some hints and advice on debugging C0 programs.  Soon, some examples will be added here; for now there are just some brief words of advice.
 
+One important piece of advice you won't want to miss is regarding the buffering of [print statements](#wiki-debugging-print): output with print and related functions is not immediately displayed, but buffered until the output of a newline character (`\n`), at which point the whole accumulated line of is shown.  So debugging statements such as `print("I got here!");` may never appear if the program aborts subsequently; you should write `print("I got here!\n");` instead.
+
 There are several types of errors that can arise in C0 programs.  First, there are the *static* errors which arise before your program is ever executed.
 
 * Lexical errors, like `0a4` which is not a legal number of identifier.
