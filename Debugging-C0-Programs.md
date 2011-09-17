@@ -5,6 +5,7 @@ There are several types of errors that can arise in C0 programs.  First, there a
 * Lexical errors, like `0a4` which is not a legal number of identifier.
 * Syntax errors, like `f(,3)` which is not a legal function call.
 * Type errors, like `true != 3` which attempts to compare a boolean and an integer.
+* Static semantics errors, like using a variable before it is initialized.
 
 Next are the *dynamic* errors which arise during execution.
 
@@ -42,3 +43,14 @@ Sometimes it is helpful to see the values of variables, or verify that certain p
 But beware!  Output in C0 (like C and some other languages) may be *buffered*, which means that the output to the console does not take place immediately, but only when a line of output is complete.  So you should always add newlines (as in `print("Got here!\n");`) or print newlines by themselves (as in `print("i = "); printint(i); print("\n");`).
 
 **If you forget the newline character, `\n` in strings, then the string may never show and you may be misled as to whether certain places in the code are reached!**
+
+<a name="wiki-performance-bugs">
+## Performance Bugs
+</a>
+
+A performance bug is a situation where you have a functionally correct program (delivers the right answer), but it is too slow to finish on some sample inputs.  An unintended infinite loop is an extreme example of a performance bug.  If you do not have a clear idea how long something is expected to take, performance bugs can be hard to identify and harder to fix.  If you are lucky, it could just be a problem in the way you are testing your code!  Here is a short checklist:
+
+* Use the `cc0` compiler, not coin.  Coin is an interpreter and as such too slow in many cases when the input becomes large.
+* Omit the `-d` flag.  Dynamic checking of contracts can change the asymptotic complexity of functions.  Do not be deterred by this, however: write expressive contracts (even if they are slow) and test your code on small examples, then run it without dynamic checking on large ones.
+* Remove any computations you might have introduced for the purpose of debugging.  For example, if you decided to compute and then print the length of a queue each time around the loop to make sure it is as expected, then you may need to comment out the print statement *and* the computation of the length to avoid unnecessary computation.
+* Clarify, in comments, the expected computational complexity of the critical functions in your program.  For example, a linear search through an unsorted array should be O(n).  Then test the functions separately multiple times and verify that the actual runtime is consistent with your expectation.
