@@ -13,9 +13,15 @@ Next are the *dynamic* errors which arise during execution.
 * Contract errors, like `f(-1)` if f requires its argument to be positive.
 * Logical errors, where the program does not abort but does not give the right answer.
 
-No matter what you suspect your bug is, you should always use the `-d` flag to enable dynamic checking unless it makes the program too slow to exhibit the problem.
+No matter what you suspect your bug is, you should always use the `-d` flag to enable dynamic checking unless it makes the program too slow to exhibit the problem, or if you are trying to find a [performance bug](#wiki-performance-bugs).
 
-<a name="wiki-contracts">
+On this page we have some hints regarding
+
+* [Debugging with contracts](#wiki-debugging-contracts)
+* [Debugging with print statements](#wiki-debugging-print)
+* [Performance debugging](#wiki-performance-bugs)
+
+<a name="wiki-debugging-contracts">
 ## Debugging with Contracts
 </a>
 
@@ -34,7 +40,7 @@ The types of runtime errors in C0 are:
 
 In each case we can add assertions (or other contracts) to close in on the location and course of the runtime error.
 
-<a name="wiki-statements">
+<a name="wiki-debugging-print">
 ## Debugging with Print Statements
 </a>
 
