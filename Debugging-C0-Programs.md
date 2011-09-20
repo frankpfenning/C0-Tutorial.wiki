@@ -19,9 +19,41 @@ No matter what you suspect your bug is, you should always use the `-d` flag to e
 
 On this page we have some hints regarding
 
+* [Syntax errors](#wiki-syntax-errors)
 * [Debugging with contracts](#wiki-debugging-contracts)
 * [Debugging with print statements](#wiki-debugging-print)
 * [Performance debugging](#wiki-performance-bugs)
+
+<a name="wiki-syntax-errors">
+## Syntax Errors
+</a>
+
+* **Unexpected end of file** or **eof**.  If you get an unexpected "end of file" error, it probably means you have an opening delimiter `{`, `(`, or `[` without a corresponding closing delimiter `}`, `)`, or `]`.  A useful way to debug this is to just type a closing `)` at the end of the file.  Emacs will highlight the corresponding opening delimiter, which must therefore have been unmatched so far.
+
+* **Use `<tab>` in Emacs**.  If you are editing your files in Emacs (which is recommended), hitting the `<tab>` key while on any line while editing C0 code will properly indent this line.  If this is not where you expect, then you likely have some kind of an error.  For example,
+
+```c0
+while (i < n)
+  printint(i); print("\n");
+  i++;
+```
+
+is buggy, because `printint(i);` is the only statement inside the loop.  We forgot to enclose the body in `{ }`.  If we had hit the `<tab>` key will on the line with `i++;` it would have indented as
+
+```c0
+while (i < n)
+  printint(i); print("\n");
+i++;  /* after hitting <tab> here */
+```
+
+visually alerting us to that fact.  Once we insert the braces, hitting `<tab>` will reindent to the correct column.
+
+```c0
+while (i < n) {
+  printint(i); print("\n");
+  i++;  /* after hitting <tab> here */
+}
+```
 
 <a name="wiki-debugging-contracts">
 ## Debugging with Contracts
