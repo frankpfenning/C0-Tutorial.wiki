@@ -28,7 +28,7 @@ On this page we have some hints regarding
 ## Syntax Errors
 </a>
 
-* **Unexpected end of file** or **eof**.  If you get an unexpected "end of file" error, it probably means you have an opening delimiter `{`, `(`, or `[` without a corresponding closing delimiter `}`, `)`, or `]`.  A useful way to debug this is to just type a closing `)` at the end of the file.  Emacs will highlight the corresponding opening delimiter, which must therefore have been unmatched so far.
+* **Unexpected end of file** or **eof**.  If you get an unexpected "end of file" error, it probably means you have an opening delimiter `{`, `(`, or `[` without a corresponding closing delimiter `}`, `)`, or `]`.  A useful way to debug this is to just type a closing `)` at the end of the file.  Emacs will highlight the corresponding opening delimiter, which must therefore have been unmatched so far.  From there it is usually easy to track down the problem.  Even better is to let Emacs help you by highlighting matching delimiters as you type, and also indent for you (see next hint).
 
 * **Use `<tab>` in Emacs**.  If you are editing your files in Emacs (which is recommended), hitting the `<tab>` key while on any line while editing C0 code will properly indent this line.  If this is not where you expect, then you likely have some kind of an error.  For example,
 
