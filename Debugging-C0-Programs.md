@@ -43,7 +43,7 @@ is buggy, because `printint(i);` is the only statement inside the loop.  We forg
 ```c0
 while (i < n)
   printint(i); print("\n");
-i++;  /* after hitting <tab> here */
+i++;  /* after hitting <tab> on this line */
 ```
 
 visually alerting us to that fact.  Once we insert the braces, hitting `<tab>` will reindent to the correct column.
@@ -51,7 +51,7 @@ visually alerting us to that fact.  Once we insert the braces, hitting `<tab>` w
 ```c0
 while (i < n) {
   printint(i); print("\n");
-  i++;  /* after hitting <tab> here */
+  i++;  /* after hitting <tab> on this line again */
 }
 ```
 
