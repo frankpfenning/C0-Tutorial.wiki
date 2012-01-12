@@ -24,6 +24,10 @@ Some external authoritative sources on C0:
 * [C0 language reference](http://c0.typesafety.net/doc/c0-reference.pdf)
 * [C0 library reference](http://c0.typesafety.net/doc/c0-libraries.pdf)
 
-C0 has not yet been publicly released; a first beta distribution is anticipated for the Fall of 2012.  You may email the maintainer Frank Pfenning for more information.
+C0 has not yet been publicly released, but a first beta distribution (binary only) is now available for download (see the links below).  Download the file, move it to the directory you want to install it in, and unpack it with <CODE>tar -xvzf cc0-*</CODE>.  The compiler is at <CODE>cc0/bin/cc0</CODE>, the interpreter at <CODE>cc0/bin/coin</CODE>.  You may email the maintainer Frank Pfenning for information on the source distribution.
+
+* [Mac OS X 10.5.8 (Leopard)](http://c0.typesafety.net/dist/cc0-v0020-osx10.5.8-bin.tgz)
+* [Mac OS X 10.6.8 (Snow Leopard)](http://c0.typesafety.net/dist/cc0-v0020-osx10.6.8-bin.tgz)
+* [Mac OS X 10.6.8 (Lion)](http://c0.typesafety.net/dist/cc0-v0020-osx10.6.8-bin.tgz)
 
 Many people have contributed to C0 and its tool suite.  The principal designers are Rob Arnold and Frank Pfenning; additional contributors include Laura Abbott, Tom Cortina, Jason Koenig, William Lovas, Karl Naden, Rob Simmons, Nathan Snyder, Anand Subramanian, and Jakob Uecker. 
