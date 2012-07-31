@@ -24,7 +24,7 @@ bool isPrime(int n)
 }
 ```
 
-Rather than relying on indendation, the body of the function is enclosed in curly braces `{...}`.  You will see many of these when writing code in C0.
+Rather than relying on indendation, the body of the function is enclosed in curly braces `{...}`.  You will see many of these when writing code in C0.  `...` is of course just a placeholder for code we have still to write.
 
 Prime numbers are integers greater or equal to 2, so just as in the Python code we first check whether it is a valid candidate and return `false` if it isn't.  The constant `false` is all in lowercase, and this matters; `False` would be flagged as an undeclared identifier.
 
