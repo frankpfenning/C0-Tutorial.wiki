@@ -106,6 +106,7 @@ def isPrime(n):
 The two functions, in C0 and Python, are quite similar.  One difference is that in C0 we have specified that the argument to the function is supposed to be an integer, while there is no corresponding declaration in Python.  Let's do some testing in Python.
 
 ```python
+% python -i sieve2.py
 >>> isPrime(10)
 False
 >>> isPrime(17)
