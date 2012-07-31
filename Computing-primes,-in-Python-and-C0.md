@@ -1,6 +1,6 @@
-This page shows a simple program in Python is rewritten in C0.  The original Python source, [sieve2.py](http://www.kosbie.net/cmu/spring-11/15-110/notes/sieve2.py) is due to David Kosbie.
+We explore some of the differences and similarity between Python and C0 by example, using a few simple functions computing prime numbers.  We start from Python code and rewrite it into C0.  The original Python source, [sieve2.py](http://www.kosbie.net/cmu/spring-11/15-110/notes/sieve2.py) is due to David Kosbie.
 
-We begin with the fourth function defined: what is a prime number?
+We begin in the middle of the Python code: what is a prime number?
 
 ```python
 def isPrime(n):
@@ -62,7 +62,7 @@ Let's look again at the remainder of the Python function.
 We translate the iteration using the `for` statement into a so-called for-loop.  A for-loop is much more restrictive than Pythons iteration: we say how to initialize a variable, how to test whether to exit the loop, and how to step from one iteration to the next.  This is written as `for(init; test; step)`.  In this program, *init* is `int factor = 3`, declaring the new integer variable `factor` and giving it the initial value of 3.  The exit test avoid the square root (since C0 has neither a built-in square root nor floating point numbers of exponentiation) and we just check if the potential factor is greater or equal to the square root by squaring it and comparing it to `n`.  Finally, the `range` expression indicates a step size of 2, which we model in C0 by incrementing the factor by 2 on each iteration.
 
 ```c0
-  for (int factor = 3; factor * factor < n, factor += 2) {
+  for (int factor = 3; factor * factor <= n, factor += 2) {
     if (n % factor == 0)
       return false;
   }
@@ -76,7 +76,7 @@ bool isPrime(int n)
   if (n < 2) return false;
   if (n == 2) return true;
   if (n % 2 == 0) return false;
-  for (int factor = 3; factor * factor < n; factor += 2) {
+  for (int factor = 3; factor * factor <= n; factor += 2) {
     if (n % factor == 0)
       return false;
   }
@@ -133,7 +133,7 @@ All of these are quite meaningless.  1.5 is rejected because it is less than 2, 
 
 In C0, using the coin interpreter, the behavior is quite different.
 
-```c0
+```coin
 % coin sieve2.c0
 Coin 0.2.10 'Penny'(r76M, Sun May 27 17:34:40 EDT 2012)
 Type `#help' for help or `#quit' to exit.
@@ -185,7 +185,7 @@ int main () {
 
 We can see that `print` is just a library function, and therefore takes its argument in parentheses.  Also, we add a newline character `\n` to the end of each print statement.  In C0, output is *buffered* which means that a line may not be actually printed on the console until an end-of-line character is encountered.  So if we want to see that it has started testing, we need to add that character at the end of the string.  Now we can test it.
 
-```c0
+```coin
 % coin sieve2.c0 sieve2-test.c0
 Coin 0.2.10 'Penny'(r76M, Sun May 27 17:34:40 EDT 2012)
 Type `#help' for help or `#quit' to exit.
@@ -197,7 +197,7 @@ Passed!
 
 If we encounter an error (here created intentionally), the `assert` statement in C0 will abort the program and issue an appropriate error message.
 
-```c0
+```coin
 % coin sieve2.c0 sieve2-error.c0
 Coin 0.2.10 'Penny'(r76M, Sun May 27 17:34:40 EDT 2012)
 Type `#help' for help or `#quit' to exit.
@@ -222,3 +222,172 @@ and we see the incorrect test.
 <a name="wiki-python-lists">
 ## Python lists and C0 arrays
 </a>
+
+The next function we look at in Python implements the *Sieve of Eratosthenes*.  For an explanation of this algorithm, see <http://en.wikipedia.org/wiki/Sieve_of_Eratosthenes>.  Briefly, we start with a list of numbers from 2 to n.  We declare the first number p in the list to be prime.  Then we "cross out" all the multiples of p in the rest of the list, and find the first number that hasn't been crossed out and repeat until we reach the end of the list.
+
+```python
+def sieve(n):
+    isPrime = [ True ] * (n+1) # assume all are prime to start
+    primes = [ ]
+    for prime in range(2, n+1):
+        if (isPrime[prime] == True):
+            # we found a prime, so add it to our result
+            primes += [prime]
+            # and mark all its multiples as not prime
+            for multiple in range(2*prime, n+1, prime):
+                isPrime[multiple] = False
+    return primes
+```
+
+There are multiple different ways one might represent a Pyton list in C0.  For example, it could be represented as an explicitly linked list, as a fixed-size array, or as a dictionary data structure such as a hash table or a binary search tree.  In this example we take a very simple approach where we use an array of fixed size.  One way to think of this array `isPrime` is that `isPrime[i]` is true if the integer `i` is a prime number.  Therefore, the array contains booleans and it has C0 type `bool[]`.
+
+```c0
+bool[] sieve(int n)
+{
+...
+}
+```
+
+At this point we turn to *contracts* because we would like to be explicit about the assumptions that the function `sieve` makes and what it guarantees.  First, we require `n` to be a positive integer, and we guarantee that the returned array has `n+1` elements.  Here we say `n+1` because C0 array indices count starting from 0.  These two properties are states with a `@requires` annotation for the precondition, and an `@ensures` annotation for the postcondition.  In the conditions we write `\length(A)` to refer to the length of an array (the number of elements in it) and `\result` for the return value of the function (here, an array).
+
+```c0
+bool[] sieve(int n)
+//@requires n >= 0;
+//@ensures \length(\result) == n+1;
+{
+...
+}
+```
+
+Next, we have to allocate and initialize the array with `true` for each element.  In Python, this is done with the statement
+
+```python
+isPrime = [ True ] * (n+1)
+```
+
+Here, we use `alloc_array` which we give a type (here `bool`) and the number of elements to allocate, and it returns the array.  We then initialize it with a for loop, already introduced in the `isPrime` function above.  This is not important for the Python code, but we explicit note that 0 and 1 are not prime numbers.
+
+```c0
+  bool[] isPrime = alloc_array(bool, n+1);
+  isPrime[0] = false; isPrime[1] = false;
+  for (int i = 2; i < n+1; i++)
+     isPrime[i] = true;
+```
+
+Of course, not all these numbers are prime!  It would be more accurate to say that they are valid *candidates* for being prime numbers.  Let's look back at the Python code.  Starting at 2, it iterates over the candidates until it finds a number that has not yet been crossed out.  That number must actually be prime.  It then marks all of its multiples as *not* prime and continues in the main loop.
+
+```python
+    primes = [ ]
+    for prime in range(2, n+1):
+        if (isPrime[prime] == True):
+            # we found a prime, so add it to our result
+            primes += [prime]
+            # and mark all its multiples as not prime
+            for multiple in range(2*prime, n+1, prime):
+                isPrime[multiple] = False
+```
+
+This code builds up a list of all the primes numbers it finds.  We will not do this.  Instead, when the outer list completes, anything in the `isPrime` array that has not been crossed off (that is, is still `true`) is a prime.
+
+```c0
+  for (int prime = 2; prime < n+1; prime++)
+    if (isPrime[prime] == true)  /* not yet crossed out, so really a prime */
+      /* cross out all its multiples, up to n */
+      for (int multiple = 2*prime; multiple < n+1; multiple += prime)
+         isPrime[multiple] = false;  /* cross out */
+```
+
+After the outer loop completes we are done: we have computed all the prime
+numbers up to n.  Here is the complete code:
+
+```c0
+bool[] sieve(int n)
+//@requires n >= 0;
+//@ensures \length(\result) == n+1;
+{
+  bool[] isPrime = alloc_array(bool, n+1);
+  isPrime[0] = false; isPrime[1] = false;
+  for (int i = 2; i < n+1; i++)
+     isPrime[i] = true;
+
+  for (int prime = 2; prime < n+1; prime++)
+    if (isPrime[prime] == true)  /* not yet crossed out, so really a prime */
+      /* cross out all its multiples, up to n */
+      for (int multiple = 2*prime; multiple < n+1; multiple += prime)
+         isPrime[multiple] = false;  /* cross out */
+
+  return isPrime;
+}
+```
+
+Next we want to implement the prime counting function `pi`; see <http://en.wikipedia.org/wiki/Prime-counting_function>.  This is immediate in Python, since the Python function returns a list of all the prime numbers.
+
+```python
+def piUsingSieve(n):
+    return len(sieve(n))
+```
+
+In C0, we have to go through the array once more and count up the number of elements that are `true`.
+
+```c0
+int piUsingSieve(int n)
+//@requires n >= 0;
+{
+  bool[] isPrime = sieve(n);
+  //@assert \length(isPrime) == n+1;
+  int count = 0;
+  for (int i = 0; i < n+1; i++)
+    if (isPrime[i] == true) count++;
+  return count;
+}
+```
+
+We also update our testing code
+
+```c0
+int main () {
+  ...
+  print("Testing piUsingSieve for correctness...\n");
+  assert(piUsingSieve(10) == 4);
+  assert(piUsingSieve(100) == 25);
+  assert(piUsingSieve(1000) == 168);
+  print("Passed!\n");
+
+  return 0;
+}
+
+and run it:
+
+```coin
+% coin -d sieve2.c0 sieve2-test.c0
+Coin 0.2.10 'Penny'(r76M, Sun May 27 17:34:40 EDT 2012)
+Type `#help' for help or `#quit' to exit.
+--> main();
+Testing isPrime for correctness...
+Passed!
+Testing piUsingSieve for correctness...
+Passed!
+--> 
+```
+
+Here we passed the `-d` flag to coin to make sure that the contract were being checked.
+
+<a name="wiki-python-loop-invariants">
+## Loop invariants
+</a>
+
+In addition to the testing with concrete values above, we can also express properties of the function using additional pre- and post-conditions as well as loop invariants.  This will help in testing the code, but also in explaining *why* the code is correct.  Using `isPrime`, we can write a generic testing function for the `sieve` function.
+
+```c0
+bool allPrimes (bool[] isPrimeArray, int n)
+//@requires \length(isPrimeArray) <= n+1;
+{
+  for (int i = 0; i < n+1; i++)
+    if (isPrimeArray[i] != isPrime(i)) {
+      return false;
+    }
+  return true;
+}
+```
+
+Now we can use this in the postcondition of the function
