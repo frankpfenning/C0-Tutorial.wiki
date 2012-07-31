@@ -166,7 +166,7 @@ assert(isPrime(-1) == False)
 print "Passed!"
 ```
 
-But we cannot embed the testing commands directly into the file as we can in Python.  A general convention is to create a second file sieve2-test.c0 which contains a function `main` of no arguments that runs some testing functions and returns an integer.  In most testing functions we just return 0.  The line `#include <conio>` (for *console input/output*) allows is to call a printing function.
+But we cannot embed the testing commands directly into the file as we can in Python.  A general convention is to create a second file sieve2-test.c0 which contains a function `main` of no arguments that runs some testing functions and returns an integer.  In most testing functions we just return 0.  The line `#include <conio>` (for *console input/output*) allows us to call a printing function.
 
 ```c0
 /* file sieve2-test.c0 */
