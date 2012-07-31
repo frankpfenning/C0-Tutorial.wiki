@@ -54,5 +54,100 @@ Let's look again at the remainder of the Python function.
 
 ```python
   for factor in range(3, 1+int(round(n**0.5)), 2):
-
+      if (n % factor == 0):
+          return False
+  return True
 ```
+
+We translate the iteration using the `for` statement into a so-called for-loop.  A for-loop is much more restrictive than Pythons iteration: we say how to initialize a variable, how to test whether to exit the loop, and how to step from one iteration to the next.  This is written as `for(init; test; step)`.  In this program, *init* is `int factor = 3`, declaring the new integer variable `factor` and giving it the initial value of 3.  The exit test avoid the square root (since C0 has neither a built-in square root nor floating point numbers of exponentiation) and we just check if the potential factor is greater or equal to the square root by squaring it and comparing it to `n`.  Finally, the `range` expression indicates a step size of 2, which we model in C0 by incrementing the factor by 2 on each iteration.
+
+```c0
+  for (int factor = 3; factor * factor < n, factor += 2) {
+    if (n % factor == 0)
+      return false;
+  }
+```
+
+Indentation here has no semantic meaning, but it is excellent practice for indentation to reflect the program structure, just as you would in Python.  If this loop uncovers no true factor, we return `true`: the number is indeed prime.
+
+```c0
+bool isPrime(int n)
+{
+  if (n < 2) return false;
+  if (n == 2) return true;
+  if (n % 2 == 0) return false;
+  for (int factor = 3; factor * factor < n; factor += 2) {
+    if (n % factor == 0)
+      return false;
+  }
+  return true;
+}
+```
+
+For reference, here is our initial Python program.
+
+```python
+def isPrime(n):
+    if (n < 2): return False
+    # deal with evens first (to cut time in half)
+    if (n == 2): return True
+    if (n % 2 == 0): return False
+    # then only check odds up to the square root
+    for factor in range(3, 1+int(round(n**0.5)), 2):
+        if (n % factor == 0):
+            return False
+    return True
+```
+
+<a name="wiki-python-types">
+## Types
+</a>
+
+The two functions, in C0 and Python, are quite similar.  One difference is that in C0 we have specified that the argument to the function is supposed to be an integer, while there is no corresponding declaration in Python.  Let's do some testing in Python.
+
+```python
+>>> isPrime(10)
+False
+>>> isPrime(17)
+True
+>>> 
+```
+
+This is as expected, fortunately.  Now let's try some other numbers as arguments to the function.
+
+```python
+>>> isPrime(1.5)
+False
+>>> isPrime(2.5)
+True
+>>> isPrime("abc")
+isPrime("abc")
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "<stdin>", line 5, in isPrime
+TypeError: not all arguments converted during string formatting
+```
+
+All of these are quite meaningless.  1.5 is rejected because it is less than 2, but 2.5 is accepted as a "prime number" because it passes all the tests.  The string `"abc"` finally yields a type error because the modulus operation is not defined on strings.  We have uncovered here a hidden assumption, namely that the argument to `isPrime` is an integer.
+
+In C0, using the coin interpreter, the behavior is quite different.
+
+```c0
+% coin sieve2.c0
+Coin 0.2.10 'Penny'(r76M, Sun May 27 17:34:40 EDT 2012)
+Type `#help' for help or `#quit' to exit.
+--> isPrime(10);
+false (bool)
+--> isPrime(17);
+true (bool)
+--> isPrime(2.5);
+<stdio>:1.11-1.12:error:expected identifier, found '5'
+--> isPrime("abc");
+<stdio>:1.1-1.15:error:type mismatch
+expected: int
+   found: string
+--> 
+```
+
+C0 has only integers, so `2.5` is rejects as illegal.  It does have strings, but before ever running the function is realizes that we cannot pass a string to a function that requires an integer.
+
