@@ -380,7 +380,7 @@ In addition to the testing with concrete values above, we can also express prope
 
 ```c0
 bool allPrimes (bool[] isPrimeArray, int n)
-//@requires \length(isPrimeArray) <= n+1;
+//@requires n+1 <= \length(isPrimeArray);
 {
   for (int i = 0; i < n+1; i++)
     if (isPrimeArray[i] != isPrime(i)) {
@@ -390,4 +390,73 @@ bool allPrimes (bool[] isPrimeArray, int n)
 }
 ```
 
-Now we can use this in the postcondition of the function
+Now we can use this in the postcondition of the function.
+
+```c0
+/* file sieve2-inv.c0 */
+bool[] sieve(int n)
+//@requires n >= 0;
+//@ensures \length(\result) == n+1;
+//@ensures allPrimes(\result, n);
+{
+  ...
+}
+```
+
+Next we add loop invariants to the initialization functions.  These are just strong enough to guarantee that any array access remains in bound.
+
+```c0
+  bool[] isPrime = alloc_array(bool, n+1);
+  isPrime[0] = false; isPrime[1] = false;
+  for (int i = 2; i < n+1; i++)
+    //@loop_invariant 2 <= i && i <= n+1;
+    isPrime[i] = true;
+
+  //@assert allPrimes(isPrime, 2);
+```
+
+We also assert explicitly that, after the initialization is complete, number 0, 1, and 2 have correctly been assigned an `isPrime` value.  That's because 0 and 1 are not primes, and 2 is a prime.  In the following loop, we note that we have already correctly computed the `isPrime` value for 0, 1, 2, ..., prime, where `prime` is the loop variable.
+
+```c0
+  //@assert allPrimes(isPrime, 2);
+  for (int prime = 2; prime < n; prime++)
+    //@loop_invariant 2 <= prime && prime <= n;
+    //@loop_invariant allPrimes(isPrime, prime);
+    if (isPrime[prime] == true)  /* not yet crossed out, so really a prime */
+      /* cross out all its multiples, up to n */
+      for (int multiple = 2*prime; multiple < n+1; multiple += prime)
+         isPrime[multiple] = false;  /* cross out */
+```
+
+There is a small subtlety here: the loop in the original program ran through the whole array.  So the last value for the `prime` variable was `n+1`.  The function `allPrimes` would not be defined for this value.  But we note that because of our loop invariant we can actually stop at n-1, because by the loop invariant `isPrime[n]` will already have to be correct at that point.  If we had crossed it out before, it is not a prime, but if we *hadn't* crossed it out is must indeed be prime.
+
+The loop invariant is strong enough to guarantee the postcondition, because we finish the loop with `prime == n`.  However, the loop invariant is *not* strong enough to show that if it is true after k iterations, it is still true after k+1 iterations.  This is because it does not capture that all multiples of smaller primes have been crossed out.  Adding this requires another definition, namely what it means for a number to be divisible by any prime up to a number k.  We leave that as an exercise.
+
+Here is the sieve code with contracts.
+
+```c0
+bool[] sieve(int n)
+//@requires n >= 0;
+//@ensures \length(\result) == n+1;
+//@ensures allPrimes(\result, n);
+{
+  bool[] isPrime = alloc_array(bool, n+1);
+  isPrime[0] = false; isPrime[1] = false;
+  for (int i = 2; i < n+1; i++)
+    //@loop_invariant 2 <= i && i <= n+1;
+    isPrime[i] = true;
+
+  //@assert allPrimes(isPrime, 2);
+
+  for (int prime = 2; prime < n; prime++) /* changed from n+1 to n here! */
+    //@loop_invariant 2 <= prime && prime <= n;
+    //@loop_invariant allPrimes(isPrime, prime);
+    if (isPrime[prime] == true)  /* not yet crossed out, so really a prime */
+      /* cross out all its multiples, up to n */
+      for (int multiple = 2*prime; multiple < n+1; multiple += prime)
+	//@loop_invariant 2*prime <= multiple;
+	isPrime[multiple] = false;  /* cross out */
+
+  return isPrime;
+}
+```
