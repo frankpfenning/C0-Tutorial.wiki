@@ -36,7 +36,7 @@ bool isPrime(int n)
 }
 ```
 
-In C0, there is no colon (`:`) after the condition, and the return statement is followed by semicolon (`;`).  All simple statements in C0 are followed by semicolons, but not compound statements like conditionals.  Therefore we know that the semicolon "belongs to" the return statement, rather than the condition.
+In C0, there is no colon (`:`) after the condition, and the return statement is followed by semicolon (`;`).  All simple statements in C0 are followed by semicolons, but not compound statements like conditionals.  Therefore we know that the semicolon "belongs to" the return statement, rather than the conditional (`if`).
 
 The next two lines in the Python code are an optimization, which we can faithfully reproduce.  The constant `true` is also in lowercase.  The modulus and comparison operators are like in Python, except that C0 enforces that the two sides are expressions of the same type.
 
