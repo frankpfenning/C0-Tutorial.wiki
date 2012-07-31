@@ -166,7 +166,7 @@ assert(isPrime(-1) == False)
 print "Passed!"
 ```
 
-But we cannot embed the testing commands directly into the file as we can in Python.  A general convention is to create a second file sieve2-test.c0 which contains a function `main` of no arguments that runs some testing functions and returns an integer.  In most testing functions we just return 0.  The line `#include <conio>` (for *console input/output*) allows us to call a printing function.
+But we cannot embed the testing commands directly into the file as we can in Python.  A general convention is to create a second file sieve2-test.c0 which contains a function `main` of no arguments that runs some testing functions and returns an integer.  In most testing functions we just return 0.  The line `#use <conio>` (for *console input/output*) allows us to call a printing function.
 
 ```c0
 /* file sieve2-test.c0 */
@@ -287,7 +287,7 @@ Of course, not all these numbers are prime!  It would be more accurate to say th
                 isPrime[multiple] = False
 ```
 
-This code builds up a list of all the primes numbers it finds.  We will not do this.  Instead, when the outer list completes, anything in the `isPrime` array that has not been crossed off (that is, is still `true`) is a prime.
+This code builds up a list of all the primes numbers it finds.  We will not do this.  Instead, when the outer loop completes, anything in the `isPrime` array that has not been crossed out (that is, is still `true`) is a prime.
 
 ```c0
   for (int prime = 2; prime < n+1; prime++)
@@ -334,7 +334,7 @@ int piUsingSieve(int n)
 //@requires n >= 0;
 {
   bool[] isPrime = sieve(n);
-  //@assert \length(isPrime) == n+1;
+
   int count = 0;
   for (int i = 0; i < n+1; i++)
     if (isPrime[i] == true) count++;
@@ -376,7 +376,7 @@ Here we passed the `-d` flag to coin to make sure that the contract were being c
 ## Loop invariants
 </a>
 
-In addition to the testing with concrete values above, we can also express properties of the function using additional pre- and post-conditions as well as loop invariants.  This will help in testing the code, but also in explaining *why* the code is correct.  This is not usually done in Python, but we show it here nonetheless because it shows one way in which C0 goes beyond Python.  Before reading this section, you should probably read about [[contracts||contracts]], including the secton on [[loop invariants|contracts#wiki-loop-invariants]].
+In addition to the testing with concrete values above, we can also express properties of the function using additional pre- and post-conditions as well as loop invariants.  This will help in testing the code, but also in explaining *why* the code is correct.  This is not usually done in Python, but we show it here nonetheless because it shows one way in which C0 goes beyond Python.  Before reading this section, you should probably read about [[Contracts]], including the secton on [[loop invariants|contracts#wiki-loop-invariant]].
 
 Using `isPrime`, we can write a generic testing function for the `sieve` function.  This function is intended for testing and contracts only.  It tests if the elements `isPrimeArray[0..n]` are all correctly labeled as prime (`true`) or not (`false`).  In order to ensure that all array accesses are in bounds, we require `n+1 <= \length(isPrimeArray)`.
 
@@ -523,7 +523,7 @@ int main() {
 }
 ```
 
-Now we call the *compiler*, cc0, to generate efficient code and execute it using the `time` Unix utility.
+Now we call the *compiler*, cc0, to generate efficient code and execute it using the `time` Unix utility.  cc0 produces an executable, by default called `a.out`, which we pass as an argument to the `time` command.
 
 ```
 % cc0 sieve2-time.c0
