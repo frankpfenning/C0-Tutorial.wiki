@@ -217,3 +217,8 @@ We can now go to line 8 of the file sieve2-error.c0 and examine it
 ```
 
 and we see the incorrect test.
+
+
+<a name="wiki-python-lists">
+## Python lists and C0 arrays
+</a>
