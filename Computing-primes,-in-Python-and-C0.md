@@ -376,7 +376,9 @@ Here we passed the `-d` flag to coin to make sure that the contract were being c
 ## Loop invariants
 </a>
 
-In addition to the testing with concrete values above, we can also express properties of the function using additional pre- and post-conditions as well as loop invariants.  This will help in testing the code, but also in explaining *why* the code is correct.  Using `isPrime`, we can write a generic testing function for the `sieve` function.
+In addition to the testing with concrete values above, we can also express properties of the function using additional pre- and post-conditions as well as loop invariants.  This will help in testing the code, but also in explaining *why* the code is correct.  This is not usually done in Python, but we show it here nonetheless because it shows one way in which C0 goes beyond Python.  Before reading this section, you should probably read about [[contracts||contracts]], including the secton on [[loop invariants|contracts#wiki-loop-invariants]].
+
+Using `isPrime`, we can write a generic testing function for the `sieve` function.  This function is intended for testing and contracts only.  It tests if the elements `isPrimeArray[0..n]` are all correctly labeled as prime (`true`) or not (`false`).  In order to ensure that all array accesses are in bounds, we require `n+1 <= \length(isPrimeArray)`.
 
 ```c0
 bool allPrimes (bool[] isPrimeArray, int n)
@@ -403,7 +405,7 @@ bool[] sieve(int n)
 }
 ```
 
-Next we add loop invariants to the initialization functions.  These are just strong enough to guarantee that any array access remains in bound.
+At this point we get automatic testing of the `sieve` function, when the cc0 compiler or the coin interpreter is called with the `-d` flag.  But we want to check something about the internals of the function as well, so we add loop invariants.  First, the initialization.  The invariant is just strong enough to guarantee that any array access remains in bound.
 
 ```c0
   bool[] isPrime = alloc_array(bool, n+1);
@@ -428,11 +430,11 @@ We also assert explicitly that, after the initialization is complete, number 0, 
          isPrime[multiple] = false;  /* cross out */
 ```
 
-There is a small subtlety here: the loop in the original program ran through the whole array.  So the last value for the `prime` variable was `n+1`.  The function `allPrimes` would not be defined for this value.  But we note that because of our loop invariant we can actually stop at n-1, because by the loop invariant `isPrime[n]` will already have to be correct at that point.  If we had crossed it out before, it is not a prime, but if we *hadn't* crossed it out is must indeed be prime.
+There is a small subtlety here: the loop in the original program ran through the whole array.  So the last value for the `prime` variable was `n+1`.  The function `allPrimes` would not be defined for this value.  But we note that because of our loop invariant we can actually stop at n-1, because, by the loop invariant, `isPrime[n]` will already have to be correct at that point.  If we had crossed it out before it is not a prime, but if we *hadn't* crossed it out is must indeed be prime.
 
-The loop invariant is strong enough to guarantee the postcondition, because we finish the loop with `prime == n`.  However, the loop invariant is *not* strong enough to show that if it is true after k iterations, it is still true after k+1 iterations.  This is because it does not capture that all multiples of smaller primes have been crossed out.  Adding this requires another definition, namely what it means for a number to be divisible by any prime up to a number k.  We leave that as an exercise.
+The loop invariant is strong enough to guarantee the postcondition, because we finish the loop with `prime == n`.  However, the loop invariant is *not* strong enough to show that if it is true after k iterations, it is still true after k+1 iterations.  This is because the invariant does not capture that all multiples of smaller primes have been crossed out.  Adding this requires another definition, namely what it means for a number to be divisible by any integer up to some k.  We leave that as an exercise.
 
-Here is the sieve code with contracts.
+Here is the sieve code with contracts and loop invariants.
 
 ```c0
 bool[] sieve(int n)
@@ -460,3 +462,96 @@ bool[] sieve(int n)
   return isPrime;
 }
 ```
+
+This code is of course very slow when dynamic checking of contracts is enabled.  When we do timings (see next section), we need to be careful *not* to specify `-d`.
+
+<a name="wiki-python-timing">
+## Timing
+</a>
+
+In the Python source, there is some code using the `time` library to check the running time of the sieve code by computing how many primes there are up to a million.
+
+```Python
+
+import time
+
+n = 1000 * 1000  # one million
+
+print "***************"
+print "Timing piUsingIsPrime(" + str(n) + "):"
+startTime = time.time()
+result1 = piUsingIsPrime(n)
+endTime = time.time()
+time1 = endTime - startTime
+print "   result = " + str(result1)
+print "   time = " + str(time1) + " sec"
+
+print "***************"
+print "Timing piUsingSieve(" + str(n) + "):"
+startTime = time.time()
+result2 = piUsingSieve(n)
+endTime = time.time()
+time2 = endTime - startTime
+print "   result = " + str(result2)
+print "   time = " + str(time2) + " sec"
+```
+
+In C0, we do not have a comparable library, so we use Unix tools to accomplish the timing.  First, we write a straightforward function that counts the primes from 1 to n by using the explicit primality test for every element.
+Then will just call either this function or the previous one in our `main` function.
+
+```C0
+/* file sieve2-time.c0 */
+#use <conio>
+#use "sieve2.c0"
+
+int piUsingIsPrime(int n)
+//@requires n >= 0;
+{
+  int primeCount = 0;
+  for (int i = 2; i <= n; i++)
+    if (isPrime(i) == true)
+      primeCount++;
+  return primeCount;
+}
+
+int main() {
+  int n = 1000 * 1000 * 10; /* ten million */
+  print("Timing computing pi(") ; printint(n); print(")\n");
+  // piUsingIsPrime(n);
+  piUsingSieve(n);
+  return 0;
+}
+```
+
+Now we call the *compiler*, cc0, to generate efficient code and execute it using the `time` Unix utility.
+
+```
+% cc0 sieve2-time.c0
+% time ./a.out
+Timing computing pi(10000000)
+0
+1.004u 0.004s 0:01.00 100.0%	0+0k 0+0io 0pf+0w
+```
+
+After editing the file to call `piUsingIsPrime` instead, recompiling, and then rerunning the result, we get:
+
+```
+% cc0 sieve2-time.c0
+% time ./a.out
+Timing computing pi(10000000)
+0
+5.926u 0.003s 0:05.93 99.8%	0+0k 0+0io 0pf+0w
+```
+
+We note that the prime sieve is significantly faster.  Increasing the upper bound suggests that the time is roughly linear, which is also what the theory predicts.
+
+```
+Timing computing pi(10000000)
+1.004u 0.004s 0:01.00 100.0%	0+0k 0+0io 0pf+0w
+Timing computing pi(20000000)
+2.023u 0.008s 0:02.03 99.5%	0+0k 0+0io 0pf+0w
+Timing computing pi(40000000)
+4.113u 0.016s 0:04.13 99.7%	0+0k 0+0io 0pf+0w
+```
+
+Using the `isPrime` primality test increases at a much faster rate.
