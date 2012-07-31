@@ -151,3 +151,24 @@ expected: int
 
 C0 has only integers, so `2.5` is rejects as illegal.  It does have strings, but before ever running the function is realizes that we cannot pass a string to a function that requires an integer.
 
+<a name="wiki-python-testing">
+## Testing
+</a>
+
+We have seen above that we can test the code in coin in the same way as we can test it with a Python interpreter.  But we cannot embed the testing commands directly into the file as we can in Python.  A general convention is to create a second file sieve2-test.c0 which contains a function `main` of no arguments that runs some testing functions and returns an integer.  In most testing functions we just return 0.  The line `#include <conio>` (for *console input/output*) allows is to call a printing function.
+
+```c0
+/* file sieve2-test.c0 */
+#use <conio>
+
+int main () {
+  print("Testing isPrime for correctness...\n");
+  assert(isPrime(10) == false);
+  assert(isPrime(17) == true);
+  assert(isPrime(-1) == false);
+  print("Passed!\n");
+
+  return 0;
+}
+
+```
