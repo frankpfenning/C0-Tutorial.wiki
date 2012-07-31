@@ -155,7 +155,17 @@ C0 has only integers, so `2.5` is rejects as illegal.  It does have strings, but
 ## Testing
 </a>
 
-We have seen above that we can test the code in coin in the same way as we can test it with a Python interpreter.  But we cannot embed the testing commands directly into the file as we can in Python.  A general convention is to create a second file sieve2-test.c0 which contains a function `main` of no arguments that runs some testing functions and returns an integer.  In most testing functions we just return 0.  The line `#include <conio>` (for *console input/output*) allows is to call a printing function.
+We have seen above that we can test the code in coin in the same way as we can test it with a Python interpreter.  We might put some testing code into a file, using Python's `assert` statement.
+
+```python
+print "Testing isPrime for correctness...",
+assert(isPrime(10) == False)
+assert(isPrime(17) == True)
+assert(isPrime(-1) == False)
+print "Passed!"
+```
+
+But we cannot embed the testing commands directly into the file as we can in Python.  A general convention is to create a second file sieve2-test.c0 which contains a function `main` of no arguments that runs some testing functions and returns an integer.  In most testing functions we just return 0.  The line `#include <conio>` (for *console input/output*) allows is to call a printing function.
 
 ```c0
 /* file sieve2-test.c0 */
@@ -170,5 +180,39 @@ int main () {
 
   return 0;
 }
-
 ```
+
+We can see that `print` is just a library function, and therefore takes its argument in parentheses.  Also, we add a newline character `\n` to the end of each print statement.  In C0, output is *buffered* which means that a line may not be actually printed on the console until an end-of-line character is encountered.  So if we want to see that it has started testing, we need to add that character at the end of the string.  Now we can test it.
+
+```c0
+% coin sieve2.c0 sieve2-test.c0
+Coin 0.2.10 'Penny'(r76M, Sun May 27 17:34:40 EDT 2012)
+Type `#help' for help or `#quit' to exit.
+--> main();
+Testing isPrime for correctness...
+Passed!
+--> 
+```
+
+If we encounter an error (here created intentionally), the `assert` statement in C0 will abort the program and issue an appropriate error message.
+
+```c0
+% coin sieve2.c0 sieve2-error.c0
+Coin 0.2.10 'Penny'(r76M, Sun May 27 17:34:40 EDT 2012)
+Type `#help' for help or `#quit' to exit.
+--> main();
+Testing isPrime for correctness...
+sieve2-error.c0:8.3-8.31: assert failed
+Last position: sieve2-error.c0:4.1-12.2
+               main from <stdio>:1.1-1.7
+--> 
+```
+
+The error message is given with a region, which is line.column-line.column, here from line 8, column 3 to line 8, column 31.
+We can now go to line 8 of the file sieve2-error.c0 and examine it
+
+```c0
+  assert(isPrime(-1) == true);
+```
+
+and we see the incorrect test.
