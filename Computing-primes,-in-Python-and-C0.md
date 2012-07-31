@@ -472,8 +472,7 @@ This code is of course very slow when dynamic checking of contracts is enabled. 
 
 In the Python source, there is some code using the `time` library to check the running time of the sieve code by computing how many primes there are up to a million.
 
-```Python
-
+```python
 import time
 
 n = 1000 * 1000  # one million
@@ -500,7 +499,7 @@ print "   time = " + str(time2) + " sec"
 In C0, we do not have a comparable library, so we use Unix tools to accomplish the timing.  First, we write a straightforward function that counts the primes from 1 to n by using the explicit primality test for every element.
 Then will just call either this function or the previous one in our `main` function.
 
-```C0
+```c0
 /* file sieve2-time.c0 */
 #use <conio>
 #use "sieve2.c0"
