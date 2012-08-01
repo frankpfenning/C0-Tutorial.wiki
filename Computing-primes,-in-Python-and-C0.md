@@ -525,7 +525,7 @@ int main() {
 
 Now we call the *compiler*, cc0, to generate efficient code and execute it using the `time` Unix utility.  cc0 produces an executable, by default called `a.out`, which we pass as an argument to the `time` command.
 
-```
+```code
 % cc0 sieve2-time.c0
 % time ./a.out
 Timing computing pi(10000000)
@@ -535,7 +535,7 @@ Timing computing pi(10000000)
 
 After editing the file to call `piUsingIsPrime` instead, recompiling, and then rerunning the result, we get:
 
-```
+```code
 % cc0 sieve2-time.c0
 % time ./a.out
 Timing computing pi(10000000)
@@ -545,7 +545,7 @@ Timing computing pi(10000000)
 
 We note that the prime sieve is significantly faster.  Increasing the upper bound suggests that the time is roughly linear, which is also what the theory predicts.
 
-```
+```code
 Timing computing pi(10000000)
 1.004u 0.004s 0:01.00 100.0%	0+0k 0+0io 0pf+0w
 Timing computing pi(20000000)
