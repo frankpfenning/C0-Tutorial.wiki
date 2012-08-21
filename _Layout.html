@@ -1,15 +1,17 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
-    <link rel="stylesheet" href="{{ wiki.base_path }}css/gollum.css" type="text/css" charset="utf-8" />
-    <link rel="stylesheet" href="{{ wiki.base_path }}css/highlight.css" type="text/css" charset="utf-8" />
-    <link rel="stylesheet" href="{{ wiki.base_path }}css/template.css" type="text/css" charset="utf-8" />
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html 
+     PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+     "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
 
-  <title>C0 Tutorial - {{ page.title }}</title>
+<head>
+<title>C0 Tutorial - {{ page.title }}</title>
+<link rel="stylesheet" href="../c0.css" type="text/css" charset="utf-8" />
+<!-- link rel="stylesheet" href="{{ wiki.base_path }}css/gollum.css" type="text/css" charset="utf-8" / -->
+<link rel="stylesheet" href="{{ wiki.base_path }}css/highlight.css" type="text/css" charset="utf-8" />
+<link rel="stylesheet" href="{{ wiki.base_path }}css/template.css" type="text/css" charset="utf-8" />
 
 <script type="text/javascript">
-
   var _gaq = _gaq || [];
   _gaq.push(['_setAccount', 'UA-25437040-1']);
   _gaq.push(['_trackPageview']);
@@ -19,52 +21,70 @@
     ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
     var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
   })();
-
 </script>
+
 </head>
+
 <body>
-    
-<div id="wiki-wrapper" class="page">
-<div id="head">
-  <h1>{{ page.title }}</h1>
-  <h2>The C0 Tutorial 
-    - <a href="Home.html">Home</a> 
-    - <a href="Basic-Building-Blocks.html">Basic Building Blocks</a> 
-    - <a href="Running-C0-Programs.html">Running C0 Programs</a>
-    - <a href="Debugging-C0-Programs.html">Debugging C0 Programs</a>
-    -
-    <br />
-    - <a href="Ints.html">Ints</a> 
-    - <a href="Booleans.html">Booleans</a> 
-    - <a href="Statements.html">Statements</a> 
-    - <a href="Contracts.html">Contracts</a> 
-    - <a href="Strings.html">Strings</a> 
-    - <a href="Arrays.html">Arrays</a> 
-    - <a href="Pointers.html">Pointers</a> 
-    - <a href="Structs.html">Structs</a>
-    - <a href="Characters.html">Characters</a> 
-    - <a href="Comments.html">Comments</a>
-    -
-    <br />
-    - <a href="http://www.andrew.cmu.edu/course/15-122/recitations/recitation01.html">C0 on Andrew</a> (at CMU)
-    - <a href="http://c0.typesafety.net/doc/c0-reference.pdf">C0 Language Reference</a>
-    - <a href="http://c0.typesafety.net/doc/c0-libraries.pdf">C0 Library Reference</a>
-    -
-  </h2>
+
+<div id="top">
+<h1><a href="../">C0</a></h1>
+<p>|</p> 
+<h2>Tutorial</h2>
 </div>
+
+<div id="bar">
+
+<a href="../" class="current">About</a>
+
+<a href="../downloads.html">Downloads</a>
+
+<a href="../tutorial/">Tutorial</a>
+
+<a href="../references.html">References</a>
+
+<a href="http://c0.typesafety.net/courses/15122/">Courses</a>
+
+
+</div>
+
+<div id="frame">
+
+<div id="subbar">
+
+<p>C0 Tutorial</p>
+<ul>
+<li>Home</li>
+<li>Basic Building Blocks</li>
+<li>Running C0 Programs</li>
+<li>Debugging C0 Programs</li>
+</ul>
+
+<p>Other documentation</p>
+<ul>
+<li>C0 Language Reference</li>
+<li>C0 Library Reference</li>
+</ul>
+
+</div> 
+
+<div id="content-bar">
+
+<h1>{{ page.title }}</h1>
+
 <div id="wiki-content">
   <div class="wrap  ">
     <div id="wiki-body" class="gollum-{{ page.format }}-content">
       <div id="template">
 {{ page.content }}
-      </div> 
+      </div>
     </div>
   </div>
 </div>
-<div id="footer">
-  <p id="last-edit">Last edited by <b>{{ page.author }}</b>, {{ page.date }}</p>
+
 </div>
 </div>
 
 </body>
+
 </html>
