@@ -7,9 +7,7 @@
 <head>
 <title>C0 Tutorial - {{ page.title }}</title>
 <link rel="stylesheet" href="../c0.css" type="text/css" charset="utf-8" />
-<!-- link rel="stylesheet" href="{{ wiki.base_path }}css/gollum.css" type="text/css" charset="utf-8" / -->
-<link rel="stylesheet" href="{{ wiki.base_path }}css/highlight.css" type="text/css" charset="utf-8" />
-<link rel="stylesheet" href="{{ wiki.base_path }}css/template.css" type="text/css" charset="utf-8" />
+<link rel="stylesheet" href="../highlight.css" type="text/css" charset="utf-8" />
 
 <script type="text/javascript">
   var _gaq = _gaq || [];
@@ -93,7 +91,7 @@ Other references
   <div class="wrap  ">
     <div id="wiki-body" class="gollum-{{ page.format }}-content">
       <div id="template">
-{{ page.content }}
+{{{ page.formatted_data }}}
       </div>
     </div>
   </div>
