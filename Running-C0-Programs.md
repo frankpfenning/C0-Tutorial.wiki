@@ -125,7 +125,7 @@ int exp(int b, int e)
 }
 ```
 
-When you invoke *coin* (or the [*cc0*](#wiki0-cc0) compiler), providing the `-d` flag will ensure that whenever the `exp` function is called, it is checked that the argument e is indeed greater or equal to 0.  Otherwise, an error message is issued.
+When you invoke *coin* (or the [*cc0*](#wiki-cc0) compiler), providing the `-d` flag will ensure that whenever the `exp` function is called, it is checked that the argument e is indeed greater or equal to 0.  Otherwise, an error message is issued.
 
 ```coin
 % coin -d exp.c0
