@@ -1,6 +1,6 @@
 There are two ways to run C0 programs.  We can use the [coin](#wiki-coin) *interactive interpreter*, which evaluates expressions or executes statements after a program has been loaded, and [cc0](#wiki-cc0), a *compiler* which produces an executable binary.  The two share a lot of infrastructure.
 
-If you are a student at Carnegie Mellon University, you should familiarize yourself with the Andrew environment and refer to the instructions for [running C0 on Andrew](http://www.andrew.cmu.edu/course/15-122/recitations/recitation01.html) on how to set up your environment.
+If you are a student at Carnegie Mellon University, you should familiarize yourself with the Andrew environment and refer to the instructions for [running C0 on Andrew](http://c0.typesafety.net/doc/c0-at-andrew.html) on how to set up your environment.
 
 <a name="wiki-coin">
 ## coin
