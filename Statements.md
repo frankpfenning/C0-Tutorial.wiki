@@ -406,7 +406,7 @@ In the case of `return e;`, we evaluate e and returns its value as the value of 
 
 The form `return;` is used for functions whose return "type" is the special keyword `void`.  This means the functions is to be only executed for effect, but does not actually return a value.  A trailing `return;` at the end of a function body may be omitted, but it is helpful to be explicit to avoid the impression is may have been forgotten.
 
-The `fib_array` function below computes an array of the first n Fibonacci numbers and returns it; the `print_array` function (shown [above](#wiki-print-array)) just has an effect of display the array.
+The `fib_array` function below computes an array of the first n Fibonacci numbers and returns it; the `print_array` function (shown [above](#wiki-expressions-as-statements)) just has an effect of display the array.
 
 ```c0
 /* file fib.c0 */
@@ -478,4 +478,3 @@ struct s {
 ```
 
 where the trailing semicolon is an artifact of the way C interprets such definitions.
-
