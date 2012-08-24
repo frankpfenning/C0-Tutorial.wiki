@@ -71,7 +71,7 @@ The arithmetic operators of C0 are:
 
 The operators grouped together (first `*`, `/`, `%` and second `+`, `-`) have the same precedence and are disambiguated from left to right.  For example, `a+b/c*d` is parsed as `a+((b/c)*d)`.  If the precedence of the operators is not obvious, it is good style to write explicit parenthesis to make code more readable and prevent misinterpretations.  A good way to write the expression above would be `a + (b/c)*d`.
 
-Addition, subtraction, multiplication, and negation are the standard operations from [modular arithmetic](#wiki-modular arithmetic); the integer division (`/`) and modulus (`%`) are a little trickier and explained next.
+Addition, subtraction, multiplication, and negation are the standard operations from [modular arithmetic](#wiki-modular-arithmetic); the integer division (`/`) and modulus (`%`) are a little trickier and explained next.
 
 Since C0 does not have rational numbers or real numbers in floating point format, division `e1 / e2` is *integer division*.  In order to return an integer it rounds its result toward 0.  For example:
 

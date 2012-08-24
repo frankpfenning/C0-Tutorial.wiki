@@ -20,7 +20,7 @@ The following are the basic types of C0:
 ## Expressions 
 </a>
 
-Expressions in C0 have a unique type.  They are evaluated to return a value of the given type; what happens with this value depends on where the expression occurs in a program.  In the simplest scenario, we are in the [[coin|running-c0-programs#wiki-coin]] interpreter so the value of an expression is simply printed back.  For example:
+Expressions in C0 have a unique type.  They are evaluated to return a value of the given type; what happens with this value depends on where the expression occurs in a program.  In the simplest scenario, we are in the [[coin|running c0 programs#wiki-coin]] interpreter so the value of an expression is simply printed back.  For example:
 
 ```coin
 % coin
@@ -67,7 +67,7 @@ x is 42 (int)
 y is 43 (int)
 ```
 
-Note that the line `int y;` does not print a value.  It is a [[variable declaration|statements#variable-declarations]] and does not have a value as such.  An assignment like `y = x+1;` is a [[statement|statements]] and as such does not have a value either but a so-called *effect*.  The effect here is to assign the value `43` to the variable `y`, so *coin* prints `y is 43` to indicate this effect.
+Note that the line `int y;` does not print a value.  It is a [[variable declaration|statements#wiki-variable-declarations]] and does not have a value as such.  An assignment like `y = x+1;` is a [[statement|statements]] and as such does not have a value either but a so-called *effect*.  The effect here is to assign the value `43` to the variable `y`, so *coin* prints `y is 43` to indicate this effect.
 
 Notice the difference between the *expression* `3 == 8` earlier (which has value `false` and no effect) and the *statement* `y = x+1;` (which has no value and the effect to assign `y` the value `43`).
 
