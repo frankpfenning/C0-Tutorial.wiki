@@ -271,7 +271,7 @@ where `init` and `step` are simple statements, `exit` is a boolean expression, a
 * Execute `step`.
 * Go to 2.
 
-`init` and `step` are simple statements, which means [declarations](#wiki-declarations), [assignments](#wiki-assignments), or [expressions](#wiki-expressions) (executed for their effect).
+`init` and `step` are simple statements, which means [declarations](#wiki-variable-declarations), [assignments](#wiki-assignments), or [expressions](#wiki-expressions-as-statements) (executed for their effect).
 
 Here is a some simple example of a for-loop, summing the elements of an array (in modular arithmetic!):
 
@@ -478,5 +478,4 @@ struct s {
 ```
 
 where the trailing semicolon is an artifact of the way C interprets such definitions.
-
 
