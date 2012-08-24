@@ -220,7 +220,7 @@ int abs3(int x) {
 }
 ```
 
-All of these functions are somewhat problematic with a finite range and [two's complement representation](#wiki-twos-complement-representation) because the result is *not* guaranteed to be positive!  We have to rule out the minimal integer (which is -2<sup>31</sup>, for 32-bit numbers), so a better version of the absolute value would be the following:
+All of these functions are somewhat problematic with a finite range and [two's complement representation](Ints#wiki-twos-complement-representation) because the result is *not* guaranteed to be positive!  We have to rule out the minimal integer (which is -2<sup>31</sup>, for 32-bit numbers), so a better version of the absolute value would be the following:
 
 ```c0
 int abs(int x)
