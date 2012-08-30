@@ -95,7 +95,7 @@ It's a fact of integer math that if `e' + 1 > 0`, then `e' >= 0`, so the first l
 
 To show the second loop invariant is preserved we assume `accum * POW(b,e) == POW(x,y)` and we have to show `accum' * POW(b,e') == POW(x,y)`.  (The values of `b`, `x`, and `y` are not changed by the loop.)
 
-(Now, wait a minute! The `POW` function has a precondition, the second argument must be positive. Why are we allowed to call `POW(x,y)`? Because of line 2, `y >= 0`. Why are we allowed to call `POW(b,e)` and `POW(b,e')`? Well, because of line 9, `e >= 0`. That's the first loop invariant -- and we already showed that this implies `e' >= 0`, because the first loop invariant is preserved. But the order of the loop invariants matters! Whenever we call a function with a precondition, like `POW` we have to be able to point to the reason we are allowed to call that function. In this case we point to lines 2 and 9.)
+(Now, wait a minute! The `POW` function has a precondition, the second argument must be positive. Why are we allowed to call `POW(x,y)`? Because of line 2, `y >= 0`. Why are we allowed to call `POW(b,e)` and `POW(b,e')`? Well, because of line 9, `e >= 0`. The order of the loop invariants matters! Whenever we call a function with a precondition, like `POW` we have to be able to point to the reason we are allowed to call that function. In this case we point to lines 2 and 9.)
 
 Back to the task at hand. We assume we're going through the loop body, which means we know that the loop guard, `e > 0`, is true.
 
