@@ -5,7 +5,7 @@ Let's work through the process of reasoning about the loop invariant of an expon
 Exponentiation for nonnegative exponents is naturally defined as repeated multiplication: <tt>b<sup>0</sup> = 1</tt>, and <tt>b<sup>e+1</sup> = b * b<sup>e</sup></tt>. We can write this definition directly as a recursive function `POW(b,e)` that computes <tt>b<sup>e</tt>.
 
 ```c0
-* pow1.c0 */
+/* pow1.c0 */
 
 int POW(int b, int e) 
 //@requires e >= 0;
