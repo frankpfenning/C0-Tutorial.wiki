@@ -100,12 +100,10 @@ To show the second loop invariant is preserved we assume `accum * POW(b,e) == PO
 Back to the task at hand. We assume we're going through the loop body, which means we know that the loop guard, `e > 0`, is true.
 
 ```text
-accum' == accum * b;               (line 12)
-e' == e - 1;                       (line 13)
 POW(x,y) == accum * POW(b,e)       (assumed)
          == accum * b * POW(b,e-1) (lemma)
-         == accum' * POW(b,e-1)    (accum' == accum * b)
-         == accum' * POW(b,e')     (e' == e - 1)
+         == accum' * POW(b,e-1)    (line 12, accum' == accum * b)
+         == accum' * POW(b,e')     (line 13, e' == e - 1)
 ```
 
 This means `accum' * POW(b,e') == POW(x,y)`, and so we know that the second loop invariant is preserved.
