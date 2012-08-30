@@ -143,7 +143,7 @@ It's important to realize that all the parts of this argument are separable. Whe
 ```c0
 /* pow3.c0 */
 
-/* 1  */ int pow_iter(int x, int y) 
+/* 1  */ int pow_fast(int x, int y) 
 /* 2  */ //@requires y >= 0;
 /* 3  */ //@ensures \result == POW(x,y);
 /* 4  */ {
