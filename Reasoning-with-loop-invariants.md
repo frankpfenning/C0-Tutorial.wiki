@@ -15,7 +15,8 @@ int POW(int b, int e)
   } else {
     return b * POW(b,e-1);
   }
-}```
+}
+```
 
 This will be our specification function. The important lemmas about this function are that if `e == 0` implies that `POW(b,e) == 1` and that `e > 0` implies that `POW(b,e) == b * POW(b,e-1)`. 
 
