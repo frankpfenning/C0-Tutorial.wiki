@@ -5,26 +5,28 @@ Let's work through the process of reasoning about the loop invariant of an expon
 Exponentiation for nonnegative exponents is naturally defined as repeated multiplication: <tt>b<sup>0</sup> = 1</tt>, and <tt>b<sup>e+1</sup> = b * b<sup>e</sup></tt>. We can write this definition directly as a recursive function `POW(b,e)` that computes <tt>b<sup>e</tt>.
 
 ```c0
-/* pow1.c0 */
+* pow1.c0 */
 
 int POW(int b, int e) 
 //@requires e >= 0;
 {
-  if (e == 0) { return 1; } 
-  else { return b * POW(b, e); }
-}
-```
+  if (e == 0) {
+    return 1;
+  } else {
+    return b * POW(b,e-1);
+  }
+}```
 
 This will be our specification function. The important lemmas about this function are that if `e == 0` implies that `POW(b,e) == 1` and that `e > 0` implies that `POW(b,e) == b * POW(b,e-1)`. 
 
-## Implementation
+## Implementation 1
 
-Our objective is to use this specification function to establish the correctness of a function `pow` that performs exponentiation using a `while` loop.
+Our objective is to use this specification function to establish the correctness of a function `pow_iter` that performs exponentiation using a `while` loop.
 
 ```c0
 /* pow2.c0 */
 
-/* 1  */ int pow(int x, int y) 
+/* 1  */ int pow_iter(int x, int y) 
 /* 2  */ //@requires y >= 0;
 /* 3  */ //@ensures \result == POW(x,y);
 /* 4  */ {
@@ -32,8 +34,8 @@ Our objective is to use this specification function to establish the correctness
 /* 6  */   int b = x;    
 /* 7  */   int e = y;    
 /* 8  */   while (e > 0)                 
-/* 9  */     //@loop_invariant e >= 0;
-/* 10 */     //@loop_invariant r * POW(b,e) == POW(x,y);
+/* 9  */     //@loop_invariant e >= 0; 
+/* 10 */     //@loop_invariant accum * POW(b,e) == POW(x,y);
 /* 11 */     {
 /* 12 */       accum = accum * b;
 /* 13 */       e = e - 1;
@@ -49,13 +51,13 @@ Let's show that this function does return the correct result given its precondit
 
 ### Part 1: Show that the loop invariants hold before the loop condition is tested for the first time.
 
-Just before the loop condition is tested for the first time, we know that `r == 1`, `b == x`, `e == y`, and `y >= 0`. 
+Just before the loop condition is tested for the first time, we know that `accum == 1`, `b == x`, `e == y`, and `y >= 0`. 
 
-Looking at the first invariant, we need to show `r * pow(b,e) == pow(x,y)`. We prove this by transforming the left side into the right side using what we know to be true about the values of variables and mathematical identities.
+Looking at the first invariant, we need to show `accum * POW(b,e) == POW(x,y)`. We prove this by transforming the left side into the right side using what we know to be true about the values of variables and mathematical identities.
 
 ```text
-r * pow(b,e) == 1 * pow(x,y)    (by substitution)	
-1 * pow(x,y) == pow(x,y)        (1 * x = x (multiplicative identity))
+accum * POW(b,e) == 1 * POW(x,y)    (line 5)	
+                 == POW(x,y)        (1 * x = x (multiplicative identity))
 ```
 
 The second invariant we need to show is `e >= 0`. For this proof we use the information we know about `y` from the precondition.
@@ -69,5 +71,70 @@ e >= 0  (line 7)
 
 For this `preservation` property, we consider only one iteration or pass through the loop, not the entire execution of the loop.
 
+<b>First loop invariant</b>
 
+Looking at the first invariant, assume at the start of an iteration that:
 
+```text
+e >= 0
+```
+
+Let `e'` be the updated value of `e` after the loop; we need to show that `e' >= 0` to show that this first loop invariant was preserved.
+
+```text
+e' == e - 1    (line 13)
+e' + 1 == e    (add 1 to both sides)
+e > 0          (line 8)
+ --> e' + 1 > 0     
+```
+
+It's a fact of integer math that if `e' + 1 > 0`, then `e' >= 0`, so the first loop invariant is preserved.
+
+<b>Second loop invariant</b>
+
+To show the second loop invariant is preserved we assume `accum * POW(b,e) == POW(x,y)` and we have to show `accum' * POW(b,e') == POW(x,y)`.  (The values of `b`, `x`, and `y` are not changed by the loop.)
+
+(Now, wait a minute! The `POW` function has a precondition, the second argument must be positive. Why are we allowed to call `POW(x,y)`? Because of line 2, `y >= 0`. Why are we allowed to call `POW(b,e)` and `POW(b,e')`? Well, because of line 9, `e >= 0`. That's the first loop invariant -- and we already showed that this implies `e' >= 0`, because the first loop invariant is preserved. But the order of the loop invariants matters! Whenever we call a function with a precondition, like `POW` we have to be able to point to the reason we are allowed to call that function. In this case we point to lines 2 and 9.)
+
+Back to the task at hand. We assume we're going through the loop body, which means we know that the loop guard, `e > 0`, is true.
+
+```text
+accum' == accum * b;               (line 12)
+e' == e - 1;                       (line 13)
+POW(x,y) == accum * POW(b,e)       (assumed)
+         == accum * b * POW(b,e-1) (lemma)
+         == accum' * POW(b,e-1)    (accum' == accum * b)
+         == accum' * POW(b,e')     (e' == e - 1)
+```
+
+This means `accum' * POW(b,e') == POW(x,y)`, and so we know that the second loop invariant is preserved.
+
+Before we move on, what have we shown so far? The invariants hold just before you enter the loop. They also hold at the end of each iteration if they hold at the start of each iteration. This implies that the invariants hold at the end of the first iteration (since the loop condition doesn't change anything in the invariant). But since the invariants hold at the end of the first iteration, they must hold at the start of the second iteration (again since the loop condition doesn't change any variable values). Thus, they must also hold at the end of the second iteration, and so on. What we've shown is that the loop invariant holds at the start and end of EVERY iteration.
+
+### Part 3: Show that if the loop terminates, we achieve our desired postcondition (given in the ensures annotation).
+
+If the loop terminates, the loop invariants
+
+```text
+e >= 0 && accum * POW(b,e) == POW(x,y)
+```
+
+should still hold (why?). What else holds? The negation of the loop condition must also be true. That is, `!(e > 0)`, which is the same thing as saying `e <= 0`. What can we infer from this?
+
+```text
+accum * POW(b,e) == POW(x,y) && e >= 0 && e <= 0
+accum * POW(b,e) == POW(x,y) && e == 0
+accum * POW(b,0) == POW(x,y)
+accum * 1 == POW(x,y)
+accum == POW(x,y)
+```
+
+This says that immediately after the loop terminates, `accum` is equal to `POW(x,y)`. But this is exactly what the function returns as specified by our ensures annotation, and the function performs no other operations after the loop terminates (other than returning the answer, `accum`), so we've shown that the function does return the correct answer... if the loop terminates.
+
+### Part 4: Argue that the loop terminates.
+
+To prove that the function terminates, we need to convince ourselves that `e <= 0` after a finite number of loop iterations. But this is easy, as `e` just counts down by one in every iteration of the loop.
+
+<hr/>
+_written by Tom Cortina, 1/14/11_<br/>
+_revised by Rob Simmons, 8/30/12_
