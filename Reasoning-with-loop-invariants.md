@@ -140,7 +140,7 @@ To prove that the function terminates, we need to convince ourselves that `e <= 
 
 It's important to realize that all the parts of this argument are separable. When we're reasoning about Part 1 and Part 3, _it doesn't matter how the loop invariants are preserved_. We can even swap out the body of the `while` loop with some completely different function, as long as it preserves the loop invariants!
 
-```
+```c0
 /* pow3.c0 */
 
 /* 1  */ int pow_iter(int x, int y) 
