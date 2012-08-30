@@ -2,7 +2,7 @@ Let's work through the process of reasoning about the loop invariant of an expon
 
 ## Specification
 
-Exponentiation for nonnegative exponents is naturally defined as repeated multiplication: <tt>b<sup>0</sup> = 1</tt>, and <tt>b<sup>e+1</sup> = b * b<sup>e</sup></tt>. We can write this definition directly as a recursive function `POW(b,e)` that computes <tt>b<sup>e</tt>.
+Exponentiation for nonnegative exponents is naturally defined as repeated multiplication: <tt>b<sup>0</sup> = 1</tt>, and <tt>b<sup>e+1</sup> = b * b<sup>e</sup></tt>. (`b` is for _base_, `e` is for _exponent_) We can write this recursive definition directly as a recursive function `POW(b,e)` that computes <tt>b<sup>e</tt>.
 
 ```c0
 /* pow1.c0 */
