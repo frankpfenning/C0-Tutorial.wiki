@@ -164,7 +164,7 @@ It's important to realize that all the parts of this argument are separable. Whe
 /* 20 */ }
 ```
 
-Parts 1 and 3 of our correctness reasoning can stay _exactly_ the same - the loop invariants hold before the loop condition is tested for the first time for the same reason as before, and if the loop terminates, we achieve our desired postcondition for the same reason as before.
+Parts 1 and 3 of our correctness reasoning can stay _exactly_ the same - the loop invariants hold before the loop condition is tested for the first time for the same reason as before, and if the loop terminates, we achieve our desired postcondition for the same reason as before. But we do have to reason about part 2, preservation, because the loop body changed. We also have to revise our argument for termination.
 
 ### Part 2: Preservation
 
