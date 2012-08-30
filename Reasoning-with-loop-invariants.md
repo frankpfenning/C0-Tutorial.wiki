@@ -164,9 +164,17 @@ It's important to realize that all the parts of this argument are separable. Whe
 
 Parts 1 and 3 of our correctness reasoning can stay _exactly_ the same - the loop invariants hold before the loop condition is tested for the first time for the same reason as before, and if the loop terminates, we achieve our desired postcondition for the same reason as before. But we do have to reason about part 2, preservation, because the loop body changed. We also have to revise our argument for termination.
 
+### Part 1: The precondition implies the loop invariant
+
+(The exact same as before!)
+
 ### Part 2: Preservation
 
-(missing, see http://www.cs.cmu.edu/~fp/courses/15122-s11/recitations/recitation02.html)
+Because we changed the loop body, this part changes. (TODO. See http://www.cs.cmu.edu/~fp/courses/15122-s11/recitations/recitation02.html)
+
+### Part 3: The loop invariant and the negation of the loop guard together imply the postcondition
+
+(The exact same as before!)
 
 ### Part 4: Termination
 
