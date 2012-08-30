@@ -18,9 +18,9 @@ int POW(int b, int e)
 }
 ```
 
-This will be our specification function. The important lemmas about this function are that if `e == 0` implies that `POW(b,e) == 1` and that `e > 0` implies that `POW(b,e) == b * POW(b,e-1)`. 
+This will be our specification function. The important lemmas about this function are that `e == 0` implies that `POW(b,e) == 1` and that `e > 0` implies that `POW(b,e) == b * POW(b,e-1)`. 
 
-## Implementation 1
+## Simple Implementation
 
 Our objective is to use this specification function to establish the correctness of a function `pow_iter` that performs exponentiation using a `while` loop.
 
@@ -135,6 +135,49 @@ This says that immediately after the loop terminates, `accum` is equal to `POW(x
 ### Part 4: Argue that the loop terminates.
 
 To prove that the function terminates, we need to convince ourselves that `e <= 0` after a finite number of loop iterations. But this is easy, as `e` just counts down by one in every iteration of the loop.
+
+## Fast implementation
+
+It's important to realize that all the parts of this argument are separable. When we're reasoning about Part 1 and Part 3, _it doesn't matter how the loop invariants are preserved_. We can even swap out the body of the `while` loop with some completely different function, as long as it preserves the loop invariants!
+
+```
+/* pow3.c0 */
+
+/* 1  */ int pow_iter(int x, int y) 
+/* 2  */ //@requires y >= 0;
+/* 3  */ //@ensures \result == POW(x,y);
+/* 4  */ {
+/* 5  */   int accum = 1;
+/* 6  */   int b = x;    
+/* 7  */   int e = y;    
+/* 8  */   while (e > 0)                 
+/* 9  */     //@loop_invariant e >= 0; 
+/* 10 */     //@loop_invariant accum * POW(b,e) == POW(x,y);
+/* 11 */     {
+/* 12 */       if (e % 2 == 1)
+/* 13 */	 accum = b * accum;
+/* 14 */       b = b * b;
+/* 15 */       e = e / 2;
+/* 17 */     }
+/* 18 */   //@assert e == 0;
+/* 19 */   return accum;
+/* 20 */ }
+```
+
+Parts 1 and 3 of our correctness reasoning can stay _exactly_ the same - the loop invariants hold before the loop condition is tested for the first time for the same reason as before, and if the loop terminates, we achieve our desired postcondition for the same reason as before.
+
+### Part 2: Preservation
+
+(missing, see http://www.cs.cmu.edu/~fp/courses/15122-s11/recitations/recitation02.html)
+
+### Part 4: Termination
+
+To prove that the function terminates, we again need to convince ourselves that `e <= 0` after a finite number of loop iterations. One way to show this is to prove that `e` is strictly decreasing on each execution of the loop. In this example, `e` is divided by `2` each time through the loop, so we need to prove `e/2 < e`. Since integer division rounds down, we know this is true. Formally, we can prove this by analyzing the even and odd cases:
+
+In either case, we know that we entered the loop, so `e > 0`
+
+ * `e` is even, so `e == 2f` for `f < e` (strictly greater because `e > 0`). Then `e/2 == 2f/2 == f < e`.
+ * `e` is odd, so `e == 2f+1` for `f < e` (strictly greater because `e > 0`). Then `e/2 == (2f+1)/2 == f < e`.
 
 <hr/>
 _written by Tom Cortina, 1/14/11_<br/>
