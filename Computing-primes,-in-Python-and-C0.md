@@ -15,7 +15,7 @@ def isPrime(n):
     return True
 ```
 
-The first difference we have to account for is that functions are *typed*, which means we have to specify that `isPrime` takes an integer argument and returns a boolean (either `true` or `false`)
+The first difference we have to account for is that functions are *typed*, which means we have to specify that `isPrime` takes an integer argument and returns a [[boolean|Booleans]] (either `true` or `false`)
 
 ```c0
 bool isPrime(int n)
