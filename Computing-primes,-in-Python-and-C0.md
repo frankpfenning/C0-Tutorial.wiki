@@ -104,7 +104,7 @@ def isPrime(n):
 ## Types
 </a>
 
-The two functions, in C0 and Python, are quite similar.  One difference is that in C0 we have specified that the argument to the function is supposed to be an integer, while there is no corresponding declaration in Python.  Let's do some testing in Python.
+The two functions, in C0 and Python, are quite similar.  One difference is that in C0 we have specified that the argument to the function is supposed to be an integer, while there is no corresponding declaration in Python.  We could add the declaration `assert(isinstance(x,int))`, but this will check the type condition only when the function is executed (*dynamically*).  In C0, all types are checked before the program is ever executed (*statically*), catching errors earlier and more reliably.  Let's do some testing in Python.
 
 ```python
 % python -i sieve2.py
@@ -249,7 +249,7 @@ bool[] sieve(int n)
 }
 ```
 
-At this point we turn to *contracts* because we would like to be explicit about the assumptions that the function `sieve` makes and what it guarantees.  First, we require `n` to be a positive integer, and we guarantee that the returned array has `n+1` elements.  Here we say `n+1` because C0 array indices count starting from 0.  These two properties are states with a `@requires` annotation for the precondition, and an `@ensures` annotation for the postcondition.  In the conditions we write `\length(A)` to refer to the length of an array (the number of elements in it) and `\result` for the return value of the function (here, an array).
+At this point we turn to *contracts* because we would like to be explicit about the assumptions that the function `sieve` makes and what it guarantees.  First, we require `n` to be a positive integer, and we guarantee that the returned array has `n+1` elements.  Here we say `n+1` because C0 array indices count starting from 0 (which is also true for Python lists and an almost universal convention in computer science).  These two properties are stated with a `@requires` annotation for the precondition, and an `@ensures` annotation for the postcondition.  In the conditions we write `\length(A)` to refer to the length of an array (the number of elements in it) and `\result` for the return value of the function (here, an array).
 
 ```c0
 bool[] sieve(int n)
@@ -260,13 +260,13 @@ bool[] sieve(int n)
 }
 ```
 
-Next, we have to allocate and initialize the array with `true` for each element.  In Python, this is done with the statement
+Next, we have to allocate and initialize the array with `true` for each element.  In Python, this may be done with the statement
 
 ```python
 isPrime = [ True ] * (n+1)
 ```
 
-Here, we use `alloc_array` which we give a type (here `bool`) and the number of elements to allocate, and it returns the array.  We then initialize it with a for loop, already introduced in the `isPrime` function above.  This is not important for the Python code, but we explicit note that 0 and 1 are not prime numbers.
+Here, we use `alloc_array` which we give a type (here `bool`) and the number of elements to allocate, and it returns the array.  We then initialize it with a for loop, already introduced in the `isPrime` function above.  This is not important for the Python code, but we explicitly note that 0 and 1 are not prime numbers.
 
 ```c0
   bool[] isPrime = alloc_array(bool, n+1);
@@ -372,7 +372,7 @@ Passed!
 --> 
 ```
 
-Here we passed the `-d` flag to coin to make sure that the contract were being checked.
+Here we passed the `-d` flag to coin to make sure that the contracts were being checked.
 
 <a name="wiki-python-loop-invariants">
 ## Loop invariants
@@ -544,7 +544,7 @@ Timing computing pi(10000000)
 5.926u 0.003s 0:05.93 99.8%	0+0k 0+0io 0pf+0w
 ```
 
-We note that the prime sieve is significantly faster.  Increasing the upper bound suggests that the time is roughly linear, which is also what the theory predicts.
+We note that the prime sieve is significantly faster.  Increasing the upper bound suggests that the time is roughly linear.  The theory predicts this: the complexity is O(n log(log(n))) which is nearly linear (see the [Wikipedia article](http://en.wikipedia.org/wiki/Sieve_of_Eratosthenes#Algorithm_complexity)).
 
 ```text
 Timing computing pi(10000000)
