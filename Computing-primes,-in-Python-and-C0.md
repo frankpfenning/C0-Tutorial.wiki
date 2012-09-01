@@ -46,7 +46,7 @@ bool isPrime(int n)
   if (n < 2) return false;
   if (n == 2) return true;
   if (n % 2 == 0) return false;
-  ..
+  ...
 }
 ```
 
@@ -59,7 +59,7 @@ Let's look again at the remainder of the Python function.
   return True
 ```
 
-We translate the iteration using the `for` statement into a so-called for-loop.  A for-loop is much more restrictive than Pythons iteration: we say how to initialize a variable, how to test whether to exit the loop, and how to step from one iteration to the next.  This is written as `for(init; test; step)`.  In this program, *init* is `int factor = 3`, declaring the new integer variable `factor` and giving it the initial value of 3.  The exit test avoid the square root (since C0 has neither a built-in square root nor floating point numbers) and we just check if the potential factor is greater or equal to the square root by squaring it and comparing it to `n`.  Finally, the `range` expression indicates a step size of 2, which we model in C0 by incrementing the factor by 2 on each iteration.
+We translate the iteration using the `for` statement into a so-called [[for loop|Statements#wiki-for-loops]].  A for-loop is much more restrictive than Pythons iteration: we say how to initialize a variable, how to test whether to exit the loop, and how to step from one iteration to the next.  This is written as `for(init; test; step)`.  In this program, *init* is `int factor = 3`, declaring the new integer variable `factor` and giving it the initial value of 3.  The exit test avoid the square root (since C0 has neither a built-in square root nor floating point numbers) and we just check if the potential factor is greater or equal to the square root by squaring it and comparing it to `n`.  Finally, the `range` expression indicates a step size of 2, which we model in C0 by incrementing the factor by 2 on each iteration.
 
 ```c0
   for (int factor = 3; factor * factor <= n; factor += 2) {
