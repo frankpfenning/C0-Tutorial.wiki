@@ -193,7 +193,7 @@ See [[Contracts]] for more information.
 ## Libraries
 </a>
 
-C0 uses a few predefined libraries that supply some standard functions.  The most commonly used ones are `conio` for input/ouput and `string` for string manipulation.  We import a library lib with `#use <lib>` at the top of a file.  [[`conio`|Strings#wiki-conio-library]] and [[`string`|Strings#wiki-string-library]] are briefly discussed with [[Strings]].  For a complete reference to libraries, see the [C0 library reference](http://c0.typesafety.net/doc/c0-libraries.pdf).
+C0 uses a few predefined libraries that supply some standard functions.  The most commonly used ones are `conio` for input/ouput and `string` for string manipulation.  We import a library lib with `#use <lib>` at the top of a file.  The [[conio|Strings#wiki-conio-library]] and [[string|Strings#wiki-string-library]] libraries are briefly discussed with [[Strings]].  For a complete reference to libraries, see the [C0 library reference](http://c0.typesafety.net/doc/c0-libraries.pdf).
 
 The following example function `expprint(int b, int e)` prints the powers b<sup>0</sup>, b<sup>1</sup>, ..., b<sup>e-1</sup>, each on a separate line.
 
