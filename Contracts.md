@@ -21,7 +21,7 @@ It it important that contract expressions do not have effects, such as mutating 
 ## @requires and @ensures
 </a>
 
-The `@requires` and `@ensures` contracts are associated with [[functions]].  They always must appear between the function header, given the types of arguments and the result, and the body of the function.  `@requires e;` expresses that the boolean condition e must hold of the function's arguments; `@ensures e;` expresses that the boolean condition e must hold when the function returns.  This information can range from a simple restriction on arguments and promise on the result to a complete specification of the function.  We call a requires clause a *precondition* of the function, an ensures clause a *postcondition*.
+The `@requires` and `@ensures` contracts are associated with [[functions|Basic-Building-Blocks#wiki-functions]].  They always must appear between the function header, given the types of arguments and the result, and the body of the function.  `@requires e;` expresses that the boolean condition e must hold of the function's arguments; `@ensures e;` expresses that the boolean condition e must hold when the function returns.  This information can range from a simple restriction on arguments and promise on the result to a complete specification of the function.  We call a requires clause a *precondition* of the function, an ensures clause a *postcondition*.
 
 The following is an integer logarithm function to base 2.  The contract states only that the argument must be strictly positive (since log(0) is undefined), and promises that the result will be positive but could include 0 (since 2<sup>0</sup> = 1).
 
