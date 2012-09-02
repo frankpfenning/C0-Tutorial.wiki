@@ -132,7 +132,7 @@ TypeError: not all arguments converted during string formatting
 
 All of these are quite meaningless.  1.5 is rejected because it is less than 2, but 2.5 is accepted as a "prime number" because it passes all the tests.  The string `"abc"` finally yields a type error because the modulus operation is not defined on strings.  We have uncovered here a hidden assumption, namely that the argument to `isPrime` is an integer.
 
-In C0, using the coin interpreter, the behavior is quite different.
+In C0, using the [[coin interpreter|Running-C0-Programs#wiki-coin]], the behavior is quite different.
 
 ```coin
 % coin sieve2.c0
@@ -151,7 +151,7 @@ expected: int
 --> 
 ```
 
-C0 has only integers, so `2.5` is rejects as illegal.  It does have strings, but before ever running the function is realizes that we cannot pass a string to a function that requires an integer.
+C0 has only integers, so `2.5` is rejects as illegal.  It does have [[strings|Strings]], but before ever running the function is realizes that we cannot pass a string to a function that requires an integer.
 
 <a name="wiki-python-testing">
 ## Testing
@@ -240,7 +240,7 @@ def sieve(n):
     return primes
 ```
 
-There are multiple different ways one might represent a Pyton list in C0.  For example, it could be represented as an explicitly linked list, as a fixed-size array, or as a dictionary data structure such as a hash table or a binary search tree.  In this example we take a very simple approach where we use an array of fixed size.  One way to think of this array `isPrime` is that `isPrime[i]` is true if the integer `i` is a prime number.  Therefore, the array contains booleans and it has C0 type `bool[]`.
+There are multiple different ways one might represent a Pyton list in C0.  For example, it could be represented as an explicitly linked list, as a fixed-size array, or as a dictionary data structure such as a hash table or a binary search tree.  In this example we take a very simple approach where we use an [[array|Arrays]] of fixed size.  One way to think of this array `isPrime` is that `isPrime[i]` is true if the integer `i` is a prime number.  Therefore, the array contains booleans and it has C0 type `bool[]`.
 
 ```c0
 bool[] sieve(int n)
@@ -249,7 +249,7 @@ bool[] sieve(int n)
 }
 ```
 
-At this point we turn to *contracts* because we would like to be explicit about the assumptions that the function `sieve` makes and what it guarantees.  First, we require `n` to be a positive integer, and we guarantee that the returned array has `n+1` elements.  Here we say `n+1` because C0 array indices count starting from 0 (which is also true for Python lists and an almost universal convention in computer science).  These two properties are stated with a `@requires` annotation for the precondition, and an `@ensures` annotation for the postcondition.  In the conditions we write `\length(A)` to refer to the length of an array (the number of elements in it) and `\result` for the return value of the function (here, an array).
+At this point we turn to [[*contracts*|Contracts]] because we would like to be explicit about the assumptions that the function `sieve` makes and what it guarantees.  First, we require `n` to be a positive integer, and we guarantee that the returned array has `n+1` elements.  Here we say `n+1` because C0 array indices count starting from 0 (which is also true for Python lists and an almost universal convention in computer science).  These two properties are stated with a `@requires` annotation for the precondition, and an `@ensures` annotation for the postcondition.  In the conditions we write `\length(A)` to refer to the length of an array (the number of elements in it) and `\result` for the return value of the function (here, an array).
 
 ```c0
 bool[] sieve(int n)
@@ -544,7 +544,7 @@ Timing computing pi(10000000)
 5.926u 0.003s 0:05.93 99.8%	0+0k 0+0io 0pf+0w
 ```
 
-We note that the prime sieve is significantly faster.  Increasing the upper bound suggests that the time is roughly linear.  The theory predicts this: the complexity is O(n log(log(n))) which is nearly linear (see the [Wikipedia article](http://en.wikipedia.org/wiki/Sieve_of_Eratosthenes#Algorithm_complexity)).
+We note that the prime sieve is significantly faster.  Increasing the upper bound suggests that the time is roughly linear.  The theory predicts this: the complexity is O(n log(log(n))) which is nearly linear (see the [notes on complexity](http://en.wikipedia.org/wiki/Sieve_of_Eratosthenes#Algorithm_complexity) of the prime sieve).
 
 ```text
 Timing computing pi(10000000)
