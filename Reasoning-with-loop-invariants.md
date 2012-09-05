@@ -1,4 +1,4 @@
-Let's work through the process of reasoning about the loop invariant of an exponentiation (or power) function.
+Let's work through the process of reasoning about the loop invariant of an exponentiation (or power) function. 
 
 ## Specification
 
