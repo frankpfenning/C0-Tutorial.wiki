@@ -10,8 +10,8 @@ Coin 0.2.6 "Penny" (r2087, Fri May 27 12:10:21 EDT 2011)
 Type `#help' for help or `#quit' to exit.
 --> print("You have to escape backslash (\\) and doublequote (\\") but not single quote (')\n");
 You have to escape backslash (\) and doublequote (") but not single quote (')
---> print("Write \\\\ for \\ and \\\" for \" inside strings\n");
-Write \\ for \ and \" for " inside strings
+--> print("Write \\\\ for \\ and \\\\" for \\" inside strings\n");
+Write \\ for \ and \\" for " inside strings
 -->
 ```
 
