@@ -51,18 +51,18 @@ int string_compare(string a, string b)
 string string_fromint(int i);
 string string_frombool(bool b);
 string string_fromchar(char c)
-  //@requires c != '\0';
+  //@requires c != '\\0';
   ;
 ```
 
 Finally, the general conversions between strings and character arrays.  In deference to the C conventions, a character array we would like to treat as a string has to have the `NUL` character (`\0`), which is not included in string itself but is seen to terminate it.  This means that a character array will hold one more character than the string.  This is a common source of errors in C programming, so you have to remind yourself of this.
 
 ```c0
-char[] string_to_chararray(string s)  /* characters of s, adding a trailing '\0' */
+char[] string_to_chararray(string s)  /* characters of s, adding a trailing '\\0' */
   //@ensures \length(\result) == string_length(s) + 1;
   ;
 
-string string_from_chararray(char[] A) /* characters of A up to (but not including) '\0' */
+string string_from_chararray(char[] A) /* characters of A up to (but not including) '\\0' */
   //@ensures string_length(\result) <= \length(A) - 1;
   ;
 ```
@@ -98,7 +98,7 @@ string string_lower(string s)
   char[] B = alloc_array(char, len+1);
   for (int i = 0; i < len; i++)
     B[i] = char_tolower(A[i]);
-  B[len] = '\0';  /* redundant */
+  B[len] = '\\0';  /* redundant */
   return string_from_chararray(B);
 }
 ```
@@ -115,7 +115,7 @@ string string_lower(string s)
   char[] B = alloc_array(char, len+1);
   for (int i = 0; i < len; i++)
     B[i] = char_tolower(A[i]);
-  //@assert B[len] == '\0';
+  //@assert B[len] == '\\0';
   return string_from_chararray(B);
 }
 ```
