@@ -11,7 +11,7 @@ Type `#help' for help or `#quit' to exit.
 --> print("You have to escape backslash (\\) and doublequote (\\") but not single quote (')\n");
 You have to escape backslash (\) and doublequote (") but not single quote (')
 --> print("Write \\\\ for \\ and \\\\" for \\" inside strings\n");
-Write \\ for \ and \\" for " inside strings
+Write \\\\ for \\ and \\" for " inside strings
 -->
 ```
 
