@@ -1,4 +1,4 @@
-This page collects some hints and advice on debugging C0 programs.  Soon, some examples will be added here; for now there are just some brief words of advice.
+This page collects some hints and advice on debugging C0 programs.
 
 One important piece of advice you won't want to miss is regarding the buffering of [print statements](#wiki-debugging-print): output with print and related functions is not immediately displayed, but buffered until the output of a newline character (`\n`), at which point the whole accumulated line of is shown.  So debugging statements such as `print("I got here!");` may never appear if the program aborts subsequently; you should write `print("I got here!\n");` instead.
 
@@ -54,6 +54,31 @@ while (i < n) {
   i++;  /* after hitting <tab> on this line again */
 }
 ```
+
+<a name="wiki-exceptions">
+## Runtime Exceptions
+</a>
+
+Once a program passes all checks for syntax errors and type errors it will be executed.  During execution, *runtime exceptions* can be raised which print an error message and force the execution to halt.  In C0, there are *arithmetic exceptions*, *memory exceptions*, *contract exceptions* and *library exceptions*.
+Your contracts should always be such that you *never* encounter an arithmetic or memory exception.  Programs that satisfying this are called *safe*.
+
+### Arithmetic Exceptions
+
+These are caused either by a division by zero or by dividing the minimal integer by -1.  For historical reasons, an arithmetic exception is displayed either as `division by zero` or a `Floating exception`.  Both of these are inaccurate, the latter in particular since no floating point numbers are involved at all.  You will also notice that no information as to the source of the error is printed.  This is because you should write your contracts to catch such problems elsewhere, as contract failures, in which case some error information will be printed.
+
+### Memory Exceptions
+
+Memory exceptions are raised when you try to access an array out of bounds, dereference the null pointer, or allocate a negative amount or more memory than available.  Again, for historical reasons, memory exceptions are often display as `Segmentation fault`.  Not much information is usually given; instead, your contracts should fail which gives you a better opportunity to debug your program.
+
+There is one other situation that may lead to memory exceptions, namely if you exhaust the stack space allocated for your program.  This can happen if you have nonterminating recursive program, so you should look out for missing base cases or possible sources of nonterminating in your recursive programs.
+
+### Contract Exceptions
+
+Failing contracts usually print marginally helpful error message with the line of the contract that failed and (in the case of function preconditions) where it was called from (see [[Debugging with Contracts|Debugging-C0-Programs#wiki-debugging-contracts]] below).  Of course, you need to use the `-d` flag to make sure appropriate contract exceptions are raised, since otherwise contracts are not checked at all.
+
+### Library Exceptions
+
+Some libraries (written in C) may raise exceptions that cannot be handled by C0.  In this case you should read the library documentation and examine and guard your library calls.
 
 <a name="wiki-debugging-contracts">
 ## Debugging with Contracts

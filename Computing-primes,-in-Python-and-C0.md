@@ -59,10 +59,10 @@ Let's look again at the remainder of the Python function.
   return True
 ```
 
-We translate the iteration using the `for` statement into a so-called [[for loop|Statements#wiki-for-loops]].  A for-loop is much more restrictive than Pythons iteration: we say how to initialize a variable, how to test whether to exit the loop, and how to step from one iteration to the next.  This is written as `for(init; test; step)`.  In this program, *init* is `int factor = 3`, declaring the new integer variable `factor` and giving it the initial value of 3.  The exit test avoid the square root (since C0 has neither a built-in square root nor floating point numbers) and we just check if the potential factor is greater or equal to the square root by squaring it and comparing it to `n`.  Finally, the `range` expression indicates a step size of 2, which we model in C0 by incrementing the factor by 2 on each iteration.
+We translate the iteration using the `for` statement into a so-called [[for loop|Statements#wiki-for-loops]].  A for-loop is much more restrictive than Pythons iteration: we say how to initialize a variable, how to test whether to exit the loop, and how to step from one iteration to the next.  This is written as `for(init; test; step)`.  In this program, *init* is `int factor = 3`, declaring the new integer variable `factor` and giving it the initial value of 3.  The exit test avoid the square root (since C0 has neither a built-in square root nor floating point numbers) and we just check if the potential factor is greater or equal to the square root by squaring it and comparing it to `n/factor` (we don't write `factor * factor <= n` because the multiplication could overflow). Finally, the `range` expression indicates a step size of 2, which we model in C0 by incrementing the factor by 2 on each iteration.
 
 ```c0
-  for (int factor = 3; factor * factor <= n; factor += 2) {
+  for (int factor = 3; factor <= n/factor; factor += 2) {
     if (n % factor == 0)
       return false;
   }
@@ -77,7 +77,7 @@ bool isPrime(int n)
   if (n < 2) return false;
   if (n == 2) return true;
   if (n % 2 == 0) return false;
-  for (int factor = 3; factor * factor <= n; factor += 2) {
+  for (int factor = 3; factor <= n/factor; factor += 2) {
     if (n % factor == 0)
       return false;
   }
@@ -249,11 +249,11 @@ bool[] sieve(int n)
 }
 ```
 
-At this point we turn to [[*contracts*|Contracts]] because we would like to be explicit about the assumptions that the function `sieve` makes and what it guarantees.  First, we require `n` to be a positive integer, and we guarantee that the returned array has `n+1` elements.  Here we say `n+1` because C0 array indices count starting from 0 (which is also true for Python lists and an almost universal convention in computer science).  These two properties are stated with a `@requires` annotation for the precondition, and an `@ensures` annotation for the postcondition.  In the conditions we write `\length(A)` to refer to the length of an array (the number of elements in it) and `\result` for the return value of the function (here, an array).
+At this point we turn to [[*contracts*|Contracts]] because we would like to be explicit about the assumptions that the function `sieve` makes and what it guarantees.  First, we require `n` to be at least 2 (the smallest prime), and we guarantee that the returned array has `n+1` elements.  Here we say `n+1` because C0 array indices count starting from 0 (which is also true for Python lists and an almost universal convention in computer science).  These two properties are stated with a `@requires` annotation for the precondition, and an `@ensures` annotation for the postcondition.  In the conditions we write `\length(A)` to refer to the length of an array (the number of elements in it) and `\result` for the return value of the function (here, an array).
 
 ```c0
 bool[] sieve(int n)
-//@requires n >= 0;
+//@requires n >= 2;
 //@ensures \length(\result) == n+1;
 {
 ...
@@ -299,11 +299,18 @@ This code builds up a list of all the primes numbers it finds.  We will not do t
 ```
 
 After the outer loop completes we are done: we have computed all the prime
-numbers up to n.  Here is the complete code:
+numbers up to n.  However, there is still an issue: in C0, we use two's
+complement arithmetic with 32-bit numbers.  This means multiplication such
+as `2*prime` or addition such as `multiple += prime` could overflow.  To
+avoid such issues we require n to be less that the maximal integer divided
+by 2.  The maximal integer (returned by `int_max()`) is 2147483647, although
+the precisely value is not important for the correctness of this program.
+
+Here is the complete code:
 
 ```c0
 bool[] sieve(int n)
-//@requires n >= 0;
+//@requires 2 <= n && n < int_max()/2;
 //@ensures \length(\result) == n+1;
 {
   bool[] isPrime = alloc_array(bool, n+1);
@@ -332,12 +339,12 @@ In C0, we have to go through the array once more and count up the number of elem
 
 ```c0
 int piUsingSieve(int n)
-//@requires n >= 0;
+//@requires 2 <= n && n < int_max()/2;
 {
   bool[] isPrime = sieve(n);
 
   int count = 0;
-  for (int i = 0; i < n+1; i++)
+  for (int i = 2; i < n+1; i++)
     if (isPrime[i] == true) count++;
   return count;
 }
@@ -399,7 +406,7 @@ Now we can use this in the postcondition of the function.
 ```c0
 /* file sieve2-inv.c0 */
 bool[] sieve(int n)
-//@requires n >= 0;
+//@requires 2 <= n && n < int_max()/2;
 //@ensures \length(\result) == n+1;
 //@ensures allPrimes(\result, n);
 {
@@ -440,7 +447,7 @@ Here is the sieve code with contracts and loop invariants.
 
 ```c0
 bool[] sieve(int n)
-//@requires n >= 0;
+//@requires 2 <= n && n < int_max()/2;
 //@ensures \length(\result) == n+1;
 //@ensures allPrimes(\result, n);
 {

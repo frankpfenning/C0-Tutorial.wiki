@@ -1,4 +1,4 @@
-Let's work through the process of reasoning about the loop invariant of an exponentiation (or power) function.
+Let's work through the process of reasoning about the loop invariant of an exponentiation (or power) function. 
 
 ## Specification
 
@@ -52,20 +52,21 @@ Let's show that this function does return the correct result given its precondit
 
 ### Part 1: Show that the loop invariants hold before the loop condition is tested for the first time.
 
-Just before the loop condition is tested for the first time, we know that `accum == 1`, `b == x`, `e == y`, and `y >= 0`. 
+Just before the loop condition is tested for the first time, we know that `accum = 1`, `b = x`, `e = y`, and `y >= 0`. (Note: in C0, `accum = 1` is a command that assigns `accum` to `1`. However, when we reason mathematically, we will often write `accum = 1` for equality, even though the test for equality is expressed in C0 with two equals signs, as `accum == 1`.)
 
 Looking at the first invariant, we need to show `accum * POW(b,e) == POW(x,y)`. We prove this by transforming the left side into the right side using what we know to be true about the values of variables and mathematical identities.
 
 ```text
-accum * POW(b,e) == 1 * POW(x,y)    (line 5)	
-                 == POW(x,y)        (1 * x = x (multiplicative identity))
+accum * POW(b,e) = 1 * POW(x,y)    (line 5)	
+                 = POW(x,y)        (1 * x = x (multiplicative unit))
 ```
 
 The second invariant we need to show is `e >= 0`. For this proof we use the information we know about `y` from the precondition.
 
 ```text
 y >= 0  (line 2)
-e >= 0  (line 7)
+e = y  (line 7)
+ --> e >= 0
 ```
 
 ### Part 2: If the loop invariants hold at the start of an iteration, show that they hold at the end of that iteration. 
@@ -83,8 +84,8 @@ e >= 0
 Let `e'` be the updated value of `e` after the loop; we need to show that `e' >= 0` to show that this first loop invariant was preserved.
 
 ```text
-e' == e - 1    (line 13)
-e' + 1 == e    (add 1 to both sides)
+e' = e - 1     (line 13)
+e' + 1 = e     (add 1 to both sides)
 e > 0          (line 8)
  --> e' + 1 > 0     
 ```
@@ -100,10 +101,10 @@ To show the second loop invariant is preserved we assume `accum * POW(b,e) == PO
 Back to the task at hand. We assume we're going through the loop body, which means we know that the loop guard, `e > 0`, is true.
 
 ```text
-POW(x,y) == accum * POW(b,e)       (assumed)
-         == accum * b * POW(b,e-1) (lemma)
-         == accum' * POW(b,e-1)    (line 12, accum' == accum * b)
-         == accum' * POW(b,e')     (line 13, e' == e - 1)
+POW(x,y) = accum * POW(b,e)       (assumed)
+         = accum * b * POW(b,e-1) (lemma)
+         = accum' * POW(b,e-1)    (line 12, accum' == accum * b)
+         = accum' * POW(b,e')     (line 13, e' == e - 1)
 ```
 
 This means `accum' * POW(b,e') == POW(x,y)`, and so we know that the second loop invariant is preserved.
@@ -122,10 +123,10 @@ should still hold (why?). What else holds? The negation of the loop condition mu
 
 ```text
 accum * POW(b,e) == POW(x,y) && e >= 0 && e <= 0
-accum * POW(b,e) == POW(x,y) && e == 0
-accum * POW(b,0) == POW(x,y)
-accum * 1 == POW(x,y)
-accum == POW(x,y)
+ --> accum * POW(b,e) == POW(x,y) && e == 0
+ --> accum * POW(b,0) == POW(x,y)
+ --> accum * 1 == POW(x,y)        (property of POW)
+ --> accum == POW(x,y)            (multiplicative unit)
 ```
 
 This says that immediately after the loop terminates, `accum` is equal to `POW(x,y)`. But this is exactly what the function returns as specified by our ensures annotation, and the function performs no other operations after the loop terminates (other than returning the answer, `accum`), so we've shown that the function does return the correct answer... if the loop terminates.
@@ -182,8 +183,8 @@ To prove that the function terminates, we again need to convince ourselves that 
 
 In either case, we know that we entered the loop, so `e > 0`
 
- * `e` is even, so `e == 2f` for `f < e` (strictly greater because `e > 0`). Then `e/2 == 2f/2 == f < e`.
- * `e` is odd, so `e == 2f+1` for `f < e` (strictly greater because `e > 0`). Then `e/2 == (2f+1)/2 == f < e`.
+ * `e` is even, so `e = 2f` for `f < e` (strictly greater because `e > 0`). Then `e/2 = 2f/2 = f < e`.
+ * `e` is odd, so `e = 2f+1` for `f < e` (strictly greater because `e > 0`). Then `e/2 = (2f+1)/2 = f < e`.
 
 <hr/>
 _written by Tom Cortina, 1/14/11_<br/>

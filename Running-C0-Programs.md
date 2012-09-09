@@ -204,7 +204,7 @@ int main() {
 }
 ```
 
-We use the [[library]] `conio` (with `#use <conio>`) so we can print the success message near the end.  The function `main` takes no arguments and asserts that a number of equalities must all be true, using the `assert` statement.  Execution will abort, if any of them is false.  Then we print a success message and return 0, which by convention is a status code indicating success.  When we compile this, we must load both the implementation of the `exp` function, and the file above with the `main` function.  We pass the `-d` flag to make sure that contracts are checked during execution.  You should always do this unless low-level efficience or timing information is important for a particular run.
+We use the [library](http://c0.typesafety.net/doc/c0-libraries.pdf) `conio` (with `#use <conio>`) so we can print the success message near the end.  The function `main` takes no arguments and asserts that a number of equalities must all be true, using the `assert` statement.  Execution will abort, if any of them is false.  Then we print a success message and return 0, which by convention is a status code indicating success.  When we compile this, we must load both the implementation of the `exp` function, and the file above with the `main` function.  We pass the `-d` flag to make sure that contracts are checked during execution.  You should always do this unless low-level efficience or timing information is important for a particular run.
 
 ```coin
 % cc0 -d exp.c0 exp-test.c0
