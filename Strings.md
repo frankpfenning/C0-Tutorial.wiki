@@ -26,8 +26,8 @@ The `conio` library is included in C0 source files with `#use <conio>` at the to
 ```c0
 void print(string s);  /* print s to standard output (console) */
 void println(string s);  /* print s to standard output, with a trailing newline */
-void readline();  /* read a line from standard input (console); */
-                  /* return it without the trailing newline character */
+string readline();  /* read a line from standard input (console); */
+                    /* return it without the trailing newline character */
 ```
 
 <a name="wiki-string-library">
