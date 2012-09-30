@@ -118,7 +118,7 @@ Except for the warning, everything looks fine to us. Now the next step is to run
 0 0 0 0 -647519120 32767 -61140934 32541 16 48 
 [guna@unix2 temp]$
 ```
-Clearly, there is something seriously wrong with our code. No one wants to believe that we got the first 10 Fibonacci numbers. So where did we go wrong? This is the price we paid for ignoring the "warning: function returns address of local variable". What our main program prints is content from a location that now many not be a valid location. So how do we fix the error? We rewrite the fib function to return an address of a valid location. That is, instead of declaring a static array F, we make F just a pointer to a location. Then we allocate heap memory so we can return the address to that location. 
+Clearly, there is something seriously wrong with our code. No one wants to believe that we got the first 10 Fibonacci numbers. So where did we go wrong? This is the price we paid for ignoring the "warning: function returns address of local variable". What our main program prints is content from a location that now may not be a valid location. So how do we fix the error? We rewrite the fib function to return an address of a valid location. That is, instead of declaring a static array F, we make F just a pointer to a location. Then we allocate heap memory so we can return the address to that location. 
 ```c
 #include <stdlib.h>                  //need this library to use calloc
 int* fib(int n) {
