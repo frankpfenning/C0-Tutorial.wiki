@@ -52,7 +52,7 @@ Unfortunately, the list of errors given above do not tell us much. So lets try t
 int[] F = alloc_array(int, n);
 ```
 
-But in C, we declare the array F and allocate a static amount of memory (memory that is required to hold n ints). We express this requirement in C as follows. You should read more about how to [[declare and initialize|#wiki-initialize_arrays]] arrays 
+But in C, we declare the array F and allocate a static amount of memory (memory that is required to hold n ints). We express this requirement in C as follows. You should read more about how to [[declare and initialize|#wiki-declare-initialize-arrays]] arrays 
 
 ```c
 int F[sizeof(int)*n];
@@ -157,3 +157,7 @@ calloc(sizeof(int),n);
 alloc_array(int, n);
 ```
 are not equivalent as the first argument to calloc is the size of a block (in this size of an int) as alloc_array requires *type* of an element as the first argument<br>
+
+<a name="wiki-declare-initialize-arrays">
+## Declaring and Initializing C Arrays
+</a>
