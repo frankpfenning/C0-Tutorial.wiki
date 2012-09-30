@@ -14,10 +14,14 @@ int[] fib(int n) {
 ```
 
 Suppose you name the file that contains this function as fib.c and compile with c-compiler gcc as follows.
-> gcc -c -std=c99 fib.c
-
+```command
+[guna@unix2 temp] gcc -c -std=c99 fib.c
+```
 you will note the following error as a result.
+
+```output
 fib.c:1: error: expected identifier or â(â before â[â token
+```
 
 It tells us that there is an error in line 1. So lets look at line 1 of the program.
 ```c0
@@ -138,6 +142,5 @@ Now that seems like a nice output and we seem to have correctly produced the fir
 There are some few important concepts to note here though. <br>
 ---Since heap memory is not deallocated when you leave a function scope, we still have access to where the fib array is stored.<br>
 --- calloc(size of a block, total blocks) is not equivalent to alloc_array(type of a block, total blocks). In calloc you provide the size of a block (in this case an int) instead of type.<br>
-
 
 
