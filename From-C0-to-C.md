@@ -19,15 +19,17 @@ Suppose you name the file that contains this function as fib.c and compile with 
 you will note the following error as a result.
 fib.c:1: error: expected identifier or â(â before â[â token
 
-It tells us that there is an error in line 1. So lets look at line 1 of the program.<br>
+It tells us that there is an error in line 1. So lets look at line 1 of the program.
 ```c0
-1: int[] F = alloc_array(int, n);
+int[] F = alloc_array(int, n);
 ```
 
 There are some important differences between C0 and C that needs to be taken into consideration here.
-First is that how arrays are declared in C0 and C.
-in C0 : int[] F 
-in C  : int F[]
+First is that how arrays are declared in C0 and C. In C0, we declare the array F, and then allocate a static amount of memory (memory that is required to hold n ints). In C, we express this requirement as follows.
+
+```c
+int F[sizeof(int)*n)];
+```
 
 
 
