@@ -1,18 +1,16 @@
 Transitioning from C0 to C is an important step. Unless you are very careful and do some planning ahead, it is likely that you will run into some serious problems in the process.
 
-Lets take a simple example. We begin in the middle of the Python code: what is a prime number?
+Lets take a simple example. This is a c0 function we wrote to find fib(n)
 
-```python
-def isPrime(n):
-    if (n < 2): return False
-    # deal with evens first (to cut time in half)
-    if (n == 2): return True
-    if (n % 2 == 0): return False
-    # then only check odds up to the square root
-    for factor in range(3, 1+int(round(n**0.5)), 2):
-        if (n % factor == 0):
-            return False
-    return True
+```c0
+int[] fib(int n) {
+ int[] F = alloc_array(int, n);
+ F[0] = 0;
+ F[1] = 1;
+ for (int i = 0; i < n; i++)
+   F[i+2] = F[i+1] + F[i];
+ return F;
+}
 ```
 
 The first difference we have to account for is that functions are *typed*, which means we have to specify that `isPrime` takes an integer argument and returns a [[boolean|Booleans]] (either `true` or `false`)
