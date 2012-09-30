@@ -13,7 +13,7 @@ int[] fib(int n) {
 }
 ```
 
-Suppose you name the file that contains this function as fib.c and compile with c-compiler gcc as follows.
+Suppose you name the file that contains this function as fib.c and compile with c-compiler gcc as follows. 
 ```command
 [guna@unix2] gcc -c -std=c99 fib.c
 ```
