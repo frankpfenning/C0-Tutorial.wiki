@@ -1,6 +1,6 @@
-Transitioning from C0 to C is an important step. Unless you are very careful and do some planning ahead, it is likely that you will run into some serious problems in the process.
+C0 is a safe subset of C. So throughout the coding of C0 programs, we wrote contracts, we compiled with -d flag to make sure we catch any minor errors before they become huge time wasters. Transitioning from C0 to C can be a rocky ride, unless you are very careful and do some planning ahead. This tutorial will give you some pointers to keep in mind, as you make this big transition.
 
-Lets take a simple example. This is a c0 function we wrote to find fib(n)
+Lets take a simple array example. Here is a C0 function we wrote to find fib(n)
 
 ```c0
 int[] fib(int n) {
