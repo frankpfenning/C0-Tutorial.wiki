@@ -140,7 +140,21 @@ Now let us compile all modules as follows.
 
 Now that seems like a nice output and we seem to have correctly produced the first 10 Fibonacci numbers.
 There are some few important concepts to note here though. <br>
----Since heap memory is not deallocated when you leave a function scope, we still have access to where the fib array is stored.<br>
---- calloc(size of a block, total blocks) is not equivalent to alloc_array(type of a block, total blocks). In calloc you provide the size of a block (in this case an int) instead of type.<br>
+--- When we wrote
+```c
+int F[sizeof(int)*n];
+```
+we allocated memory from the stack. This memory is no longer valid when we leave the scope of the variable. <br>
+--- When we wrote
+```c
+int* F = calloc(sizeof(int),n);
+```
+we allocated memory from the heap. Since heap memory is not deallocated when you leave a function scope, we still have access to where the fib array is stored.<br>
 
+--- we note that 
+```code
+calloc(sizeof(int),n);
+alloc_array(int, n);
+```
+are not equivalent as the first argument to calloc is the size of a block (in this size of an int) as alloc_array requires *type* of an element as the first argument<br>
 
