@@ -1,6 +1,6 @@
 C0 is a safe subset of C. As we coded C0 programs, we wrote contracts, we compiled with -d flag to make sure we catch any errors before they become big headaches and huge time wasters. Transitioning from C0 to C can be a rocky ride, unless you are very careful and do some planning ahead. This tutorial will give you some pointers to keep in mind, as you make this big transition.
 
-Lets take a simple array example. Here is a C0 function we wrote to compute the first n Fibonacci numbers.
+Lets take a simple [[array|Statements#wiki-arrays]] example. Here is a C0 function we wrote to compute the first n Fibonacci numbers.
 
 ```c0
 int[] fib(int n) {
@@ -157,4 +157,3 @@ calloc(sizeof(int),n);
 alloc_array(int, n);
 ```
 are not equivalent as the first argument to calloc is the size of a block (in this size of an int) as alloc_array requires *type* of an element as the first argument<br>
-
