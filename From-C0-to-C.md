@@ -52,7 +52,7 @@ Unfortunately, the list of errors given above do not tell us much. So lets try t
 int[] F = alloc_array(int, n);
 ```
 
-But in C, we declare the array F and allocate a static amount of memory (memory that is required to hold n ints). We express this requirement in C as follows. You should read more about how to [declare and initialize](#wiki-declare-initialize) C arrays 
+There are many ways to [declare and initialize](#wiki-declare-initialize) C arrays. One way is to declare the array F and allocate a static amount of memory (memory that is required to hold n ints). We express this requirement in C as follows. You should read more about how to [declare and initialize](#wiki-declare-initialize) C arrays 
 
 ```c
 int F[sizeof(int)*n];
@@ -161,3 +161,36 @@ are not equivalent as the first argument to calloc is the size of a block (in th
 <a name="wiki-declare-initialize">
 ## Declaring and Initializing C Arrays
 </a>
+
+There are many ways to declare and initialize arrays in C. First we start with the simple array declaration and initializing statement in C0. This line means allocating an array of n ints called F.
+
+```c0
+int[] F = alloc_array(int, n);
+```
+
+However, there are number of ways to do this in C. We show below, two standard ways of allocating an array of capacity = sizeof(int)*n in C
+
+```c
+int F[sizeof(int)*n];             //allocate a stack array of capacity = sizeof(int)*n
+int* F = calloc(sizeof(int),n);   //allocate a heap array of capacity = sizeof(int)*n
+```
+
+Although they do the same thing (that is, allocate an array), there are some subtle differences in ways this memory is handled. In the first case, we call it a "stack array" because the memory is allocated from the stack. The key here is that when F leaves its program scope, the memory is no longer available to the program. <br>
+
+```c
+{
+ int F[sizeof(int)*n];             //allocate a stack array of capacity = sizeof(int)*n
+ ......
+}
+ -- memory allocated for F is no longer available here outside of { ... }
+```
+
+In the second case, we call it a "heap array" because the memory is allocated from the heap.
+```c
+{
+ int* F = calloc(sizeof(int),n);   //allocate a heap array of capacity = sizeof(int)*n
+ ......
+}
+ -- memory allocated for F is still available here outside of { ... }. But memory must be accessed through 
+a valid variable that contains a reference to F
+```
