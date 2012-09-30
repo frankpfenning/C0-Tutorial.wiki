@@ -33,11 +33,13 @@ Lets compile again to see what happens
 > gcc -c -std=c99 fib.c
 
 you will note the following errors as a result.
+```error
 fib.c: In function âfibâ:
 fib.c:3: error: expected identifier or â(â before â[â token
 fib.c:4: error: âFâ undeclared (first use in this function)
 fib.c:4: error: (Each undeclared identifier is reported only once
 fib.c:4: error: for each function it appears in.)
+```
 
 Unfortunately, the list of errors given above does not tell us much. So lets try to understand the differences between C0 and C and begin to convert the rest of the lines.
 
