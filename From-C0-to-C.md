@@ -52,7 +52,7 @@ Unfortunately, the list of errors given above do not tell us much. So lets try t
 int[] F = alloc_array(int, n);
 ```
 
-But in C, we declare the array F and allocate a static amount of memory (memory that is required to hold n ints). We express this requirement in C as follows. You should read more about how to [[declare and initialize|#declare-initialize-arrays]] arrays 
+But in C, we declare the array F and allocate a static amount of memory (memory that is required to hold n ints). We express this requirement in C as follows. You should read more about how to [declare and initialize](#wiki-declare-initialize) C arrays 
 
 ```c
 int F[sizeof(int)*n];
