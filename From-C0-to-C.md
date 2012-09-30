@@ -30,10 +30,11 @@ int* fib(int n) {
 ```
 
 Lets compile again to see what happens
-> gcc -c -std=c99 fib.c
-
+```command
+[guna@unix2 temp] gcc -c -std=c99 fib.c
+```
 you will note the following errors as a result.
-```error
+```output
 fib.c: In function âfibâ:
 fib.c:3: error: expected identifier or â(â before â[â token
 fib.c:4: error: âFâ undeclared (first use in this function)
@@ -75,7 +76,7 @@ int* fib(int n) {
 ```
 
 Lets compile the code to see what happens now.
-```error
+```output
 fib.c: In function âfibâ:
 fib.c:7: warning: function returns address of local variable
 ```
@@ -95,12 +96,29 @@ int main(int argc, char* argv[]){  //argc and argv[] are command line arguments.
 
 ```
 
+Now lets compile the main program on its own to make sure everything is good to go.
+```command
+[guna@unix2 temp]$ gcc -c -std=c99 fibmain.c
+[guna@unix2 temp]$ 
+```
+and it shows us that everything is fine as we see no errors. Now lets put all of it together and compile to create the executable file a.out.
+```command
+[guna@unix2 temp]$ gcc -std=c99 fib.c fibmain.c
+fib.c: In function âfibâ:
+fib.c:7: warning: function returns address of local variable
+```
 
-
-
+Except for the warning, everything looks fine to us. Now the next step is to run the program. We get the following output (not guaranteed that you will get the same if you run this code)
+```command
+[guna@unix2 temp]$ ./a.out
+0 0 0 0 -647519120 32767 -61140934 32541 16 48 
+[guna@unix2 temp]$
+```
+Clearly, there is something seriously wrong with our code. No one wants to believe that we got the first 10 Fibonacci numbers. So where did we go wrong? This is the price we paid for ignoring the "warning: function returns address of local variable". What our main program prints is content from a location that now many not be a valid location. So how do we fix the error? We rewrite the fib function to return an address of a valid location. That is, instead of declaring a static array F, we make F just a pointer to a location. Then we allocate heap memory so we can return the address to that location. 
 ```c
+#include <stdlib.h>                  //need this library to use calloc
 int* fib(int n) {
- int F[sizeof(int)*n];
+ int* F = calloc(sizeof(int),n);     // replaces: int F[sizeof(int)*n];
  F[0] = 0;
  F[1] = 1;
  for (int i = 0; i < n; i++)
@@ -108,5 +126,18 @@ int* fib(int n) {
  return F;
 }
 ```
+Now let us compile all modules as follows.
+
+```command
+[guna@unix2 temp]$ gcc -std=c99 fib.c fibmain.c
+[guna@unix2 temp]$ ./a.out
+0 1 1 2 3 5 8 13 21 34 
+```
+
+Now that seems like a nice output and we seem to have correctly produced the first 10 Fibonacci numbers.
+There are some few important concepts to note here though. <br>
+---Since heap memory is not deallocated when you leave a function scope, we still have access to where the fib array is stored.<br>
+--- calloc(size of a block, total blocks) is not equivalent to alloc_array(type of a block, total blocks). In calloc you provide the size of a block (in this case an int) instead of type.<br>
+
 
 
