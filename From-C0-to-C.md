@@ -1,6 +1,6 @@
-We explore some of the differences and similarity between Python and C0 by example, using a few simple functions computing prime numbers.  We start from Python code and rewrite it into C0.  The original Python source, [sieve2.py](http://www.kosbie.net/cmu/spring-11/15-110/notes/sieve2.py) is due to David Kosbie.
+Transitioning from C0 to C is an important step. Unless you are very careful and do some planning ahead, it is likely that you will run into some serious problems in the process.
 
-We begin in the middle of the Python code: what is a prime number?
+Lets take a simple example. We begin in the middle of the Python code: what is a prime number?
 
 ```python
 def isPrime(n):
