@@ -1,6 +1,6 @@
 C0 is a safe subset of C. So throughout the coding of C0 programs, we wrote contracts, we compiled with -d flag to make sure we catch any minor errors before they become huge time wasters. Transitioning from C0 to C can be a rocky ride, unless you are very careful and do some planning ahead. This tutorial will give you some pointers to keep in mind, as you make this big transition.
 
-Lets take a simple array example. Here is a C0 function we wrote to find fib(n)
+Lets take a simple array example. Here is a C0 function we wrote to compute the first n Fibonacci numbers.
 
 ```c0
 int[] fib(int n) {
@@ -21,6 +21,28 @@ fib.c:1: error: expected identifier or â(â before â[â token
 
 It tells us that there is an error in line 1. So lets look at line 1 of the program.
 ```c0
+int[] fib(int n) {
+```
+This has to do with how you return an array in C. An array in C is simply a pointer to the first element in the array. Since the array you want to return is an array of ints, we can think of the return type of the function as int*. So we change the line 1 of the program as follows.
+
+```c0
+int* fib(int n) {
+```
+
+Lets compile again to see what happens
+> gcc -c -std=c99 fib.c
+
+you will note the following errors as a result.
+fib.c: In function âfibâ:
+fib.c:3: error: expected identifier or â(â before â[â token
+fib.c:4: error: âFâ undeclared (first use in this function)
+fib.c:4: error: (Each undeclared identifier is reported only once
+fib.c:4: error: for each function it appears in.)
+
+Unfortunately, the list of errors given above does not tell us much. So lets try to understand the differences between C0 and C and begin to convert the rest of the lines.
+
+
+```c0
 int[] F = alloc_array(int, n);
 ```
 
@@ -28,7 +50,7 @@ There are some important differences between C0 and C that needs to be taken int
 First is that how arrays are declared in C0 and C. In C0, we declare the array F, and then allocate a static amount of memory (memory that is required to hold n ints). In C, we express this requirement as follows.
 
 ```c
-int F[sizeof(int)*n)];
+int F[sizeof(int)*n];
 ```
 
 Now, if you are overwhelmed by the syntax above, we can express requirements as follows.
@@ -40,13 +62,15 @@ int F[cap];
 
 Here sizeof(int) is a function that returns the size of an int (in bytes) and hence our declaration is architecture independent. That is, it should work fine if we our machine represents ints as 32-bit or 64-bit (or any length) integers.
 
-Prime numbers are integers greater or equal to 2, so just as in the Python code we first check whether it is a valid candidate and return `false` if it isn't.  The constant `false` is all in lowercase, and this matters; `False` would be flagged as an undeclared identifier.
-
-```c0
-bool isPrime(int n)
-{
-  if (n < 2) return false;
-  ...
+Now lets take a look at our program again after making the changes.
+```c
+int[] fib(int n) {
+ int F[sizeof(int)*n];
+ F[0] = 0;
+ F[1] = 1;
+ for (int i = 0; i < n; i++)
+   F[i+2] = F[i+1] + F[i];
+ return F;
 }
 ```
 
