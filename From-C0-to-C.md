@@ -27,7 +27,7 @@ It tells us that there is an error in line 1. So lets look at line 1 of the prog
 ```c0
 int[] fib(int n) {
 ```
-This has to do with how you return an array in C. An array in C is simply a pointer to the first element in the array. Since the array you want to return is an array of ints, we can think of the return type of the function as int*. So we change the line 1 of the program as follows.
+This has to do with how you return an array in C. A reference to an array in C is simply a pointer to the first element in the array. Since the array you want to return is an array of ints, we can think of the return type of the function as int*. So we change the line 1 of the program as follows.
 
 ```c0
 int* fib(int n) {
