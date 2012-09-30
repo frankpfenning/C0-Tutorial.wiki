@@ -20,7 +20,9 @@ you will note the following error as a result.
 fib.c:1: error: expected identifier or â(â before â[â token
 
 It tells us that there is an error in line 1. So lets look at line 1 of the program.<br>
+```c0
 1: int[] F = alloc_array(int, n);
+```
 
 There are some important differences between C0 and C that needs to be taken into consideration here.
 First is that how arrays are declared in C0 and C.
