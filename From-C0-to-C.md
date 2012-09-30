@@ -194,3 +194,13 @@ In the second case, we call it a "heap array" because the memory is allocated fr
  -- memory allocated for F is still available here outside of { ... }. But memory must be accessed through 
 a valid variable that contains a reference to F
 ```
+
+In general here are number of ways to declare and initialize arrays in C.
+
+```c
+ int F[n];                         //allocate a stack array of size n
+ int F[] ={1,2,3,4,5};             //allocate a stack array and implicitly initialize to list {1,2,3,4,5}
+ int* F = calloc(sizeof(int),n);   //allocate a heap array of capacity = sizeof(int)*n
+ int* F = malloc(sizeof(int)*n);   //same as calloc, but unlike calloc array is NOT initialize to 0
+
+```
