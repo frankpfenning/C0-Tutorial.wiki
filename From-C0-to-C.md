@@ -31,18 +31,14 @@ First is that how arrays are declared in C0 and C. In C0, we declare the array F
 int F[sizeof(int)*n)];
 ```
 
+Now, if you are overwhelmed by the syntax above, we can express requirements as follows.
 
-
-The first difference we have to account for is that functions are *typed*, which means we have to specify that `isPrime` takes an integer argument and returns a [[boolean|Booleans]] (either `true` or `false`)
-
-```c0
-bool isPrime(int n)
-{
-  ...
-}
+```c
+int cap = sizeof(int)*n;
+int F[cap];
 ```
 
-Rather than relying on indendation, the body of the function is enclosed in curly braces `{...}`.  You will see many of these when writing code in C0.  `...` is of course just a placeholder for code we have still to write.
+Here sizeof(int) is a function that returns the size of an int (in bytes) and hence our declaration is architecture independent. That is, it should work fine if we our machine represents ints as 32-bit or 64-bit (or any length) integers.
 
 Prime numbers are integers greater or equal to 2, so just as in the Python code we first check whether it is a valid candidate and return `false` if it isn't.  The constant `false` is all in lowercase, and this matters; `False` would be flagged as an undeclared identifier.
 
