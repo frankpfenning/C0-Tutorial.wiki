@@ -158,6 +158,6 @@ alloc_array(int, n);
 ```
 are not equivalent as the first argument to calloc is the size of a block (in this size of an int) as alloc_array requires *type* of an element as the first argument<br>
 
-<a name="declare-initialize-arrays">
+<a name="wiki-declare-initialize">
 ## Declaring and Initializing C Arrays
 </a>
