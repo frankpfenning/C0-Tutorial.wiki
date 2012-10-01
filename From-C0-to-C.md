@@ -85,7 +85,7 @@ fib.c: In function âfibâ:
 fib.c:7: warning: function returns address of local variable
 ```
 
-We are almost done, with some exception. There is a warning that indicates that a return address is a local variable. Although it is a warning, it must be taken pretty seriously. We note that F is declared locally as an array. As a result, when you leave the scope of the function fib, this variable is no longer available to any calling program. So returning a reference to a local variable is a serious error. Unfortunate thing is that, you will not notice the impact of this error, until you start accessing this return reference in your calling program. So lets write a main program to use our fib function. We have annotated the C code to show you how C code here maps to equivalent C0 code.
+We are almost done, with some exception. There is a warning that indicates that a return address is a local variable. Although it is a warning, it must be taken pretty seriously. We note that F is declared locally as an array. As a result, when you leave the scope of the function fib, this variable is no longer available to any calling program. So returning a reference to a local variable that no longer exists is a serious error. Unfortunate thing is that, you will not notice the impact of this error, until you start accessing this return reference in your calling program. So lets write a main program to use our fib function. We have annotated the C code to show you how C code here maps to equivalent C0 code.
 
 ```c
 #include <stdio.h>                 //equivalent to #use <conio>
