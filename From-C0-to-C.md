@@ -186,7 +186,7 @@ Although they do the same thing (that is, allocate an array), there are some sub
  -- memory allocated for F is no longer available here outside of { ... }
 ```
 
-In the second case, we call it a "heap array" because the memory is allocated from the heap. When you no longer need this memory, you must call free to deallocate this memory manually.
+In the second case, we call it a "heap array" because the memory is allocated from the heap. When you no longer need this memory, you must call free to deallocate this memory manually. You can read about [allocation and deallocation](#wiki-allocate-deallocate) of memory below.
 ```c
 {
  int* F = calloc(sizeof(int),n);   //allocate a heap array of capacity = sizeof(int)*n
