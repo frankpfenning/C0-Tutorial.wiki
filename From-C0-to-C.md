@@ -229,7 +229,50 @@ SYNOPSIS
        void *realloc(void *ptr, size_t size);
 
 ```
+<stdlib.h> gives you four functions, calloc, malloc, free and realloc that allows you to manage heap memory.<br>
+Lets take a look at how each function works.
+```c
+void* ptr = calloc(sizeof(int),n);
+```
+allocates a contiguous block of memory (or an array) that is enough to hold n ints. By default, all locations in the array are initialized on 0. We also note that the function returns a void*, that is, a pointer to nothing. In order to use this pointer, you must cast this pointer to whatever type you want. Then only you can start to write something into this array. For example, we can cast the block as an array of ints and then allocate new ints into this array.
+```c
+int* ptr = (int*)calloc(sizeof(int),n);
+for (int i=0; i<n; i++)
+   ptr[i] = i;           
+```
+We note that if ptr is a type void*, then it is illegal to dereference the pointer as ptr[i]=i; <br>
+
+The function malloc is equivalent to calloc, except that malloc does not initialize memory block to 0. For example,
+```c
+int* ptr = (int*)calloc(sizeof(int),n);
+and
+int* ptr = (int*)malloc(sizeof(int)*n);      
+```
+are equivalent except for the fact that calloc does initialize locations to zero.<br>
+
+The function free is a very important function. Remember the golden rule? "if you allocate, then you must deallocate". So we do so by using the function free. In the example below, we allocate a block of memory for the pointer ptr and then later in the program, call free on the ptr to free the block of memory associated with it.
+
+```c
+void* ptr = calloc(sizeof(int),n);
+.....
+free(ptr);               
+```
+
+Although this seems fine, there are many things that can go wrong in the above code. You can free only the block allocated with calloc (or malloc). However, in order to free the memory you must retain a pointer to that location. That is, if the pointer changed after allocating memory and before calling free, you might be in for a big surprise. Lets look at the following example.
+```c
+int* ptr = (int*)calloc(sizeof(int),n);
+int x = 10;
+ptr = &x;
+free(ptr);               
+```
+What is wrong with above code? Everything seems legal. We allocate a block of memory, we declare a variable, and make ptr points to the address of the variable x, then we try to free it. There are many things wrong with this code. <br>
+1. free(ptr) is trying to deallocate stack memory. This is not your job. It is compilers<br>
+2. since you make the ptr points to the address of x, you lost a reference to the block you allocated. We call this "unreachable memory". That is, we know it is there, but we have no way of getting there. if there is no way of getting there, then there is no way of freeing it. So we leave garbage that we don't have a way to clean.
 
 
  
 
+  
+
+
+ 
