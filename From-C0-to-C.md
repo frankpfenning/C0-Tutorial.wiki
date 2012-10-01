@@ -1,6 +1,6 @@
-C0 is a safe subset of C. As we coded C0 programs, we wrote [[contracts|Contracts#wiki-contracts]], we compiled with -d flag to make sure we catch any bugs before they become big headaches and huge time wasters. Transitioning from C0 to C can be a rocky ride, unless you are very careful and do some planning ahead. This tutorial will give you some pointers to keep in mind, as you make this big transition.
+C0 is a safe subset of C. As we coded C0 programs, we wrote [[contracts|Contracts#wiki-contracts]], we compiled with -d flag to make sure we catch any bugs before they become big headaches and huge time wasters. Transitioning from C0 to C can be a rocky ride, unless you are very careful and do some planning ahead. This tutorial will cover many of the basic ideas of C programming, as you make this big transition. In particular, we will cover [declaring and initializing](#wiki-declare-initialize)C arrays, memory [allocation and deallocation](#wiki-allocate-deallocate), C [strings](#wiki-strings), [generic data](#wiki-generic-data)types, and [function pointers](#wiki-function-pointers). This tutorial is not intended to be a complete guide to learning C, but it should serve as a useful guide as you make this transition to C. 
 
-Lets take a simple [[array|Arrays#wiki-arrays]] example. Here is a C0 function we wrote to compute the first n Fibonacci numbers.
+Lets start with a simple [[array|Arrays#wiki-arrays]] example. Here is a C0 function we wrote to compute the first n Fibonacci numbers.
 
 ```c0
 int[] fib(int n) {
@@ -281,10 +281,23 @@ ptr = realloc(ptr, sizeof(int)*n*2);
 ```
 The above code can resize the block, expand or shrink, as needed. There is no guarantee that it will retain the original address, but it does return a pointer to the new block. 
 
+<a name="wiki-strings">
+## Strings in C
+</a>
 
+under development
 
+<a name="wiki-function-pointers">
+## Function Pointers
+</a>
 
- 
+under development
+
+<a name="wiki-generic-data">
+## Dealing with generic data types
+</a>
+
+under development 
 
   
 
