@@ -46,7 +46,7 @@ fib.c:4: error: (Each undeclared identifier is reported only once
 fib.c:4: error: for each function it appears in.)
 ```
 
-Unfortunately, the list of errors given above do not tell us much. So lets try to understand the differences between C0 and C and begin to convert the rest of the lines. The first thing we notice is how arrays are declared in C0. Here we define an array that can hold n static ints and we call it F.
+Unfortunately, the list of errors given above do not tell us much. So lets try to understand the differences between C0 and C and begin to convert the rest of the lines. The first thing we notice is how arrays are declared in C0. Here we define an array that can hold n ints and we call it F.
 
 ```c0
 int[] F = alloc_array(int, n);
