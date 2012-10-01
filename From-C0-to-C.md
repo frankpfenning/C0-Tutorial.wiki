@@ -65,7 +65,7 @@ int cap = sizeof(int)*n;
 int F[cap];
 ```
 
-Here sizeof(int) is a function that returns the size of an int (in bytes). Note that we use sizeof(int) (instead of 4) so that our declaration is architecture independent. That is, it should work fine if we our machine represents ints as 32-bit or 64-bit (or any length) integers.
+Here sizeof(int) is a function that returns the size of an int (in bytes). Note that we use sizeof(int) (instead of 4) so that our declaration is machine independent. That is, it should work fine even if our machine represents ints as 32-bit or 64-bit (or even 128-bits) integers.
 
 Now lets take a look at our program again after making the changes.
 ```c
