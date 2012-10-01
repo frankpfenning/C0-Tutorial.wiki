@@ -267,7 +267,7 @@ free(ptr);
 ```
 What is wrong with above code? Everything seems legal. We allocate a block of memory, we declare a variable, and make ptr points to the address of the variable x, then we try to free it. There are many things wrong with this code. <br><br>
 1. free(ptr) is trying to deallocate stack memory. This is not your job. It is compilers<br>
-2. since you make the ptr points to the address of x, you lost a reference to the block you allocated. We call this "unreachable memory". That is, we know it is there, but we have no way of getting there. if there is no way of getting there, then there is no way of freeing it. So we leave garbage that we don't have a way to clean.<br><br>
+2. since you make the ptr points to the address of x, you lost a reference to the block you allocated. We call this a "memory leak". Because if there is no way of getting there, then there is no way of freeing it. So we leave garbage that we don't have a way to clean. Leaving too much garbage can have a serious affect on your program performance<br><br>
 
 So there are few important things that you need to know about free.<br><br>
 1. You can only free memory allocated with a call to malloc, calloc or realloc. <br>
