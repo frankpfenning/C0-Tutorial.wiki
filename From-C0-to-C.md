@@ -240,7 +240,11 @@ int* ptr = (int*)calloc(sizeof(int),n);
 for (int i=0; i<n; i++)
    ptr[i] = i;           
 ```
-We note that if ptr is a type void*, then it is illegal to dereference the pointer as ptr[i]=i; <br>
+We note that if ptr is a type void*, then it is illegal to write ptr[i]=i; Why is this the case? This can be explained by understanding how we compute ptr[i]. What we are looking for is the value stored at the index i of of the array. For example, if the array is an int array and if we are looking for A[3] then we need add 12 bytes (assuming ints are 4 bytes each) to obtain the address of A (from the beginning of the array). In C we express the address of the element with index 3 as A+3. Although it may seem like we are adding 3 to A(address of the first element of the array), the addition here called "pointer arithmetic" takes the type of A (int*) into consideration. Since we know the element with index 3 is 12 bytes from the beginning, we actually need to add 12 bytes to compute the address of A[3]. That is, if we assume A = 0xFF010012, then we compute the address of A[3] by adding 12 bytes to the address, 0xFF010012 + 0x0000000C = 0xFF01001E. <TO BE CONTINUED>
+
+
+
+We also note that a C array is a contiguous block of bytes. Unlike C0 arrays, C arrays have no idea, how long they are. So it is programmers responsibility to keep track of the length and pass them to functions as needed.<br>
 
 The function malloc is equivalent to calloc, except that malloc does not initialize memory block to 0. For example,
 ```c
