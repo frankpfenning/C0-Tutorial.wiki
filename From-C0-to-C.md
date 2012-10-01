@@ -265,9 +265,23 @@ int x = 10;
 ptr = &x;
 free(ptr);               
 ```
-What is wrong with above code? Everything seems legal. We allocate a block of memory, we declare a variable, and make ptr points to the address of the variable x, then we try to free it. There are many things wrong with this code. <br>
+What is wrong with above code? Everything seems legal. We allocate a block of memory, we declare a variable, and make ptr points to the address of the variable x, then we try to free it. There are many things wrong with this code. <br><br>
 1. free(ptr) is trying to deallocate stack memory. This is not your job. It is compilers<br>
-2. since you make the ptr points to the address of x, you lost a reference to the block you allocated. We call this "unreachable memory". That is, we know it is there, but we have no way of getting there. if there is no way of getting there, then there is no way of freeing it. So we leave garbage that we don't have a way to clean.
+2. since you make the ptr points to the address of x, you lost a reference to the block you allocated. We call this "unreachable memory". That is, we know it is there, but we have no way of getting there. if there is no way of getting there, then there is no way of freeing it. So we leave garbage that we don't have a way to clean.<br><br>
+
+So there are few important things that you need to know about free.<br><br>
+1. You can only free memory allocated with a call to malloc, calloc or realloc. <br>
+2. You need to know a pointer to the "beginning" of the memory block to free it. That is, you cannot free part of the memory that was allocated. You must free it all.<br><br>
+
+The only function left to discuss is the realloc. Realloc also allocates memory as calloc and malloc. But realloc can resize a block of memory that was allocated before. For example, the following code shows that a block of n ints can be doubled using realloc.
+
+```c
+void* ptr = calloc(sizeof(int),n);
+ptr = realloc(ptr, sizeof(int)*n*2);            
+```
+The above code can resize the block, expand or shrink, as needed. There is no guarantee that it will retain the original address, but it does return a pointer to the new block. 
+
+
 
 
  
