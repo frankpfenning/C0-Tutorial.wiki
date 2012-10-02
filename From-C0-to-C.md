@@ -294,7 +294,7 @@ In C0, strings are *immutable*, which means we cannot modify a string once it ha
 #include <strings.h>                   //contains strcpy and strlen functions among others
 ...
 char* ptr = (char*)malloc(strlen("guna")+1); 
-                                       //allocate memory to hold the string + one extra for '\0' null char
+                                       //allocate memory to hold the string + one extra for null char
 strcpy(ptr,"guna");                    //copy the characters of "guna" to newly allocated location
 ptr[0]='l';                            //replace 'g' with 'l' and so new string is "luna"
 ```
