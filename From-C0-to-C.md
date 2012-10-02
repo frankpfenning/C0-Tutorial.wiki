@@ -288,7 +288,16 @@ The above code can resize the block, expand or shrink, as needed. There is no gu
 </a>
 Strings, used for input and output, are sequences of [[characters]].  To mention strings in program they must be enclosed in double quotes, such as: `"Hello World!\n"`. `\n` is a newline character, written as a so-called [[escape sequence|Characters#wiki-escape-sequences]].  There is an empty string, written as `""` which consists of 0 characters. C0 also has a [[string library|Strings#wiki-strings#string-library]] that can be used to perform many string operations. <br>
 
-In C0, strings are *immutable*, which means we cannot modify a string once it has been constructed. However, C strings, also represented as a null terminated array of characters are "mutable". That is one can easily replace one character of the string with another. 
+In C0, strings are *immutable*, which means we cannot modify a string once it has been constructed. However, C strings that are represented as null terminated array of characters are "mutable". That is one can easily replace one character of a string with another. Here is an example of creating a new string, allocating memory and mutating the string.
+
+```c
+#include <strings.h>                   //contains strcpy and strlen functions among others
+...
+char* ptr = (char*)malloc(strlen("guna")+1); 
+                                       //allocate memory to hold the string + one extra for '\0' null char
+strcpy(ptr,"guna");                    //copy the characters of "guna" to newly allocated location
+ptr[0]='l';                            //replace 'g' with 'l' and so new string is "luna"
+```
 
 under development
 
