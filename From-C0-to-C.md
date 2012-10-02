@@ -326,18 +326,34 @@ are less error prone than normal pointers because you will never allocate or dea
 memory with them.  
 
 <h3>What is a Function Pointer? </h3>
-Function Pointers are pointers, i.e. variables, which point to an address of a function. The 
-running programs get a certain space in the main memory. Both, the executable compiled 
-program code and the used variables, are put inside this memory. Thus a function in the 
-program code is also an address. It is only important how the compiler and processor 
-interpret the memory the function pointer points to. A function can take many types of 
-arguments including the address of another function. This can be an extremely elegant 
-way to bind a function to a specific algorithm at runtime. For example, let us assume that 
-we plan to use a sorting algorithm in one of our functions. At the compile time, we are 
+Function Pointers are pointers, i.e. variables, which point to the address of a function. we can think of this value of a function pointer as the starting address of where the function is stored in working memory. It is only important how the compiler and processor interpret the memory the function pointer points to. A function can take many types of arguments including the address of another function. This can be an extremely elegant way to bind a function to a specific algorithm at run time. For example, let us assume that we plan to use a sorting algorithm in one of our functions. At the compile time, we are 
 not sure which sorting algorithm to use since we may not know the size of the data set n. 
 For example, if n < 100 we may use something like insertion sort, or if n is large, then 
 we may decide to use something like quicksort. C provides an interesting way to achieve 
-this by allowing the programmer to decide the algorithm at runtime
+this by allowing the programmer to decide the algorithm at run time.<br><br>
+Perhaps the best way to introduce function pointers is to introduce you to unix native function qsort. The qsort function prototype is given by
+
+```c
+void qsort(void *base, size_t nmemb, size_t size, int(*compar)(const void *, const void *)); 
+```
+We note that the qsort function takes 4 arguments.<br>
+1. void* base ---> base is the starting address of the array you are trying to sort with qsort<br>
+2. size_t nmemb ---> nmemb represents the number of elements in the array (size_t is equivalent to long)<br>
+3. size_t size ---> size refers to the size of a single element in the array (like an int)<br>
+4. int(*compar)(const void *, const void *)  ---> is perhaps the trickiest part to understand. That is, the 4th argument to qsort function is a function pointer variable. It is called compar because it is intended to be written by the user to define how to sort the array. <br><br>
+
+We give below an example of how to use qsort
+
+```c
+int compare(const void* x, const void* y){
+   int a = *((int*)x);   // return the int value pointed to by x
+   int b = *((int*)y);   // return the int value pointed to by y
+   return (b-a);         //return > 0 if b>a, 0 if b=a and < 0 is b<a
+}
+
+int A[]={5,2,1,3};
+qsort(A,4,sizeof(int),compare);  //sorts the array A and return {1,2,3,5}
+```
 
 
 under development
