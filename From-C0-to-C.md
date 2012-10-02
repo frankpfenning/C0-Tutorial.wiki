@@ -210,7 +210,8 @@ In general here are number of ways to declare and initialize arrays in C.
 ## Dynamically allocating and Deallocating Memory in C
 </a>
 
-In C0 you did not worry about the garbage collection. That is, when memory was allocated by declaring a variable or using alloc or alloc_array, we could count on C0 compiler to clean up the mess when we are done with the memory. In fact, C0 returns heap memory when you call alloc or alloc_array and C0 can keep track of your memory allocations and clean them up. But C is quite different. C expect you to clean up your mess. The golden rule in C is "If you allocate it, you must deallocate it". Lets take a look at some of the functions that can be helpful in allocating and deallocating memory in C.<br>
+In C0 you did not worry about the garbage collection. That is, when memory was allocated by declaring a variable or using alloc or alloc_array, we could count on C0 compiler to clean up the mess when we are done with the memory. In fact, C0 returns heap memory when you call alloc or alloc_array and C0 can keep track of your memory allocations and clean them up as needed. But C is quite different. C expect you to clean up your mess. The golden rule in C is "If you allocate it, you must deallocate it". 
+Lets take a look at some of the functions that can be helpful in allocating and deallocating memory in C.<br>
 If you type the command "man malloc" in a unix shell, you are likely to see an output similar to the following.
 
 ```man
@@ -244,7 +245,7 @@ We note that if ptr is a type void\*, then it is illegal to write ptr[i]=i since
 
 We also note that a C array is a contiguous block of bytes. Unlike C0 arrays, C arrays have no idea, how long they are. So it is programmers responsibility to keep track of the length and pass them to functions as needed.<br>
 
-The function malloc is equivalent to calloc, except that malloc does not initialize memory block to 0. For example,
+The function malloc is equivalent to calloc, except that malloc does not initialize memory block to 0. If you are really curious, the glibc malloc uses it own data structure to keep track of allocated memory. When it runs out it asks the kernel for more. In some machines malloc asks for 1MB at a time. Here is an example of malloc use. In fact, both calloc and realloc are specialized versions of malloc and free.
 ```c
 int* ptr = (int*)calloc(sizeof(int),n);
 and
