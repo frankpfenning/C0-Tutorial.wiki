@@ -286,7 +286,7 @@ The above code can resize the block, expand or shrink, as needed. There is no gu
 <a name="wiki-strings">
 ## Strings in C
 </a>
-Strings, used for input and output, are sequences of [[characters]].  To mention strings in program they must be enclosed in double quotes, such as: `"Hello World!\n"`. `\n` is a newline character, written as a so-called [[escape sequence|Characters#wiki-escape-sequences]].  There is an empty string, written as `""` which consists of 0 characters. C0 also has a [[string library|Strings#wiki-strings#string-library]] that can be used to perform many string operations. <br>
+In C0 and C Strings, used for input and output, are sequences of [[characters]].  To mention strings in program they must be enclosed in double quotes, such as: `"Hello World!\n"`. `\n` is a newline character, written as a so-called [[escape sequence|Characters#wiki-escape-sequences]].  There is an empty string, written as `""` which consists of 0 characters. C0 also has a [[string library|Strings#wiki-strings#string-library]] that can be used to perform many string operations. <br>
 
 In C0, strings are *immutable*, which means we cannot modify a string once it has been constructed. However, C strings that are represented as null terminated array of characters are "mutable". That is one can easily replace one character of a string with another. Here is an example of creating a new string, allocating memory and mutating the string.
 
@@ -299,11 +299,46 @@ strcpy(ptr,"guna");                    //copy the characters of "guna" to newly 
 ptr[0]='l';                            //replace 'g' with 'l' and so new string is "luna"
 ```
 
-under development
+You may have few questions about the code we presented above. <br>
+1. we allocated 1 extra character for the string ending null character, but did not explicitly write that into the string -- Actually we did that when we called strcpy function that automatically places null character at the end. <br>
+2. However, if you did not use the strcpy function and manually copied characters in string, the you must explicitly add the null character as shown below. Failure to do so may result in serious errors.
+```c
+char* ptr = (char*)malloc(strlen("guna")+1); 
+ptr[0]='g';
+ptr[1]='u';
+ptr[0]='n';
+ptr[0]='a';
+ptr[0]='\0';
+```
+We suggest that you familiarize yourself with <strings.h> header file that contains many of the string library functions provided to you. You can typically find 
+
+---under development
 
 <a name="wiki-function-pointers">
 ## Function Pointers
 </a>
+Function Pointers provide an extremely interesting, efficient and elegant programming 
+technique. You can use them to replace switch/if-statements, and to realize late-binding. 
+Late binding refers to deciding the proper function during runtime instead of compile 
+time. Unfortunately function pointers have complicated syntax and therefore are not 
+widely used. If at all, they are addressed quite briefly and superficially in textbooks. They 
+are less error prone than normal pointers because you will never allocate or deallocate 
+memory with them.  
+
+<h3>What is a Function Pointer? </h3>
+Function Pointers are pointers, i.e. variables, which point to an address of a function. The 
+running programs get a certain space in the main memory. Both, the executable compiled 
+program code and the used variables, are put inside this memory. Thus a function in the 
+program code is also an address. It is only important how the compiler and processor 
+interpret the memory the function pointer points to. A function can take many types of 
+arguments including the address of another function. This can be an extremely elegant 
+way to bind a function to a specific algorithm at runtime. For example, let us assume that 
+we plan to use a sorting algorithm in one of our functions. At the compile time, we are 
+not sure which sorting algorithm to use since we may not know the size of the data set n. 
+For example, if n < 100 we may use something like insertion sort, or if n is large, then 
+we may decide to use something like quicksort. C provides an interesting way to achieve 
+this by allowing the programmer to decide the algorithm at runtime
+
 
 under development
 
@@ -322,4 +357,3 @@ under development
 <a name="wiki-void-star">
 ## Working with void*'s
 </a>
-[under development] Why is this the case? This can be explained by understanding how we compute ptr[i]. What we are looking for is the value stored at the index i of of the array. For example, if the array is an int array and if we are looking for A[3] then we need add 12 bytes (assuming ints are 4 bytes each) to obtain the address of A (from the beginning of the array). In C we express the address of the element with index 3 as A+3. Although it may seem like we are adding 3 to A(address of the first element of the array), the addition here called "pointer arithmetic" takes the type of A (int*) into consideration. Since we know the element with index 3 is 12 bytes from the beginning, we actually need to add 12 bytes to compute the address of A[3]. That is, if we assume A = 0xFF010012, then we compute the address of A[3] by adding 12 bytes to the address, 0xFF010012 + 0x0000000C = 0xFF01001E. <TO BE CONTINUED>
