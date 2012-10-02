@@ -286,6 +286,9 @@ The above code can resize the block, expand or shrink, as needed. There is no gu
 <a name="wiki-strings">
 ## Strings in C
 </a>
+Strings, used for input and output, are sequences of [[characters]].  To mention strings in program they must be enclosed in double quotes, such as: `"Hello World!\n"`. `\n` is a newline character, written as a so-called [[escape sequence|Characters#wiki-escape-sequences]].  There is an empty string, written as `""` which consists of 0 characters. C0 also has a [[string library|Contracts#wiki-strings#string-library]] that can be used to perform many string operations. <br>
+
+In C0, strings are *immutable*, which means we cannot modify a string once it has been constructed. However, C strings, also represented as a null terminated array of characters are "mutable". That is one can easily replace one character of the string with another. 
 
 under development
 
