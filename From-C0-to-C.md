@@ -309,7 +309,7 @@ ptr[0]='g';
 ptr[1]='u';
 ptr[0]='n';
 ptr[0]='a';
-ptr[0]='\0';
+ptr[0]='\\0';
 ```
 We suggest that you familiarize yourself with <strings.h> header file that contains many of the string library functions provided to you. You can typically find 
 
