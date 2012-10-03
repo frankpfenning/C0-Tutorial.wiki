@@ -421,7 +421,7 @@ free(ptr);           //attempting to free unallocated memory
 <h4>Free of stack space</h4>
 ```c
 int x = 10;          //memory for x is allocated from stack
-int* ptr = x;        //ptr is an alias for the address of x
+int* ptr = &x;        //ptr is an alias for the address of x
 free(ptr);           //attempting to free stack memory              
 ```
 
