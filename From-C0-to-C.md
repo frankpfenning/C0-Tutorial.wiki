@@ -411,6 +411,62 @@ free(ptr);                        // memory is freed
 .....  
 free(ptr1);    //since ptr1 is also points to the same location, this is double freeing of memory -error                  
 ```
+
+<h4>Free of unallocated or potentially storage</h4>
+```c
+int* ptr;            //a variable of type int* declared
+free(ptr);           //attempting to free unallocated memory               
+```
+
+<h4>Free of stack space</h4>
+```c
+int x = 10;          //memory for x is allocated from stack
+int* ptr = x;        //ptr is an alias for the address of x
+free(ptr);           //attempting to free stack memory              
+```
+
+<h4>Return a pointer to a local variable</h4>
+```c
+int* foo(){
+   int x;
+   return &x;   // returns the address of x
+}
+int* ptr = foo(); 
+*ptr = 10;        //local variable x no longer exists outside of foo()            
+```
+
+<h4>Dereference of wrong type</h4>
+```c
+char* ptr = malloc(2);
+int* ptr1 = (int*)ptr;
+*ptr1 = 10;                    
+```
+
+<h4>Assignment of incompatible types</h4>
+```c
+char ch ='a';
+int x = ch;    //legal, but be careful            
+```
+<h4>Program logic confuses pointer and reference types</h4>
+```c
+int x;        // x is a reference type
+int* ptr;     // ptr is pointer type
+ptr = x;      // legal but very dangerous      
+```
+<h4>incorrect use of pointer arithmetic</h4>
+```c
+int A[]={1,2,3};
+*A = 1;        //is equivalent to A[0]=1
+*(A+1) = 2;    //is equivalent to A[1]=2
+*(A+2) = 3;    //is equivalent to A[2]=3
+/* A+i is the address of A[i]. This is obtained by adding i*sizeof(int) to the address of A
+```
+
+<h4>Array index out of bounds</h4>
+```c
+int A[]={1,2,3};
+A[3] = 4;        //legal, but just violated the array boundaries. consequences are undefined
+```
 under development  
 
 <a name="wiki-void-star">
