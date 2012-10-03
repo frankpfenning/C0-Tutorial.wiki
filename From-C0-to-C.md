@@ -375,7 +375,7 @@ under development
 ## Common Errors when programming in C
 </a>
 There are many things that can go wrong in your C program unless you are aware of some of the most common things to look for. The following is a list of thing you can check when your program display some weird behavior or altogether crash.<br>
-1. Dereference of an invalid or uninitialized pointer
+<h4>Dereference of an invalid or uninitialized pointer</h4>
 ```c
 int* ptr;          //ptr declared but not initialized
 *ptr = 10;         //cause the program to seg fault as no memory is allocated for pointer.
@@ -385,7 +385,7 @@ int* ptr = A;      //ptr now points to the address of A[0]
 *(ptr+3) = 4;      //trying to access ptr[3] that does not exists
 ```
 
-2. Insufficient or no memory allocated for the operation
+<h4>Insufficient or no memory allocated for the operation</h4>
 ```c
 int* ptr;          //a variable of type int* declared
 *ptr = 10;         //since no memory allocated for ptr, this could cause a segmentation fault
