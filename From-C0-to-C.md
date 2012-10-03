@@ -395,6 +395,22 @@ int* ptr2 = (int*)ptr;   //ptr and ptr2 points to the same location
 *ptr2 = 10;              //insufficient memory to dereference ptr2 (need 4 bytes)
 ```
 
+<h4>Storage used after free</h4>
+```c
+int* ptr = malloc(sizeof(int));   //a variable of type int* declared and initialized
+....
+free(ptr);                       // memory is freed
+*ptr = 10;                       //ptr can no longer be dereferenced as no memory is associated with ptr
+```
+
+<h4>Allocation freed repeatedly</h4>
+```c
+int* ptr = malloc(sizeof(int));   //a variable of type int* declared and initialized
+int* ptr1 = ptr;                  //ptr1 is an alias of ptr
+free(ptr);                        // memory is freed
+.....  
+free(ptr1);    //since ptr1 is also points to the same location, this is double freeing of memory -error                  
+```
 under development  
 
 <a name="wiki-void-star">
