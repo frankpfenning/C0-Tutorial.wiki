@@ -376,22 +376,33 @@ under development
 </a>
 Input and Output 
 Input/output(I/O) is fundamental to any programming language. Most programming 
-languages provide built-in I/O routines or provide libraries that can be used to do I/O 
-operations. In C, I/O operations can be performed by using stdio.h. You are encouraged 
-to type at the Unix prompt: 
->man stdio.h  
-To read about this standard buffered input/output routines.  
-(if you see :  press space bar to go to next page. Type Q to quit man pages) 
-Files are treated as streams of data that can come from terminal or from an external 
-storage device such as tape or disk. Files can be treated as ASCII or can be treated as 
-binary files. All bytes in an ASCII file are expected to be represented using a character in 
-ASCII table and it is possible to edit those files. For example any .txt file is an ASCII file. C 
-compiler provides three standard IO references. 
+languages provide libraries that can be used to do I/O operations. In C, I/O operations can be performed by using stdio.h. You are encouraged to type man stdio.h at the Unix prompt <br>
+
+```command
+> man stdio.h 
+``` 
+To read about this standard buffered input/output routines.<br> 
+
+In C, files are treated as streams of data that can come from terminal or from an external 
+storage device such as a tape or a disk. Files can be read as ASCII files or can be treated as 
+binary files. An ASCII file is an array of bytes where each byte is represented using a character in the 
+<a href="http://www.asciitable.com/>ASCII table </a>. C compiler provides three standard IO references.<br>
+
+```terminology 
 STDIN – refers to Standard input device (typically a keyboard) 
 STDOUT – defines standard output device (typically a terminal) 
 STDERR – defines a device where the errors are recorded. 
-There are two stdio.h functions that can be used for this processing data. fprintf is used 
-for formatted output while fscanf is used for formatted input.
+```
+There are four functions (from stdio.h) that can be used for I/O 
+```c
+ #include <stdio.h>
+ int scanf(const char *format, ...);
+ int fscanf(FILE *stream, const char *format, ...);
+
+ int printf(const char *format, ...);
+ int fprintf(FILE *stream, const char *format, ...);
+```
+fprintf is used for formatted output while fscanf is used for formatted input. Here are some examples of use.
 under development 
 
 
