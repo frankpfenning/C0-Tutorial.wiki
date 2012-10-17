@@ -376,11 +376,8 @@ under development
 </a>
 Input and Output 
 Input/output(I/O) is fundamental to any programming language. Most programming 
-languages provide libraries that can be used to do I/O operations. In C, I/O operations can be performed by using stdio.h. You are encouraged to type man stdio.h at the Unix prompt <br>
+languages provide libraries that can be used to do I/O operations. In C, I/O operations can be performed by using stdio.h. You are encouraged to type **man stdio.h** at the Unix prompt 
 
-```c
-man stdio.h 
-``` 
 To read about this standard buffered input/output routines.<br> 
 
 In C, files are treated as streams of data that can come from terminal or from an external 
@@ -388,12 +385,12 @@ storage device such as a tape or a disk. Files can be read as ASCII files or can
 binary files. An ASCII file is an array of bytes where each byte is represented using a character in the 
 ASCII table. C compiler provides three standard IO references.<br>
 
-```terminology 
-STDIN – refers to Standard input device (typically a keyboard) 
-STDOUT – defines standard output device (typically a terminal) 
-STDERR – defines a device where the errors are recorded. 
-```
+STDIN – refers to Standard input device (typically a keyboard) <br>
+STDOUT – defines standard output device (typically a terminal) <br>
+STDERR – defines a device where the errors are recorded. <br>
+
 There are four functions (from stdio.h) that can be used for I/O 
+
 ```c
  #include <stdio.h>
  int scanf(const char *format, ...);
@@ -403,7 +400,8 @@ There are four functions (from stdio.h) that can be used for I/O
  int fprintf(FILE *stream, const char *format, ...);
 ```
 fprintf is used for formatted output while fscanf is used for formatted input. Here are some examples of use.
-under development 
+
+...........under development 
 
 
 <a name="wiki-contracts-C">
