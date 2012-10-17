@@ -3,19 +3,25 @@ C0 is a safe subset of C. As we coded C0 programs, we wrote [[contracts|Contract
 Lets start with a simple C0 [[array|Arrays#wiki-arrays]] example. Here is a C0 function we wrote to compute the first n Fibonacci numbers.
 
 ```c0
-int[] fib(int n) {
+int[] fib(int n) 
+//@requires 2 <= n;
+//@ensures length(\result) == n;
+{
  int[] F = alloc_array(int, n);
  F[0] = 0;
  F[1] = 1;
- for (int i = 0; i < n; i++)
+ for (int i = 0; i < n-2; i++)
    F[i+2] = F[i+1] + F[i];
  return F;
 }
 ```
 
+Our standard code to compile C programs is
+> gcc -Wall -Wextra -std=c99 -pedantic -Werror <files...> 
 Suppose you name the file that contains this function as fib.c and compile with c-compiler gcc as follows. 
+
 ```command
-[guna@unix2] gcc -c -std=c99 fib.c
+[guna@unix2] gcc -Wall -Wextra -std=c99 -pedantic -Werror fib.c
 ```
 you will note the following error as a result.
 
