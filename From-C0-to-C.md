@@ -374,7 +374,24 @@ under development
 <a name="wiki-file-io">
 ## File IO in C
 </a>
-
+Input and Output 
+Input/output(I/O) is fundamental to any programming language. Most programming 
+languages provide built-in I/O routines or provide libraries that can be used to do I/O 
+operations. In C, I/O operations can be performed by using stdio.h. You are encouraged 
+to type at the Unix prompt: 
+>man stdio.h  
+To read about this standard buffered input/output routines.  
+(if you see :  press space bar to go to next page. Type Q to quit man pages) 
+Files are treated as streams of data that can come from terminal or from an external 
+storage device such as tape or disk. Files can be treated as ASCII or can be treated as 
+binary files. All bytes in an ASCII file are expected to be represented using a character in 
+ASCII table and it is possible to edit those files. For example any .txt file is an ASCII file. C 
+compiler provides three standard IO references. 
+STDIN – refers to Standard input device (typically a keyboard) 
+STDOUT – defines standard output device (typically a terminal) 
+STDERR – defines a device where the errors are recorded. 
+There are two stdio.h functions that can be used for this processing data. fprintf is used 
+for formatted output while fscanf is used for formatted input.
 under development 
 
 
