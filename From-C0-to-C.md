@@ -378,7 +378,7 @@ Input and Output
 Input/output(I/O) is fundamental to any programming language. Most programming 
 languages provide libraries that can be used to do I/O operations. In C, I/O operations can be performed by using stdio.h. You are encouraged to type man stdio.h at the Unix prompt <br>
 
-```command
+```c
 man stdio.h 
 ``` 
 To read about this standard buffered input/output routines.<br> 
