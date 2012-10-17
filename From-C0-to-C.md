@@ -386,7 +386,7 @@ To read about this standard buffered input/output routines.<br>
 In C, files are treated as streams of data that can come from terminal or from an external 
 storage device such as a tape or a disk. Files can be read as ASCII files or can be treated as 
 binary files. An ASCII file is an array of bytes where each byte is represented using a character in the 
-<a href="http://www.asciitable.com/>ASCII table </a>. C compiler provides three standard IO references.<br>
+ASCII table. C compiler provides three standard IO references.<br>
 
 ```terminology 
 STDIN – refers to Standard input device (typically a keyboard) 
