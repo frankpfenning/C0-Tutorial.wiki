@@ -16,7 +16,8 @@ int[] fib(int n)
 }
 ```
 
-Our standard code to compile C programs is
+We compile a C program with gcc compiler (or gnu c compiler) and always use the following sequence
+of commands to compile C programs.
 ```c
 > gcc -Wall -Wextra -std=c99 -pedantic -Werror <files...> 
 ```
@@ -409,7 +410,8 @@ fprintf is used for formatted output while fscanf is used for formatted input. H
 <a name="wiki-contracts-C">
 ## Contracts using assert and macros
 </a>
-
+C0 is a safe subset of C that is designed to allow developing safe programs with checks and balances. It allows us to use contracts such as //@requires, //@ensures and //@loop_invariant to test our code. However, C does not have the contract features or ways to test them using -d flag. But we'd like to continue the 
+good habit of developing "safe" C programs whenever possible.
 under development   
 
 <a name="wiki-common-errors">
