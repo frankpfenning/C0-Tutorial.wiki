@@ -402,7 +402,18 @@ There are four functions (from stdio.h) that can be used for I/O
  int printf(const char *format, ...);
  int fprintf(FILE *stream, const char *format, ...);
 ```
-fprintf is used for formatted output while fscanf is used for formatted input. Here are some examples of use.
+**fprintf** is used for formatted output while **fscanf** is used for formatted input. Both functions take variable number of arguments. <br>
+-- FILE* stream:  stream is a pointer to a FILE type. File must be opened before calling this or use STDIN or STDOUT<br>
+-- char *format : format is a pointer to a character or a C string. It contains the formatted string for input and output. <br>
+-- The third argument denoted by ... is a variable length argument in C. This means that any number of variables can be included there<br>
+Here are some examples to illustrate the use of IO functions.
+
+```c
+int n;
+fscanf(STDIN,"%d", &n); // read a value into the variable n, equivalent to  scanf("%d", &n);
+```
+In the above example, an integer is read from STDIN and assign to variable n. One important thing to note is that the third argument in the function call is &n, indicating the address of the variable n.
+
 
 ...........under development 
 
