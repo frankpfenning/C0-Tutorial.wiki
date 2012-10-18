@@ -410,8 +410,50 @@ fprintf is used for formatted output while fscanf is used for formatted input. H
 <a name="wiki-contracts-C">
 ## Contracts using assert and macros
 </a>
-C0 is a safe subset of C that is designed to allow developing safe programs with checks and balances. It allows us to use contracts such as //@requires, //@ensures and //@loop_invariant to test our code. However, C does not have the contract features or ways to test them using -d flag. But we'd like to continue the 
-good habit of developing "safe" C programs whenever possible.
+C0 is a safe subset of C that is designed to help develop safe programs with checks and balances. It allows us to use contracts such as //@requires, //@ensures and //@loop_invariant to test our code. However, C does not have these contract features or ways to test them using -d flag. But we'd like to continue the 
+good habit of developing "safe" C programs whenever possible, especially at the debugging stage. When writing C programs we follow a similar style, but using C macros.<br>
+A macro is a fragment of a C code that is given a special name. Whenever this special name is used, it  replaces the name with the code fragment. Here is an example of a C macro.
+
+```c
+#define BUFFER_SIZE 1024
+for (int i=0; i<BUFFER_SIZE; i++) {....}
+```
+Important thing to note here is that the above macro (we call it an object like macro) starts with a # indicating it should be pre-processed (like #include <stdio.h>). In this case, C pre-processor will replace ALL occurrences of BUFFER_SIZE in the code with the value 1024. This makes the code more "readable" and "manageable". However, it does not carry the overhead of declaring a specific variable and initialization.
+Now that we have "some" understanding of basic macros, we can define #ASSERT, #REQUIRES and #ENSURES macros as follows. <br>
+
+```c
+#ifdef DEBUG
+ #define ASSERT(COND) assert(COND)
+ #define REQUIRES(COND) assert(COND)
+ #define ENSURES(COND) assert(COND)
+#else
+ #define ASSERT(COND) ((void)0)
+ #define REQUIRES(COND) ((void)0)
+ #define ENSURES(COND) ((void)0)
+#endif
+```
+It is a good idea to include this code with all your C programs. Using #ifdef statements, debugging can be enabled during code testing. A good way to include this code with any C project is to create a header file (or .h file) called contracts.h and include the above lines there. The header file contracts.h will be included with your C programming projects in this course. <br>
+Lets take a look at how we might use this code in an assignment. Suppose we write a function string_reverse that takes a valid string and returns a string that is reversed its characters. We note that in C a string is an array of characters (ending with null) and it is treated a pointer to a char, char*. Here is the code.
+```c
+char* string_reverse(char* str, int length) {
+  REQUIRES(length>0);
+  REQUIRES(str!=NULL && strlen(str)==length);  //strlen is a function in <string.h>
+  for (int i=0;i<length;i++){  //swap the array to reverse it
+     ASSERT(0<= i && i < length);  // just for fun.
+     char first = str[i];          //just to check if swap works        
+     char last = str[length-i-1];  //just to check if swap works       
+
+     char ch = str[i];
+     str[i] = str[length-i-1];
+     str[length-i-1]=ch;
+     ASSERT(str[i]==last && str[length-i-1]==first); //checks if properly swapped
+  }
+  ENSURES(str!=NULL && strlen(str)==length);
+  return str;
+}
+```
+There are few things to note here. The REQUIRES and ENSURES are just macro replacements that are included within the function body {...}. We do not have a way to check loop_invariants in C, but still ASSERTS can be included within the loop to check expected conditions.
+
 under development   
 
 <a name="wiki-common-errors">
