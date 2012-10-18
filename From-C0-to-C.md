@@ -17,7 +17,9 @@ int[] fib(int n)
 ```
 
 Our standard code to compile C programs is
+```c
 > gcc -Wall -Wextra -std=c99 -pedantic -Werror <files...> 
+```
 Suppose you name the file that contains this function as fib.c and compile with c-compiler gcc as follows. 
 
 ```command
