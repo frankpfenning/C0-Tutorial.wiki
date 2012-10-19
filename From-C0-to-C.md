@@ -379,14 +379,12 @@ under development
 </a>
 Input and Output 
 Input/output(I/O) is fundamental to any programming language. Most programming 
-languages provide libraries that can be used to do I/O operations. In C, I/O operations can be performed by using stdio.h. You are encouraged to type **man stdio.h** at the Unix prompt 
+languages provide libraries that can be used to do I/O operations. In C, I/O operations can be performed by using stdio.h. You are encouraged to type **man stdio.h** at the Unix prompt to read about the standard buffered input/output routines.<br> 
 
-To read about this standard buffered input/output routines.<br> 
-
-In C, files are treated as streams of data that can come from terminal or from an external 
+In C, files are treated as streams of data that can come from terminal, hardrive or from an external 
 storage device such as a tape or a disk. Files can be read as ASCII files or can be treated as 
 binary files. An ASCII file is an array of bytes where each byte is represented using a character in the 
-ASCII table. C compiler provides three standard IO references.<br>
+ASCII table. A binary file is a sequence of bytes and some examples of binary files are sound and image files. To process standard input and output you can use the following references.<br>
 
 STDIN – refers to Standard input device (typically a keyboard) <br>
 STDOUT – defines standard output device (typically a terminal) <br>
@@ -414,6 +412,13 @@ fscanf(STDIN,"%d", &n); // read a value into the variable n, equivalent to  scan
 ```
 In the above example, an integer is read from STDIN and assign to variable n. One important thing to note is that the third argument in the function call is &n, indicating the address of the variable n.
 
+```c
+int n=10;
+fprintf(STDOUT,"%d", n); // print a value to standard output, equivalent to  printf("%d", n);
+```
+unlike in fscanf we do not provide an address to read the data into. In fprintf only the reference to variable is needed to print the values.
+
+### opening, processing and closing files
 
 ...........under development 
 
