@@ -422,7 +422,7 @@ unlike in fscanf we do not provide an address to read the data into. In fprintf 
 A file is a data stream. The first part of reading from a file is to open a pointer to that file. For example; 
 ```c
 FILE* fp; // defines a pointer to any file (input/output/text/binary) 
-````
+```
 To open a file for reading we simply use the fopen function defined in stdio.  
 ```c
 fp = fopen(filename, “r”);
