@@ -615,6 +615,108 @@ int[] apply_mask(pixel A[], int length, int width, int height, int mask[],
 We note few differences here. Unlike in C0 arrays are not bounded in C. So we will have to pass the length of the array as an argument to the function to make sure we do not violate the array bounds. As a result you will notice, two additional length arguments to the function. There are few other changes, such as alloc_array was replaced by calloc, //@requires was replaced by our macro REQUIRES, loop invariant statements were left as C comments and ensures was also left as a comment.
 
 
+### Example 2: dict.c0 from hw3. Here is some C0 code.
+```c0
+/* Implementation of dictionaries as association lists */
+
+/* Association lists */
+struct alist_node {
+  string name;
+  queue def;
+  struct alist_node* next;
+};
+typedef struct alist_node alist;
+
+/* Dictionaries */
+struct dict_header {
+  alist* assoclist;
+};
+
+alist* alist_find(alist* p, string name)
+//@ensures \result == NULL || string_equal(\result->name, name);
+{
+  while (p != NULL) {
+    if (string_equal(p->name, name))
+      return p;
+    p = p->next;
+  }
+  return NULL;
+}
+```
+
+here is the equivalent C code.
+```c
+/* Implementation of dictionaries as association lists */
+
+/* Association lists */
+struct alist_node {
+  char* name;  <-- note the change from c0 to c
+  queue def;   <-- assume that queue is defined elsewhere*/
+  struct alist_node* next;
+};
+typedef struct alist_node alist;
+
+/* Dictionaries */
+struct dict_header {
+  alist* assoclist;
+};
+
+alist* alist_find(alist* p, char* name)
+{
+  while (p != NULL) {
+    if (!strcmp(p->name, name)) <-- must include <string.h>
+      return p;
+    p = p->next;
+  }
+  return NULL;
+}
+```
+
+There are few things to note here. One is that string in C0 was changed to char* in C. Here is something to be very careful about. Note the function dict_insert as given below. 
+
+```c0
+void dict_insert(dictionary D, string name, queue def)
+//@requires is_dict(D);
+//@ensures is_dict(D);
+//@ensures dict_lookup(D, name) == def;
+{
+  alist* p = D->assoclist;
+  alist* q = alist_find(p, name); /* NULL if undefined */
+  //@assert q == NULL || string_equal(q->name, name);
+  if (q == NULL) {
+    /* insert at beginning of association list */
+    q = alloc(struct alist_node);
+    q->name = name;
+    q->def = def;
+    q->next = p;
+    D->assoclist = q;
+  } else {
+    /* update existing definition */
+    q->def = def;
+  }
+  return;
+}
+```
+
+The code that allocates the struct alist_node memory must be changed (in addition to few minor changes) as follows in C. In particular, note the sizeof operator to find the right amount of memory to allocate for struct alist_node.
+
+```c
+ if (q == NULL) {
+    /* insert at beginning of association list */
+    q = malloc(sizeof(struct alist_node));
+    q->name = name; <-- name is passed as a char* 
+    q->def = def;
+    q->next = p;
+    D->assoclist = q;
+  } else {
+    /* update existing definition */
+    q->def = def;
+  }
+```
+
+ 
+
+
 <a name="wiki-common-errors">
 ## Common Errors when programming in C
 </a>
