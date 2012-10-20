@@ -193,8 +193,11 @@ void foo4(const int* const ptr) {*ptr=10;}
 
 All 4 functions seem to do the same thing, except that we pass the argument ptr in 3 different ways.<br>
 **In foo1**, argument ptr is passed and any changes to *ptr within the loop body affects the value of the *ptr in the calling function. <br>
+
 **In foo2,** argument ptr is passed, but as a const int*. This means that *ptr cannot be changed inside the function body. Therefore *ptr=10 is an illegal statement that will be flagged by the compiler. However, one can access the value *ptr for other purposes. For example, it is legal to say int x = *ptr + 1; inside the function body. This is an important thing to remember. That is, you can pass a pointer ptr to a function without having to worry about *ptr being changed by the function. This allows us to efficiently pass an address of a variable (or large struct) to a function while keeping the content secure.<br>
+
 **In foo3,** argument ptr is passed as a int* const. This means that ptr cannot be changed, but *ptr can be changed. So in this case, int x=10; ptr = &x is illega; while *ptr=x; is legal. <br>
+
 **foo4 **is a combination of foo2 and foo3 actions. That is both ptr and *ptr are constants and cannot be changed by the function meaning both ptr = &x; *ptr=x; are illegal.
 
 
