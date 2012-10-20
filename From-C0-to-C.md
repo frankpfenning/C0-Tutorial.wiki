@@ -1,4 +1,4 @@
-C0 is a safe subset of C. As we coded C0 programs, we wrote [[contracts|Contracts#wiki-contracts]], we compiled with -d flag to make sure we catch any bugs before they become big headaches and huge time wasters. Transitioning from C0 to C can be a rocky road, unless you are very careful and do some planning ahead. This tutorial will cover some of the basic ideas of C programming, as you make this big transition. In particular, we will cover [C pointers](#c-pointers), [declaring and initializing C arrays](#wiki-declare-initialize), [memory allocation and deallocation](#wiki-allocate-deallocate), ["contracts" in C](#wiki-c-contracts), [C strings](#wiki-strings), [representing generic data in C](#wiki-generic-data),[function pointers](#wiki-function-pointers), [file I/O](#wiki-file-io) and most [common errors](#wiki-common-errors) in C. This tutorial is not intended to be a complete guide to learning C, but we hope it will serve as a helpful guide as you make this transition to C. 
+C0 is a safe subset of C. As we coded C0 programs, we wrote [[contracts|Contracts#wiki-contracts]], we compiled with -d flag to make sure we catch any bugs before they become big headaches and huge time wasters. Transitioning from C0 to C can be a rocky road, unless you are very careful and do some planning ahead. This tutorial will cover some of the basic ideas of C programming, as you make this big transition. In particular, we will cover [C pointers](#c-pointers), [declaring and initializing C arrays](#wiki-declare-initialize), [memory allocation and deallocation](#wiki-allocate-deallocate), ["contracts" in C](#wiki-c-contracts), [C strings](#wiki-strings), [representing generic data in C](#wiki-generic-data),[function pointers](#wiki-function-pointers), [file I/O](#wiki-file-io),[converting some C0 code](#wiki-convert-c0)  and most [common errors](#wiki-common-errors) in C. This tutorial is not intended to be a complete guide to learning C, but we hope it will serve as a helpful guide as you make this transition to C. 
 
 Lets start with a simple C0 [[array|Arrays#wiki-arrays]] example. Here is a C0 function we wrote to compute the first n Fibonacci numbers.
 
@@ -539,6 +539,80 @@ char* string_reverse(char* str, int length) {
 There are few things to note here. The REQUIRES and ENSURES are just macro replacements that are included within the function body {...}. We do not have a way to check loop_invariants in C, but still ASSERTS can be included within the loop to check expected conditions.
 
 under development   
+
+<a name="wiki-convert-c0">
+## converting some C0 code
+</a>
+In this section, we will consider converting some code we wrote in C0 into C. In the process we will discuss all the things that are similar, that are different and where you have to be careful.
+### Example 1: mask function from hw1. Here is the C0 version.
+
+```c0
+int[] apply_mask(pixel[] A, int width, int height, int[] mask, 
+                 int maskwidth)
+//@requires valid_dimensions(width, height);
+//@requires \length(A) == width*height;
+//@requires valid_dimensions(maskwidth, maskwidth);
+//@requires maskwidth % 2 == 1;  /* must be of odd size */
+//@requires \length(mask) == maskwidth * maskwidth;
+//@ensures \length(\result) == width*height;
+{
+  int[] B = alloc_array(int, width*height);
+  int mdiff = maskwidth/2;	/* rounded down */
+  for (int row = 0; row < height; row++)
+    //@loop_invariant 0 <= row && row <= height;
+    for (int col = 0; col < width; col++)
+      //@loop_invariant 0 <= col && col <= width;
+      { int sum = 0;
+	for (int x = -mdiff; x <= mdiff; x++)
+	  //@loop_invariant -mdiff <= x && x <= mdiff+1;
+	  for (int y = -mdiff; y <= mdiff; y++)
+	    //@loop_invariant -mdiff <= y && y <= mdiff+1;
+	    if (is_valid_pixel(row+y, col+x, width, height)) {
+	      int p = A[get_index(row+y, col+x, width, height)];
+	      int gray = (get_red(p) + get_green(p) + get_blue(p))/3;
+	      sum += mask[get_index(mdiff+y, mdiff+x, maskwidth, maskwidth)] * gray;
+	    }
+	B[get_index(row, col, width, height)] = sum;
+      }
+  return B;
+}
+```
+
+Here is the equivalent C version.
+```c
+int[] apply_mask(pixel A[], int length, int width, int height, int mask[], 
+                 int mask_length, int maskwidth)
+  REQUIRES(valid_dimensions(width, height));
+  REQUIRES(length == width*height);
+  REQUIRES(valid_dimensions(maskwidth, maskwidth));
+  REQUIRES(maskwidth % 2 == 1;)  /* must be of odd size */
+  REQUIRES(mask_length == maskwidth * maskwidth);
+
+{
+  int* B = calloc(sizeof(int), width*height);
+  int mdiff = maskwidth/2;	/* rounded down */
+  for (int row = 0; row < height; row++)
+    //@loop_invariant 0 <= row && row <= height;   <--- only a comment in C
+    for (int col = 0; col < width; col++)
+      //@loop_invariant 0 <= col && col <= width;  <--- only a comment in C
+      { int sum = 0;
+	for (int x = -mdiff; x <= mdiff; x++)
+	  //@loop_invariant -mdiff <= x && x <= mdiff+1;  <--- only a comment in C
+	  for (int y = -mdiff; y <= mdiff; y++)
+	    //@loop_invariant -mdiff <= y && y <= mdiff+1;  <--- only a comment in C
+	    if (is_valid_pixel(row+y, col+x, width, height)) {
+	      int p = A[get_index(row+y, col+x, width, height)];
+	      int gray = (get_red(p) + get_green(p) + get_blue(p))/3;
+	      sum += mask[get_index(mdiff+y, mdiff+x, maskwidth, maskwidth)] * gray;
+	    }
+	B[get_index(row, col, width, height)] = sum;
+      }
+  //@ensures(\length(\result) == width*height);  <--- only a comment in C
+  return B;
+}
+```
+
+
 
 <a name="wiki-common-errors">
 ## Common Errors when programming in C
