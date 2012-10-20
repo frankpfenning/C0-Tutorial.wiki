@@ -1,3 +1,6 @@
+<a name="c0-to-c">
+## C0 to C        
+</a>
 C0 is a safe subset of C. As we coded C0 programs, we wrote [[contracts|Contracts#wiki-contracts]], we compiled with -d flag to make sure we catch any bugs before they become big headaches and huge time wasters. Transitioning from C0 to C can be a rocky road, unless you are very careful and do some planning ahead. This tutorial will cover some of the basic ideas of C programming, as you make this big transition. In particular, we will cover <br><br>
 1. [C pointers](#c-pointers) <br>
 2. [Declaring and Initializing C arrays](#wiki-declare-initialize)<br>
@@ -188,7 +191,7 @@ are equivalent and the first argument to calloc is the size of a block (in this 
 ## C pointers         
 </a>
 
-[^ to index](https://github.com/frankpfenning/C0-Tutorial/wiki/From-C0-to-C)<br><br>
+[^ to index](#wiki-c0-to-c)<br><br>
 
 Pointer is an address in the memory. We can declare a pointer as
 
