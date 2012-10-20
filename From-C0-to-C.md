@@ -481,7 +481,8 @@ Lets take a look at how we might use this code in an assignment. Suppose we writ
 ```c
 char* string_reverse(char* str, int length) {
   REQUIRES(length>0);
-  REQUIRES(str!=NULL && strlen(str)==length);  //strlen is a function in <string.h>
+  REQUIRES(str!=NULL);
+  REQUIRES(strlen(str)==length);  //strlen is a function in <string.h>
   for (int i=0;i<length;i++){  //swap the array to reverse it
      ASSERT(0<= i && i < length);  // just for fun.
      char first = str[i];          //just to check if swap works        
