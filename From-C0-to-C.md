@@ -527,7 +527,7 @@ if (fp!=NULL) {...process the file...}
 ...........under development 
 
 
-<a name="wiki-contracts-C">
+<a name="wiki-c-contracts">
 ## Contracts using assert and macros
 </a>
 C0 is a safe subset of C that is designed to help develop safe programs with checks and balances. It allows us to use contracts such as //@requires, //@ensures and //@loop_invariant to test our code. However, C does not have these contract features or ways to test them using -d flag. But we'd like to continue the 
