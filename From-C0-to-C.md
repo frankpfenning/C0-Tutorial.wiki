@@ -714,7 +714,43 @@ The code that allocates the struct alist_node memory must be changed (in additio
   }
 ```
 
- 
+### Example 3: gap-buffer.c0 from hw4. Here is some C0 code.
+```c0
+gapbuf gapbuf_new(int limit) 
+//@requires limit > 0;
+//@ensures is_gapbuf(\result);
+//@ensures gapbuf_empty(\result);
+{
+  gapbuf G = alloc(struct gap_buffer);
+  G->limit = limit;
+  G->buffer = alloc_array(char, limit);
+  G->gap_start = 0;
+  G->gap_end = limit;
+  return G;
+}
+```
+
+here is the equivalent C code 
+
+```c
+gapbuf gapbuf_new(int limit) 
+
+//@ensures is_gapbuf(\result);
+//@ensures gapbuf_empty(\result);
+{
+  REQUIRES(limit > 0);
+  gapbuf G = malloc(sizeof(struct gap_buffer));
+  ASSERT(G!=NULL);
+  G->limit = limit;
+  G->buffer = calloc(sizeof(char), limit));
+  ASSERT(G->buffer!=NULL);
+  G->gap_start = 0;
+  G->gap_end = limit;
+  ENSURES(is_gapbuf(G));
+  ENSURES(gapbuf_empty(G));
+  return G;
+}
+```
 
 
 <a name="wiki-common-errors">
