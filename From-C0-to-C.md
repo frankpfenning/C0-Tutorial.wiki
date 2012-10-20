@@ -434,15 +434,16 @@ void push(stack S, elem e);	/* O(1) */
 elem pop(stack S)		/* O(1) */
 //@requires !stack_empty(S);
 int stack_size(stack S);	/* O(1) */
-``` 
+```
 
 Now the stack is a collection of void*'s. This void* can be cast as an int (assuming sizeof(int) = sizeof(void*)) or another pointer. Now lets take a look at how a client may use this stack both as a stack of ints and a stack of queues.
 
 ```c
+/* stack of ints */
 stack S = stack_new();
 push(S, (elem)12);
 push(S, (elem)15);
-
+/* stack of queues */
 stack stack_of_queues = stack_new();
 queue Q = new_queue();  <-- Q is really a pointer
 push(stack_of_queues, (elem)Q);
