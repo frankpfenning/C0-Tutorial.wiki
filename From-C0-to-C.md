@@ -893,15 +893,13 @@ under development
 ## C Idioms
 </a>
 
-This section describes a number of C idioms you may find useful in your implementation of the C0VM, most of which we haven't had the opportunity to present in detail in class.
+This section describes a number of C idioms you may find useful in your implementation of the C0VM. This text is modified from original content written by Willam Lovas.
 
 
 ### 1. The switch/case construct:
 
-    The 'switch' statement is a multi-way branching control construct
-    something like an iterated conditional.  Given an int expression e
-    and constants c1, c2, ..., cn, the following 'switch'-statement and
-    'if'-statement are roughly equivalent:
+
+The 'switch' statement is a multi-way branching control construct something like an iterated conditional.  Given an int expression e and constants c1, c2, ..., cn, the following 'switch'-statement and 'if'-statement are roughly equivalent:
 
 ```c
         switch (e) {
