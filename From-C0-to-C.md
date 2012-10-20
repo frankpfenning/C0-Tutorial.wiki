@@ -183,8 +183,9 @@ alloc_array(int, n);
 ```
 are equivalent and the first argument to calloc is the size of a block (in this case size of an int) and first argument to alloc_array requires *type* of an element<br>
 
+
 <a name="c-pointers">
-## C pointers
+## C pointers         [TOP](https://github.com/frankpfenning/C0-Tutorial/wiki/From-C0-to-C)
 </a>
 Pointer is an address in the memory. We can declare a pointer as
 
