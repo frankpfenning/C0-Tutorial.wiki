@@ -1,7 +1,15 @@
 C0 is a safe subset of C. As we coded C0 programs, we wrote [[contracts|Contracts#wiki-contracts]], we compiled with -d flag to make sure we catch any bugs before they become big headaches and huge time wasters. Transitioning from C0 to C can be a rocky road, unless you are very careful and do some planning ahead. This tutorial will cover some of the basic ideas of C programming, as you make this big transition. In particular, we will cover <br>
 1. [C pointers](#c-pointers) <br>
 2. [Declaring and Initializing C arrays](#wiki-declare-initialize)<br>
-, [memory allocation and deallocation](#wiki-allocate-deallocate), ["contracts" in C](#wiki-c-contracts), [C strings](#wiki-strings), [representing generic data in C](#wiki-generic-data),[function pointers](#wiki-function-pointers), [file I/O](#wiki-file-io),[converting some C0 code](#wiki-convert-c0)  and most [common errors](#wiki-common-errors) in C. This tutorial is not intended to be a complete guide to learning C, but we hope it will serve as a helpful guide as you make this transition to C. 
+3. [Memory Allocation and Deallocation](#wiki-allocate-deallocate)<br>
+4. ["contracts" in C](#wiki-c-contracts)<br>
+5. [C strings](#wiki-strings)<br>
+6. [Representing Generic Data in C](#wiki-generic-data)<br>
+7. [Function Pointers](#wiki-function-pointers)<br>
+8. [File I/O](#wiki-file-io)<br>
+9. [Converting some C0 code](#wiki-convert-c0) and the most <br>
+10.[Common Errors](#wiki-common-errors) in C. 
+<br>This tutorial is not intended to be a complete guide to learning C, but we hope it will serve as a helpful guide as you make this transition to C. 
 
 Lets start with a simple C0 [[array|Arrays#wiki-arrays]] example. Here is a C0 function we wrote to compute the first n Fibonacci numbers.
 
