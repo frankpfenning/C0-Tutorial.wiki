@@ -212,7 +212,7 @@ Lets say we need to initialize the "pointee". Here is how we do this.
 ```
 
 ### Passing a pointer to a function
-Passing a pointer to a function is a great way to exploit the efficiency of passing addresses of variables or large structs into functions. When passing a variable to a function, it makes a copy of the variable content in the function stack. Therefore it is much better to pass a copy of an address (or a pointer) instead of the copy of the variable content (can be large). For example, assume that we have declared the following struct in our code.
+Passing a pointer to a function is a great way to exploit the efficiency of passing addresses of variables or large structs into functions. When passing an argument to a function, it makes a copy of the variable content in the function stack. If the size of the variable is "large", this can lead to unnecessarily copying data during function executions. We can reduce this overhead by passing a copy of an address (or a pointer) instead of the copy of the variable content (can be large). For example, assume that we have declared the following struct in our code.
 
 ```c
 struct large_recd {
