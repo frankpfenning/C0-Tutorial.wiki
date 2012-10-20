@@ -185,8 +185,10 @@ are equivalent and the first argument to calloc is the size of a block (in this 
 
 
 <a name="c-pointers">
-## C pointers         [TOP](https://github.com/frankpfenning/C0-Tutorial/wiki/From-C0-to-C)
+## C pointers         
 </a>
+
+[TO TOP](https://github.com/frankpfenning/C0-Tutorial/wiki/From-C0-to-C)
 Pointer is an address in the memory. We can declare a pointer as
 
 ```c
