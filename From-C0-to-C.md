@@ -433,7 +433,6 @@ stack stack_new();		/* O(1) */
 void push(stack S, elem e);	/* O(1) */
 elem pop(stack S)		/* O(1) */
 //@requires !stack_empty(S);
-  ;
 int stack_size(stack S);	/* O(1) */
 ``` 
 
