@@ -187,7 +187,7 @@ are equivalent and the first argument to calloc is the size of a block (in this 
 Pointer is an address in the memory. We can declare a pointer as
 
 ```c
-int *ptr;  /* note that  **int* ptr** and **int * ptr** and **int *ptr ** are all equivalent */
+int *ptr;  /* note that  int* ptr and int * ptr and int *ptr are all equivalent */
 ```
 
 and initialize a pointer by allocating memory as follows. This allocates memory to hold a singe integer.
