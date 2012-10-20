@@ -1,4 +1,4 @@
-C0 is a safe subset of C. As we coded C0 programs, we wrote [[contracts|Contracts#wiki-contracts]], we compiled with -d flag to make sure we catch any bugs before they become big headaches and huge time wasters. Transitioning from C0 to C can be a rocky road, unless you are very careful and do some planning ahead. This tutorial will cover some of the basic ideas of C programming, as you make this big transition. In particular, we will cover <br>
+C0 is a safe subset of C. As we coded C0 programs, we wrote [[contracts|Contracts#wiki-contracts]], we compiled with -d flag to make sure we catch any bugs before they become big headaches and huge time wasters. Transitioning from C0 to C can be a rocky road, unless you are very careful and do some planning ahead. This tutorial will cover some of the basic ideas of C programming, as you make this big transition. In particular, we will cover <br><br>
 1. [C pointers](#c-pointers) <br>
 2. [Declaring and Initializing C arrays](#wiki-declare-initialize)<br>
 3. [Memory Allocation and Deallocation](#wiki-allocate-deallocate)<br>
@@ -32,6 +32,8 @@ To compile this code as a C program we use gcc compiler (or gnu c compiler). We 
 ```c
 > gcc -Wall -Wextra -std=c99 -pedantic -Werror <files...> 
 ```
+
+There are few things that we need to understand in the above command line. Compiling with -Wall -Wextra, a warning will be generated if any variable is unused, and when compiling with -Werror, that warning turns into an error. <br>
 
 Suppose you name the file that contains fib function fib.c and compile with gcc as follows. The > is the command prompt in your shell. 
 
@@ -612,8 +614,10 @@ under development
 <a name="wiki-convert-c0">
 ## converting some C0 code
 </a>
-In this section, we will consider converting some code we wrote in C0 into C. In the process we will discuss all the things that are similar, that are different and where you have to be careful.
-### Example 1: mask function from hw1. Here is the C0 version.
+In this section, we will consider converting some code we wrote in C0 into C. In the process we will discuss all the things that are similar, that are different and where you have to be careful. 
+### Example 1: mask function from hw1. 
+
+Here is the C0 version.
 
 ```c0
 int[] apply_mask(pixel[] A, int width, int height, int[] mask, 
@@ -649,7 +653,7 @@ int[] apply_mask(pixel[] A, int width, int height, int[] mask,
 
 Here is the equivalent C version.
 ```c
-int[] apply_mask(pixel A[], int length, int width, int height, int mask[], 
+int* apply_mask(pixel A[], int length, int width, int height, int mask[], 
                  int mask_length, int maskwidth)
   REQUIRES(valid_dimensions(width, height));
   REQUIRES(length == width*height);
@@ -681,10 +685,12 @@ int[] apply_mask(pixel A[], int length, int width, int height, int mask[],
 }
 ```
 
-We note few differences here. Unlike in C0 arrays are not bounded in C. So we will have to pass the length of the array as an argument to the function to make sure we do not violate the array bounds. As a result you will notice, two additional length arguments to the function. There are few other changes, such as alloc_array was replaced by calloc, //@requires was replaced by our macro REQUIRES, loop invariant statements were left as C comments and ensures was also left as a comment.
+We note a few differences here. Unlike in C0, arrays are not bounded in C. So we will have to pass the length of the array as an argument to the function to make sure we do not violate the array bounds. As a result you will notice the addition of two length arguments to the function. There are few other changes, such as alloc_array was replaced by calloc, //@requires was replaced by our macro REQUIRES, loop invariant and //@ensures statements were left as C comments.
 
 
-### Example 2: dict.c0 from hw3. Here is some C0 code.
+### Example 2: dict.c0 from hw3. 
+
+Here is some C0 code we used in hw3.
 ```c0
 /* Implementation of dictionaries as association lists */
 
@@ -741,7 +747,7 @@ alist* alist_find(alist* p, char* name)
 }
 ```
 
-There are few things to note here. One is that string in C0 was changed to char* in C. Here is something to be very careful about. Note the function dict_insert as given below. 
+There are few things to note here. There is no string type in C. So string name was to char* name. Here is something to be very careful about. Note the function dict_insert in C0 as given below. 
 
 ```c0
 void dict_insert(dictionary D, string name, queue def)
@@ -783,7 +789,10 @@ The code that allocates the struct alist_node memory must be changed (in additio
   }
 ```
 
-### Example 3: gap-buffer.c0 from hw4. Here is some C0 code.
+### Example 3: gap-buffer.c0 from hw4. 
+
+Here is some C0 code.
+
 ```c0
 gapbuf gapbuf_new(int limit) 
 //@requires limit > 0;
@@ -1120,7 +1129,7 @@ When compiling with -Wall -Wextra, a warning will be generated if any variable i
         cc1: warnings being treated as errors
         foo.c: In function 'bar':
         foo.c:12: error: unused variable 'x'
-```c
+```
 
 Sometimes this indicates a bug in your program, but sometimes it just indicates that you're program is incomplete, and you may want to compile regardless in order to test the partial functionality you have written thus far.  You might think to suppress the error simply by mentioning the unused variable on a line by itself:
 <br>
