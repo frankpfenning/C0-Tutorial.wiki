@@ -258,6 +258,8 @@ All 4 functions seem to do the same thing, except that we pass the argument ptr 
 ## Declaring and Initializing C Arrays
 </a>
 
+[^ to index](https://github.com/frankpfenning/C0-Tutorial/wiki/From-C0-to-C)<br><br>
+
 There are many ways to declare and initialize arrays in C. First we start with the simple array declaration and initializing statement in C0. This line means allocating an array of n ints called F.
 
 ```c0
@@ -302,9 +304,16 @@ In general here are number of ways to declare and initialize arrays in C.
 
 ```
 
+
+
+
+
+
 <a name="wiki-allocate-deallocate">
 ## Dynamically allocating and Deallocating Memory in C
 </a>
+
+[^ to index](https://github.com/frankpfenning/C0-Tutorial/wiki/From-C0-to-C)<br><br>
 
 In C0 you did not worry about the garbage collection. That is, when memory was allocated by declaring a variable or using alloc or alloc_array, we could count on C0 compiler to clean up the mess when we are done with the memory. In fact, C0 returns heap memory when you call alloc or alloc_array and C0 can keep track of your memory allocations and clean them up as needed. But C is quite different. C expect you to clean up your mess. The golden rule in C is "If you allocate it, you must deallocate it". 
 Lets take a look at some of the functions that can be helpful in allocating and deallocating memory in C.<br>
@@ -380,9 +389,19 @@ ptr = realloc(ptr, sizeof(int)*n*2);
 ```
 The above code can resize the block, expand or shrink, as needed. There is no guarantee that it will retain the original address, but it does return a pointer to the new block. 
 
+
+
+
+
+
+
 <a name="wiki-strings">
 ## Strings in C
 </a>
+
+[^ to index](https://github.com/frankpfenning/C0-Tutorial/wiki/From-C0-to-C)<br><br>
+
+
 In C0 and C Strings, used for input and output, are sequences of [[characters]].  To mention strings in program they must be enclosed in double quotes, such as: `"Hello World!\n"`. `\n` is a newline character, written as a so-called [[escape sequence|Characters#wiki-escape-sequences]].  There is an empty string, written as `""` which consists of 0 characters. C0 also has a [[string library|Strings#wiki-strings#string-library]] that can be used to perform many string operations. <br>
 
 In C0, strings are *immutable*, which means we cannot modify a string once it has been constructed. However, C strings that are represented as null terminated array of characters are "mutable". That is one can easily replace one character of a string with another. Here is an example of creating a new string, allocating memory and mutating the string.
@@ -411,9 +430,15 @@ We suggest that you familiarize yourself with <strings.h> header file that conta
 
 ---under development
 
+
+
 <a name="wiki-function-pointers">
 ## Function Pointers
 </a>
+
+[^ to index](https://github.com/frankpfenning/C0-Tutorial/wiki/From-C0-to-C)<br><br>
+
+
 Function Pointers provide an extremely interesting, efficient and elegant programming 
 technique. You can use them to replace switch/if-statements, and to realize late-binding. 
 Late binding refers to deciding the proper function during runtime instead of compile 
@@ -455,9 +480,15 @@ qsort(A,4,sizeof(int),compare);  //sorts the array A and return {1,2,3,5}
 
 under development
 
+
+
 <a name="wiki-generic-data">
 ## Generic Data Types
 </a>
+
+[^ to index](https://github.com/frankpfenning/C0-Tutorial/wiki/From-C0-to-C)<br><br>
+
+
 C0 does not have a way to represent "typeless" data. However in C, we can work with type void* to avoid binding a data structure to a particular type at the coding type. A good example would be the development of a generic stack data type. In C0, we defined the elem type and allowed the client to define what elem is. However, the problem was that there can only be one elem type. So if we need a stack of ints and a stack of queues, there is no easy way to code this in C0. Lets take a look how we would do this in C.
 Here is the C code for stack interface as we discussed in class.
 
@@ -488,10 +519,14 @@ push(stack_of_queues, (elem)Q);
 
 under development 
 
+
 <a name="wiki-file-io">
 ## File IO in C
 </a>
-Input and Output 
+
+[^ to index](https://github.com/frankpfenning/C0-Tutorial/wiki/From-C0-to-C)<br><br>
+
+### Input and Output 
 Input/output(I/O) is fundamental to any programming language. Most programming 
 languages provide libraries that can be used to do I/O operations. In C, I/O operations can be performed by using stdio.h. You are encouraged to type **man stdio.h** at the Unix prompt to read about the standard buffered input/output routines.<br> 
 
@@ -562,6 +597,10 @@ FILE* fp = fopen(“data.txt”, “r”);
 if (fp!=NULL) {...process the file...}
 ```
 
+All files must be closed. For example we can close the file associated with fp by calling,
+```c
+fclose(fp);
+```
 ...........under development 
 
 
