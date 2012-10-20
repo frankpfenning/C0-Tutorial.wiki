@@ -1,7 +1,8 @@
+C0 is a safe subset of C. As we coded C0 programs, we wrote [[contracts|Contracts#wiki-contracts]], we compiled with -d flag to make sure we catch any bugs before they become big headaches and huge time wasters. Transitioning from C0 to C can be a rocky road, unless you are very careful and do some planning ahead. This tutorial will cover some of the basic ideas of C programming, as you make this big transition. In particular, we will cover 
 <a name="c0-to-c">
-## C0 to C        
+## Table of index        
 </a>
-C0 is a safe subset of C. As we coded C0 programs, we wrote [[contracts|Contracts#wiki-contracts]], we compiled with -d flag to make sure we catch any bugs before they become big headaches and huge time wasters. Transitioning from C0 to C can be a rocky road, unless you are very careful and do some planning ahead. This tutorial will cover some of the basic ideas of C programming, as you make this big transition. In particular, we will cover <br><br>
+<br><br>
 1. [C pointers](#c-pointers) <br>
 2. [Declaring and Initializing C arrays](#wiki-declare-initialize)<br>
 3. [Memory Allocation and Deallocation](#wiki-allocate-deallocate)<br>
