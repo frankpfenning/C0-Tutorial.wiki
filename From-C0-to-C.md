@@ -9,9 +9,9 @@ C0 is a safe subset of C. As we coded C0 programs, we wrote [[contracts|Contract
 8. [File I/O](#wiki-file-io)<br>
 9. [Converting some C0 code](#wiki-convert-c0)<br>
 10.[Common Errors](#wiki-common-errors) in C. 
-<br>This tutorial is not intended to be a complete guide to learning C, but we hope it will serve as a helpful guide as you make this transition to C. You can also refer to [C Idioms](#wiki-c-idioms) for some quick reference. If you find any errors or have suggestions for improvements, please email guna@cs.cmu.edu.
+<br><br>This tutorial is not intended to be a complete guide to learning C. But we hope this will serve as a helpful guide to transition from C0 to C. You can also refer to [C Idioms](#wiki-c-idioms) for some quick reference that can be helpful in completing c0vm assignment. If you find any errors or have suggestions for improvements, please email guna@cs.cmu.edu.
 
-Lets start with a simple C0 [[array|Arrays#wiki-arrays]] example. Here is a C0 function we wrote to compute the first n Fibonacci numbers.
+Lets start with a simple C0 [[array|Arrays#wiki-arrays]] example. Here is a C0 function that we wrote to compute the first n Fibonacci numbers.
 
 ```c0
 int[] fib(int n) 
@@ -27,15 +27,16 @@ int[] fib(int n)
 }
 ```
 
-We compile a C program with gcc compiler (or gnu c compiler) and always use the following sequence
-of commands to compile C programs.
+To compile this code as a C program we use gcc compiler (or gnu c compiler). We recommend that you always use the following sequence of commands to compile C programs.
+
 ```c
 > gcc -Wall -Wextra -std=c99 -pedantic -Werror <files...> 
 ```
-Suppose you name the file that contains this function as fib.c and compile with c-compiler gcc as follows. 
+
+Suppose you name the file that contains fib function fib.c and compile with gcc as follows. The > is the command prompt in your shell. 
 
 ```command
-[guna@unix2] gcc -Wall -Wextra -std=c99 -pedantic -Werror fib.c
+> gcc -Wall -Wextra -std=c99 -pedantic -Werror fib.c
 ```
 you will note the following error as a result.
 
@@ -44,10 +45,12 @@ fib.c:1: error: expected identifier or â(â before â[â token
 ```
 
 It tells us that there is an error in line 1. So lets look at line 1 of the program.
+
 ```c0
 int[] fib(int n) {
 ```
-This has to do with how you return an array in C. A reference to an array in C is simply a pointer to the first element in the array. Since the array you want to return is an array of ints, we can think of the return type of the function as int*. So we change the line 1 of the program as follows.
+
+This has to do with how you return an array in C. C treats arrays as just pointers. A reference to an array in C is simply a pointer to the first element in the array. Since the array you want to return is an array of ints, we can think of the return type of the function as int*. So we change the line 1 of the program as follows.
 
 ```c0
 int* fib(int n) {
@@ -55,7 +58,7 @@ int* fib(int n) {
 
 Lets compile again to see what happens
 ```command
-[guna@unix2] gcc -c -std=c99 fib.c
+> gcc -c -std=c99 fib.c
 ```
 you will note the following errors as a result.
 ```output
@@ -66,26 +69,26 @@ fib.c:4: error: (Each undeclared identifier is reported only once
 fib.c:4: error: for each function it appears in.)
 ```
 
-Unfortunately, the list of errors given above do not tell us much. So lets try to understand the differences between C0 and C and begin to convert the rest of the lines. The first thing we notice is how arrays are declared in C0. Here we define an array that can hold n ints and we call it F.
+Unfortunately, the list of errors given above do not tell us much. So lets try to understand some differences between C0 and C first. The first thing we notice is how arrays are declared in C0. Here we define an array that can hold n integers and we call it F.
 
 ```c0
 int[] F = alloc_array(int, n);
 ```
 
-There are many ways to [declare and initialize](#wiki-declare-initialize) C arrays. One way is to declare the array F and allocate enough memory to hold n ints. We express this requirement in C as follows. You should read more about how to [declare and initialize](#wiki-declare-initialize) C arrays to learn more about this topic.
+There are many ways to [declare and initialize](#wiki-declare-initialize) C arrays. One way to declare and initialize the array F, is by allocating enough memory to hold n ints. We express this requirement in C as follows. You should read more about how to [declare and initialize](#wiki-declare-initialize) C arrays to learn more about this topic.
 
 ```c
 int F[sizeof(int)*n];
 ```
 
-Now, if you are overwhelmed by the syntax above, we can express requirements as follows.
+Now, if you are overwhelmed by the syntax above, we can also express requirements as follows.
 
 ```c
 int cap = sizeof(int)*n;
 int F[cap];
 ```
 
-Here sizeof(int) is a function that returns the size of an int (in bytes). Note that we use sizeof(int) (instead of 4) so that our declaration is machine independent. That is, it should work fine even if our machine represents ints as 32-bit or 64-bit (or even 128-bits) integers.
+Here sizeof(int) is a function (from <stdlib.h>) that returns the size of an int (in bytes). Note that we use sizeof(int) (instead of 4) so that our declaration is architecture independent. That is, it should work fine even if our machine represents ints as 32-bit or 64-bit (or even 128-bits) integers.
 
 Now lets take a look at our program again after making the changes.
 ```c
@@ -181,13 +184,28 @@ are equivalent and the first argument to calloc is the size of a block (in this 
 <a name="c-pointers">
 ## C pointers
 </a>
-Pointer is an address in the memory. We declare and initialize a pointer by allocating memory (for a single integer) as follows.
+Pointer is an address in the memory. We can declare a pointer as
+
+```c
+int *ptr;  /* note that  **int* ptr** and **int * ptr** and **int *ptr ** are all equivalent */
+```
+
+and initialize a pointer by allocating memory as follows. This allocates memory to hold a singe integer.
+
+```c
+ptr = (int*)calloc(sizeof(int),1)
+```
+
+Altogether, we can write the following to declare, allocate and initialize the ptr.
 
 ```c
 int *ptr = (int*)calloc(sizeof(int),1);
 ```
 
-Now ptr is a pointer to a block of memory that is large enough to hold one integer. Lets say we need to initialize this integer. Here is how we do this.
+Now ptr is a pointer to a block of memory that is large enough to hold one integer. We hope by now, you understand the difference between pointer and "pointee". A pointer is an address of a memory location. "Pointee" is the content stored at that address. Meaning, if ptr is the pointer, then *ptr is the "pointee".
+
+
+Lets say we need to initialize the "pointee". Here is how we do this.
 
 ```c
 *ptr = 10;
