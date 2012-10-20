@@ -12,7 +12,9 @@ C0 is a safe subset of C. As we coded C0 programs, we wrote [[contracts|Contract
 8. [File I/O](#wiki-file-io)<br>
 9. [Converting some C0 code](#wiki-convert-c0)<br>
 10.[Common Errors](#wiki-common-errors) in C. 
-<br><br>This tutorial is not intended to be a complete guide to learning C. But we hope this will serve as a helpful guide to transition from C0 to C. You can also refer to [C Idioms](#wiki-c-idioms) for some quick reference that can be helpful in completing c0vm assignment. If you find any errors or have suggestions for improvements, please email guna@cs.cmu.edu.
+
+<br><br>
+This tutorial is not intended to be a complete guide to learning C. But we hope this will serve as a helpful guide to transition from C0 to C. You can also refer to [C Idioms](#wiki-c-idioms) for some quick reference that can be helpful in completing c0vm assignment. If you find any errors or have suggestions for improvements, please email guna@cs.cmu.edu.
 
 Lets start with a simple C0 [[array|Arrays#wiki-arrays]] example. Here is a C0 function that we wrote to compute the first n Fibonacci numbers.
 
