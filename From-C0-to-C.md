@@ -1,4 +1,4 @@
-C0 is a safe subset of C. As we coded C0 programs, we wrote [[contracts|Contracts#wiki-contracts]], we compiled with -d flag to make sure we catch any bugs before they become big headaches and huge time wasters. Transitioning from C0 to C can be a rocky road, unless you are very careful and do some planning ahead. This tutorial will cover some of the basic ideas of C programming, as you make this big transition. In particular, we will cover [declaring and initializing C arrays](#wiki-declare-initialize), [memory allocation and deallocation](#wiki-allocate-deallocate), ["contracts" in C](#wiki-c-contracts), [C strings](#wiki-strings), [representing generic data in C](#wiki-generic-data),[function pointers](#wiki-function-pointers), [file I/O](#wiki-file-io) and most [common errors](#wiki-common-errors) in C. This tutorial is not intended to be a complete guide to learning C, but we hope it will serve as a helpful guide as you make this transition to C. 
+C0 is a safe subset of C. As we coded C0 programs, we wrote [[contracts|Contracts#wiki-contracts]], we compiled with -d flag to make sure we catch any bugs before they become big headaches and huge time wasters. Transitioning from C0 to C can be a rocky road, unless you are very careful and do some planning ahead. This tutorial will cover some of the basic ideas of C programming, as you make this big transition. In particular, we will cover [C pointers](#c-pointers), [declaring and initializing C arrays](#wiki-declare-initialize), [memory allocation and deallocation](#wiki-allocate-deallocate), ["contracts" in C](#wiki-c-contracts), [C strings](#wiki-strings), [representing generic data in C](#wiki-generic-data),[function pointers](#wiki-function-pointers), [file I/O](#wiki-file-io) and most [common errors](#wiki-common-errors) in C. This tutorial is not intended to be a complete guide to learning C, but we hope it will serve as a helpful guide as you make this transition to C. 
 
 Lets start with a simple C0 [[array|Arrays#wiki-arrays]] example. Here is a C0 function we wrote to compute the first n Fibonacci numbers.
 
@@ -166,6 +166,43 @@ calloc(sizeof(int),n);
 alloc_array(int, n);
 ```
 are equivalent and the first argument to calloc is the size of a block (in this case size of an int) and first argument to alloc_array requires *type* of an element<br>
+
+<a name="c-pointers">
+## C pointers
+</a>
+Pointer is an address in the memory. We declare and initialize a pointer by allocating memory (for a single integer) as follows.
+
+```c
+int *ptr = (int*)calloc(sizeof(int),1);
+```
+
+Now ptr is a pointer to a block of memory that is large enough to hold one integer. Lets say we need to initialize this integer. Here is how we do this.
+
+```c
+*ptr = 10;
+```
+
+Now suppose we have a function called foo. We will define many versions of this function as follows.
+
+```c
+void foo1(int* ptr) {*ptr = 10;}
+void foo2(const int* ptr) {*ptr=10;}
+void foo3(int* const ptr) {*ptr=10;}
+void foo4(const int* const ptr) {*ptr=10;}
+```
+
+All 3 functions seem to do the same thing, except that we pass the argument ptr in 3 different ways.
+In foo1, argument ptr is passed and any changes to *ptr within the loop body affects the value of the *ptr
+in the calling function. <br>
+In foo2, argument ptr is passed, but as a const int*. This means that *ptr cannot be changed inside the function body. Therefore *ptr=10 is an illegal statement that will be flagged by the compiler. However, one can access the value *ptr for other purposes. For example, it is legal to say int x = *ptr + 1; inside the function body. This is an important thing to remember. That is, you can pass a pointer ptr to a function without having to worry about *ptr being changed by the function. This allows us to efficiently pass an address of a variable (or large struct) to a function while keeping the content secure.<br>
+In foo3, argument ptr is passed as a int* const. This means that ptr cannot be changed, but *ptr can be changed. So in this case, int x=10; ptr = &x is illega; while *ptr=x; is legal. <br>
+foo4 is a combination of foo2 and foo3 actions. That is both ptr and *ptr are constants and cannot be changed by the function meaning both ptr = &x; *ptr=x; are illegal.
+
+
+
+
+
+
 
 <a name="wiki-declare-initialize">
 ## Declaring and Initializing C Arrays
