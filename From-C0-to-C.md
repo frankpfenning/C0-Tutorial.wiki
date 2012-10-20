@@ -612,6 +612,7 @@ int[] apply_mask(pixel A[], int length, int width, int height, int mask[],
 }
 ```
 
+We note few differences here. Unlike in C0 arrays are not bounded in C. So we will have to pass the length of the array as an argument to the function to make sure we do not violate the array bounds. As a result you will notice, two additional length arguments to the function. There are few other changes, such as alloc_array was replaced by calloc, //@requires was replaced by our macro REQUIRES, loop invariant statements were left as C comments and ensures was also left as a comment.
 
 
 <a name="wiki-common-errors">
