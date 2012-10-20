@@ -323,7 +323,7 @@ In general here are number of ways to declare and initialize arrays in C.
 
 [^ to index](#wiki-toc)<br>
 
-In C0 you did not worry about the garbage collection. That is, when memory was allocated by declaring a variable or using alloc or alloc_array, we could count on C0 compiler to clean up the mess when we are done with the memory. In fact, C0 returns heap memory when you call alloc or alloc_array and C0 can keep track of your memory allocations and clean them up as needed. But C is quite different. C expect you to clean up your mess. The golden rule in C is "If you allocate it, you must deallocate it". 
+In C0 you did not worry about the garbage collection. When heap memory was allocated by using alloc or alloc_array, we could count on C0 compiler to clean up the mess when we are done with the heap memory. C0 returns a block of heap memory when you call alloc or alloc_array and it can keep track of your memory allocations and clean them up as needed. But C is quite different. C expect you to clean up your mess. The golden rule in C is "If you allocate it, you must deallocate it". 
 Lets take a look at some of the functions that can be helpful in allocating and deallocating memory in C.<br>
 If you type the command "man malloc" in a unix shell, you are likely to see an output similar to the following.
 
