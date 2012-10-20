@@ -321,7 +321,7 @@ In general here are number of ways to declare and initialize arrays in C.
 ## Dynamically allocating and Deallocating Memory in C
 </a>
 
-[^ to index](#wiki-toc)<br><br>
+[^ to index](#wiki-toc)<br>
 
 In C0 you did not worry about the garbage collection. That is, when memory was allocated by declaring a variable or using alloc or alloc_array, we could count on C0 compiler to clean up the mess when we are done with the memory. In fact, C0 returns heap memory when you call alloc or alloc_array and C0 can keep track of your memory allocations and clean them up as needed. But C is quite different. C expect you to clean up your mess. The golden rule in C is "If you allocate it, you must deallocate it". 
 Lets take a look at some of the functions that can be helpful in allocating and deallocating memory in C.<br>
@@ -407,7 +407,7 @@ The above code can resize the block, expand or shrink, as needed. There is no gu
 ## Strings in C
 </a>
 
-[^ to index](#wiki-toc)<br><br>
+[^ to index](#wiki-toc)<br>
 
 
 In C0 and C Strings, used for input and output, are sequences of [[characters]].  To mention strings in program they must be enclosed in double quotes, such as: `"Hello World!\n"`. `\n` is a newline character, written as a so-called [[escape sequence|Characters#wiki-escape-sequences]].  There is an empty string, written as `""` which consists of 0 characters. C0 also has a [[string library|Strings#wiki-strings#string-library]] that can be used to perform many string operations. <br>
@@ -444,7 +444,7 @@ We suggest that you familiarize yourself with <strings.h> header file that conta
 ## Function Pointers
 </a>
 
-[^ to index](#wiki-toc)<br><br>
+[^ to index](#wiki-toc)<br>
 
 
 Function Pointers provide an extremely interesting, efficient and elegant programming 
@@ -483,6 +483,39 @@ int compare(const void* x, const void* y){
 
 int A[]={5,2,1,3};
 qsort(A,4,sizeof(int),compare);  //sorts the array A and return {1,2,3,5}
+```
+
+### Defining a Function Pointer 
+
+A specific function pointer variable can be defined as follows. 
+
+```c
+   int  (*fn)(int,int) ;
+```
+ 
+Here we define a function pointer fn, that can be initialized to any function that takes  two integer arguments and return an integer. Here is an example of such a function 
+
+```c
+    int sum(int x, int y) {  
+      return (x+y); 
+    }
+```
+ 
+Now to initialize fn to the address of the sum, we can do the following.
+
+```c 
+fn = &sum;   /* make fn points to the address of sum */
+```
+ 
+So we use the sum function in two ways.  
+  
+```c    
+int  x = sum(10,12);  /* direct call to the function  */
+```
+ 
+               or
+```c 
+ int x = (*fn)(12,10);  /* call to the function through a pointer */
 ```
 
 
