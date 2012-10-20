@@ -7,9 +7,9 @@ C0 is a safe subset of C. As we coded C0 programs, we wrote [[contracts|Contract
 6. [Generic Data Types in C](#wiki-generic-data)<br>
 7. [Function Pointers](#wiki-function-pointers)<br>
 8. [File I/O](#wiki-file-io)<br>
-9. [Converting some C0 code](#wiki-convert-c0) and the most <br>
+9. [Converting some C0 code](#wiki-convert-c0)<br>
 10.[Common Errors](#wiki-common-errors) in C. 
-<br>This tutorial is not intended to be a complete guide to learning C, but we hope it will serve as a helpful guide as you make this transition to C. 
+<br>This tutorial is not intended to be a complete guide to learning C, but we hope it will serve as a helpful guide as you make this transition to C. You can also refer to [C Idioms](#wiki-c-idioms) for some quick reference. 
 
 Lets start with a simple C0 [[array|Arrays#wiki-arrays]] example. Here is a C0 function we wrote to compute the first n Fibonacci numbers.
 
@@ -889,6 +889,246 @@ A[3] = 4;        //legal, but just violated the array boundaries. consequences a
 ```
 under development  
 
-<a name="wiki-void-star">
-## Working with void*'s
+<a name="wiki-c-idioms">
+## C Idioms
 </a>
+
+This section describes a number of C idioms you may find useful in your implementation of the C0VM, most of which we haven't had the opportunity to present in detail in class.
+
+
+### 1. The switch/case construct:
+
+    The 'switch' statement is a multi-way branching control construct
+    something like an iterated conditional.  Given an int expression e
+    and constants c1, c2, ..., cn, the following 'switch'-statement and
+    'if'-statement are roughly equivalent:
+
+```c
+        switch (e) {
+            case c1:
+                <statement 1>
+                break;
+
+            case c2:
+                <statement 2>
+                break;
+
+            ...
+
+            case cn:
+                <statement n>
+                break;
+
+            default:
+                <default statement>
+                break;
+        }
+```
+
+    and
+
+ 
+```c
+       int x = e;
+        if (x == c1)
+            <statement 1>
+        else if (x == c2)
+            <statement 2>
+        ...
+        else if (x == cn)
+            <statement n>
+        else
+            <default statement>
+
+```
+
+Note: the 'break;' statements in the cases of the switch are important:<br> 
+     without a 'break;', control falls through to the following case.  This design choice can easily lead to unexpected behaviors.  Consider:
+
+```c
+        /* XXX WRONG XXX */
+        switch (x % 2) {
+            case 0:
+                printf("x is even\n");
+
+            case 1:
+                printf("x" is odd\n");
+        }
+```
+
+
+The fall through behavior of cases can sometimes be exploited, though:
+
+```c
+        switch (x) {
+            case 1:
+            case 4:
+            case 9:
+                printf("x is a single digit perfect square\n");
+                break;
+
+            case 2:
+            case 3:
+            case 5:
+            case 7:
+                printf("x is a single digit prime\n');
+                break;
+        }
+
+```
+
+To introduce new variables local to a case, create a new block using curly braces:
+
+```c
+        switch(x) {
+            case 1:
+            case 4:
+            case 9:
+            {
+                int sx = isqrt(x);
+                printf("sqrt(x) = %d\n", sx);
+                break;
+            }
+
+            default:
+                printf("not a perfect square...\n");
+        }
+
+```
+
+The entire main loop of your VM will be one big switch statement.  Be wary of fall through!
+
+### 2. Structs that aren't pointers
+
+In C0 and in much of our C programming, we have accessed structs through pointers almost exclusively.  For example, we would write
+
+```c
+        typedef struct stack * stack;
+        struct stack {
+            list top;
+        };
+
+        ...
+        stack S = stack_new();
+        ...
+        ... S->top ...
+
+```
+
+Sometimes it is convenient to access structs directly, though, like when they're stored in an array.  To access a field f of a struct expression e, one uses the syntax 'e.f'.
+
+```c
+        stack stack_array[] = ...
+
+        ... stack_array[i].top ...
+
+```
+
+In fact, the familiar notation 'p->f' for accessing a struct field through a pointer p is just syntactic sugar for '(*p).f', and since array indexing is just syntactic sugar for pointer arithmetic, the above expression really amounts to 
+
+```c
+'(*(stack_array+i)).top', or (stack_array+i)->top.
+```
+
+Accessing structs directly will be useful when dealing with various pools.
+
+### 3. Flexible array members
+
+Usually, structs aren't allowed to contain arrays directly, only pointers, but C99 allows the last member of a struct to be an array of unknown size. Just as with stack-allocated arrays, the array will be contiguous in memory with the earlier struct elements.  Flexible array members are used by the "bare" C0 runtime to implement the struct c0_array, an array stored with its length and the size of its elements:
+
+```c
+        struct c0_array {
+            int count;
+            int elt_size;
+            char elems[];
+        };
+```
+
+The sizeof operator on a struct with a flexible array member returns the size the struct would have if the array had length 0.  To allocate a struct with a flexible array member, request space for the struct itself
+plus however much space you want for the array.  For instance:
+
+```c
+        struct c0_array *a = xcalloc(1, sizeof(struct c0_array) + 23);
+```
+
+allocates space for the c0 representation of an array containing 23 bytes, perhaps a char array.  The fields can be accessed as usual using struct-pointer notation:
+
+```c
+        a->count = 23;
+        a->elt_size = 1;
+        ... a->elems[17] ...
+```
+An alternative that would be equivalent under most implementations is to simply allocate sizeof(int) bytes for the first int plus sizeof(int) bytes for the second int plus 23 bytes for the array, giving you a block of memory laid out as follows:
+
+```c
+        [<- 4b ->][<- 4b ->][<--------- 23 bytes --------->]
+```
+
+Using a struct with a flexible array member offers the advantage of being able to access the non-flexible fields by name.
+
+### 4. Casting pointers <-> integers, signed <-> unsigned
+
+C99 leaves the behavior of casting pointers to integral types and the representation of signed integers up to the implementation -- they are both "implementation-defined" behaviors.  For this assignment, we look   to GCC's documentation:
+<br>
+GCC supports only two's complement integer types, and all bit patterns are ordinary values.
+(from  http://gcc.gnu.org/onlinedocs/gcc-4.3.5/gcc/Integers-implementation.html#Integers-implementation)
+<br>
+A cast from pointer to integer discards most-significant bits if the pointer representation is larger than the integer type, sign-extends. if the pointer representation is smaller than the integer type,otherwise the bits are unchanged.
+
+<br>
+        A cast from integer to pointer discards most-significant bits if the
+        pointer representation is smaller than the integer type, extends
+        according to the signedness of the integer type if the pointer
+        representation is larger than the integer type, otherwise the bits are
+        unchanged.
+            (from http://gcc.gnu.org/onlinedocs/gcc-4.3.5/gcc/Arrays-and-pointers-implementation.html#Arrays-and-pointers-implementation)
+
+    We encourage you to leverage these implementation decisions to implement
+    reliable signed modular arithmetic using unsigned modular arithmetic and
+    to store integer types directly onto a stack that holds elements of type
+    void *.
+
+    The macros INT(p) and VAL(x) cast back and forth between void*
+    pointers and ints, and we always have INT(VAL(x)) == x.  INT(p)
+    is not defined, unless p was obtained by casting an int (or is
+    equal to NULL).  You can see the definition of these macros in
+    the file c0vm.h.
+
+### 5. Coping with unused variables
+
+    When compiling with -Wall -Wextra, a warning will be generated if any
+    variable is unused, and when compiling with -Werror, that warning turns
+    into an error:
+
+```c
+        cc1: warnings being treated as errors
+        foo.c: In function 'bar':
+        foo.c:12: error: unused variable 'x'
+```c
+
+    Sometimes this indicates a bug in your program, but sometimes it just
+    indicates that you're program is incomplete, and you may want to compile
+    regardless in order to test the partial functionality you have written
+    thus far.  You might think to suppress the error simply by mentioning
+    the unused variable on a line by itself:
+<br>
+        x;
+<br>
+    but that just triggers another warning/error:
+
+```c
+        cc1: warnings being treated as errors
+        foo.c: In function 'bar':
+        foo.c:12: error: statement with no effect
+```
+
+    The proper solution is to mention the unused variable on a line by itself
+    but additionally indicate your intent to ignore its value by casting it
+    to void;
+
+```c
+        (void) x;
+```
+
+    That should eliminate the warning and get you back on track to compiling
+    and testing your code.
