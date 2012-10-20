@@ -211,7 +211,20 @@ Lets say we need to initialize the "pointee". Here is how we do this.
 *ptr = 10;
 ```
 
-Now suppose we have a function called foo. We will define many versions of this function as follows.
+### Passing a pointer to a function
+Passing a pointer to a function is a great way to exploit the efficiency of passing addresses of variables or large structs into functions. When passing a variable to a function, it makes a copy of the variable content in the function stack. Therefore it is much better to pass a copy of an address (or a pointer) instead of the copy of the variable content (can be large). For example, assume that we have declared the following struct in our code.
+
+```c
+struct large_recd {
+   int buf_size;
+   int buffer[buf_size];
+   int capacity;   
+} 
+```
+
+The point is that it is better to pass a pointer to this struct, as struct large_recd\* instead of a copy of struct large_recd itself. Passing a pointer to a function is efficient but it can also be dangerous as you may allow function to directly access content of a calling program variable. This can lead to unintended consequences if you are not careful. <br>
+
+We illustrate few ways of passing variables into a function using following examples. We will define 4 versions of a function as follows. Each function is supposed to take a pointer and change the content of the pointee.
 
 ```c
 void foo1(int* ptr) {*ptr = 10;}
@@ -220,7 +233,7 @@ void foo3(int* const ptr) {*ptr=10;}
 void foo4(const int* const ptr) {*ptr=10;}
 ```
 
-All 4 functions seem to do the same thing, except that we pass the argument ptr in 3 different ways.<br>
+All 4 functions seem to do the same thing, except that we pass the argument ptr in 4 different ways.<br>
 **In foo1**, argument ptr is passed and any changes to *ptr within the loop body affects the value of the *ptr in the calling function. <br>
 
 **In foo2,** argument ptr is passed, but as a const int*. This means that *ptr cannot be changed inside the function body. Therefore *ptr=10 is an illegal statement that will be flagged by the compiler. However, one can access the value *ptr for other purposes. For example, it is legal to say int x = *ptr + 1; inside the function body. This is an important thing to remember. That is, you can pass a pointer ptr to a function without having to worry about *ptr being changed by the function. This allows us to efficiently pass an address of a variable (or large struct) to a function while keeping the content secure.<br>
