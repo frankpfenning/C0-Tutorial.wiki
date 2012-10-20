@@ -4,7 +4,7 @@ C0 is a safe subset of C. As we coded C0 programs, we wrote [[contracts|Contract
 3. [Memory Allocation and Deallocation](#wiki-allocate-deallocate)<br>
 4. ["contracts" in C](#wiki-c-contracts)<br>
 5. [C strings](#wiki-strings)<br>
-6. [Representing Generic Data in C](#wiki-generic-data)<br>
+6. [Generic Data Types in C](#wiki-generic-data)<br>
 7. [Function Pointers](#wiki-function-pointers)<br>
 8. [File I/O](#wiki-file-io)<br>
 9. [Converting some C0 code](#wiki-convert-c0) and the most <br>
@@ -419,8 +419,35 @@ qsort(A,4,sizeof(int),compare);  //sorts the array A and return {1,2,3,5}
 under development
 
 <a name="wiki-generic-data">
-## Dealing with generic data types
+## Generic Data Types
 </a>
+C0 does not have a way to represent "typeless" data. However in C, we can work with type void* to avoid binding a data structure to a particular type at the coding type. A good example would be the development of a generic stack data type. In C0, we defined the elem type and allowed the client to define what elem is. However, the problem was that there can only be one elem type. So if we need a stack of ints and a stack of queues, there is no easy way to code this in C0. Lets take a look how we would do this in C.
+Here is the C code for stack interface as we discussed in class.
+
+```c0
+typedef void* elem;  <-- changed from int to void*
+/* Interface to stacks of elems */
+typedef struct stack_header* stack;
+bool stack_empty(stack S);	/* O(1) */
+stack stack_new();		/* O(1) */
+void push(stack S, elem e);	/* O(1) */
+elem pop(stack S)		/* O(1) */
+//@requires !stack_empty(S);
+  ;
+int stack_size(stack S);	/* O(1) */
+``` 
+
+Now the stack is a collection of void*'s. This void* can be cast as an int (assuming sizeof(int) = sizeof(void*)) or another pointer. Now lets take a look at how a client may use this stack both as a stack of ints and a stack of queues.
+
+```c
+stack S = stack_new();
+push(S, (elem)12);
+push(S, (elem)15);
+
+stack stack_of_queues = stack_new();
+queue Q = new_queue();  <-- Q is really a pointer
+push(stack_of_queues, (elem)Q);
+```
 
 under development 
 
