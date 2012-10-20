@@ -9,7 +9,7 @@ C0 is a safe subset of C. As we coded C0 programs, we wrote [[contracts|Contract
 8. [File I/O](#wiki-file-io)<br>
 9. [Converting some C0 code](#wiki-convert-c0)<br>
 10.[Common Errors](#wiki-common-errors) in C. 
-<br>This tutorial is not intended to be a complete guide to learning C, but we hope it will serve as a helpful guide as you make this transition to C. You can also refer to [C Idioms](#wiki-c-idioms) for some quick reference. 
+<br>This tutorial is not intended to be a complete guide to learning C, but we hope it will serve as a helpful guide as you make this transition to C. You can also refer to [C Idioms](#wiki-c-idioms) for some quick reference. If you find any errors or have suggestions for improvements, please email guna@cs.cmu.edu.
 
 Lets start with a simple C0 [[array|Arrays#wiki-arrays]] example. Here is a C0 function we wrote to compute the first n Fibonacci numbers.
 
@@ -923,7 +923,7 @@ The 'switch' statement is a multi-way branching control construct something like
         }
 ```
 
-    and
+and
 
  
 ```c
@@ -940,8 +940,7 @@ The 'switch' statement is a multi-way branching control construct something like
 
 ```
 
-Note: the 'break;' statements in the cases of the switch are important:<br> 
-     without a 'break;', control falls through to the following case.  This design choice can easily lead to unexpected behaviors.  Consider:
+Note: the 'break;' statements in the cases of the switch are important: without a 'break;', control falls through to the following case.  This design choice can easily lead to unexpected behaviors.  Consider:
 
 ```c
         /* XXX WRONG XXX */
@@ -1074,29 +1073,17 @@ GCC supports only two's complement integer types, and all bit patterns are ordin
 A cast from pointer to integer discards most-significant bits if the pointer representation is larger than the integer type, sign-extends. if the pointer representation is smaller than the integer type,otherwise the bits are unchanged.
 
 <br>
-        A cast from integer to pointer discards most-significant bits if the
-        pointer representation is smaller than the integer type, extends
-        according to the signedness of the integer type if the pointer
-        representation is larger than the integer type, otherwise the bits are
-        unchanged.
+
+A cast from integer to pointer discards most-significant bits if the pointer representation is smaller than the integer type, extends according to the signedness of the integer type if the pointer representation is larger than the integer type, otherwise the bits are unchanged.
             (from http://gcc.gnu.org/onlinedocs/gcc-4.3.5/gcc/Arrays-and-pointers-implementation.html#Arrays-and-pointers-implementation)
 
-    We encourage you to leverage these implementation decisions to implement
-    reliable signed modular arithmetic using unsigned modular arithmetic and
-    to store integer types directly onto a stack that holds elements of type
-    void *.
+We encourage you to leverage these implementation decisions to implement reliable signed modular arithmetic using unsigned modular arithmetic and to store integer types directly onto a stack that holds elements of type void \*.
 
-    The macros INT(p) and VAL(x) cast back and forth between void*
-    pointers and ints, and we always have INT(VAL(x)) == x.  INT(p)
-    is not defined, unless p was obtained by casting an int (or is
-    equal to NULL).  You can see the definition of these macros in
-    the file c0vm.h.
+The macros INT(p) and VAL(x) cast back and forth between void\* pointers and ints, and we always have INT(VAL(x)) == x.  INT(p) is not defined, unless p was obtained by casting an int (or is equal to NULL).  You can see the definition of these macros in the file c0vm.h.
 
 ### 5. Coping with unused variables
 
-    When compiling with -Wall -Wextra, a warning will be generated if any
-    variable is unused, and when compiling with -Werror, that warning turns
-    into an error:
+When compiling with -Wall -Wextra, a warning will be generated if any variable is unused, and when compiling with -Werror, that warning turns into an error:
 
 ```c
         cc1: warnings being treated as errors
@@ -1104,15 +1091,11 @@ A cast from pointer to integer discards most-significant bits if the pointer rep
         foo.c:12: error: unused variable 'x'
 ```c
 
-    Sometimes this indicates a bug in your program, but sometimes it just
-    indicates that you're program is incomplete, and you may want to compile
-    regardless in order to test the partial functionality you have written
-    thus far.  You might think to suppress the error simply by mentioning
-    the unused variable on a line by itself:
+Sometimes this indicates a bug in your program, but sometimes it just indicates that you're program is incomplete, and you may want to compile regardless in order to test the partial functionality you have written thus far.  You might think to suppress the error simply by mentioning the unused variable on a line by itself:
 <br>
         x;
 <br>
-    but that just triggers another warning/error:
+but that just triggers another warning/error:
 
 ```c
         cc1: warnings being treated as errors
@@ -1120,13 +1103,10 @@ A cast from pointer to integer discards most-significant bits if the pointer rep
         foo.c:12: error: statement with no effect
 ```
 
-    The proper solution is to mention the unused variable on a line by itself
-    but additionally indicate your intent to ignore its value by casting it
-    to void;
+The proper solution is to mention the unused variable on a line by itself but additionally indicate your intent to ignore its value by casting it to void;
 
 ```c
         (void) x;
 ```
 
-    That should eliminate the warning and get you back on track to compiling
-    and testing your code.
+That should eliminate the warning and get you back on track to compiling and testing your code.
