@@ -265,7 +265,7 @@ All 4 functions seem to do the same thing, except that we pass the argument ptr 
 ## Declaring and Initializing C Arrays
 </a>
 
-[^ to index](https://github.com/frankpfenning/C0-Tutorial/wiki/From-C0-to-C)<br><br>
+[^ to index](#wiki-toc)<br><br>
 
 There are many ways to declare and initialize arrays in C. First we start with the simple array declaration and initializing statement in C0. This line means allocating an array of n ints called F.
 
@@ -320,7 +320,7 @@ In general here are number of ways to declare and initialize arrays in C.
 ## Dynamically allocating and Deallocating Memory in C
 </a>
 
-[^ to index](https://github.com/frankpfenning/C0-Tutorial/wiki/From-C0-to-C)<br><br>
+[^ to index](#wiki-toc)<br><br>
 
 In C0 you did not worry about the garbage collection. That is, when memory was allocated by declaring a variable or using alloc or alloc_array, we could count on C0 compiler to clean up the mess when we are done with the memory. In fact, C0 returns heap memory when you call alloc or alloc_array and C0 can keep track of your memory allocations and clean them up as needed. But C is quite different. C expect you to clean up your mess. The golden rule in C is "If you allocate it, you must deallocate it". 
 Lets take a look at some of the functions that can be helpful in allocating and deallocating memory in C.<br>
@@ -406,7 +406,7 @@ The above code can resize the block, expand or shrink, as needed. There is no gu
 ## Strings in C
 </a>
 
-[^ to index](https://github.com/frankpfenning/C0-Tutorial/wiki/From-C0-to-C)<br><br>
+[^ to index](#wiki-toc)<br><br>
 
 
 In C0 and C Strings, used for input and output, are sequences of [[characters]].  To mention strings in program they must be enclosed in double quotes, such as: `"Hello World!\n"`. `\n` is a newline character, written as a so-called [[escape sequence|Characters#wiki-escape-sequences]].  There is an empty string, written as `""` which consists of 0 characters. C0 also has a [[string library|Strings#wiki-strings#string-library]] that can be used to perform many string operations. <br>
@@ -443,7 +443,7 @@ We suggest that you familiarize yourself with <strings.h> header file that conta
 ## Function Pointers
 </a>
 
-[^ to index](https://github.com/frankpfenning/C0-Tutorial/wiki/From-C0-to-C)<br><br>
+[^ to index](#wiki-toc)<br><br>
 
 
 Function Pointers provide an extremely interesting, efficient and elegant programming 
@@ -493,7 +493,7 @@ under development
 ## Generic Data Types
 </a>
 
-[^ to index](https://github.com/frankpfenning/C0-Tutorial/wiki/From-C0-to-C)<br><br>
+[^ to index](#wiki-toc)<br><br>
 
 
 C0 does not have a way to represent "typeless" data. However in C, we can work with type void* to avoid binding a data structure to a particular type at the coding type. A good example would be the development of a generic stack data type. In C0, we defined the elem type and allowed the client to define what elem is. However, the problem was that there can only be one elem type. So if we need a stack of ints and a stack of queues, there is no easy way to code this in C0. Lets take a look how we would do this in C.
@@ -531,7 +531,7 @@ under development
 ## File IO in C
 </a>
 
-[^ to index](https://github.com/frankpfenning/C0-Tutorial/wiki/From-C0-to-C)<br><br>
+[^ to index](#wiki-toc)<br><br>
 
 ### Input and Output 
 Input/output(I/O) is fundamental to any programming language. Most programming 
@@ -614,6 +614,8 @@ fclose(fp);
 <a name="wiki-c-contracts">
 ## Contracts using assert and macros
 </a>
+[^ to index](#wiki-toc)<br><br>
+
 C0 is a safe subset of C that is designed to help develop safe programs with checks and balances. It allows us to use contracts such as //@requires, //@ensures and //@loop_invariant to test our code. However, C does not have these contract features or ways to test them using -d flag. But we'd like to continue the 
 good habit of developing "safe" C programs whenever possible, especially at the debugging stage. When writing C programs we follow a similar style, but using C macros.<br>
 A macro is a fragment of a C code that is given a special name. Whenever this special name is used, it  replaces the name with the code fragment. Here is an example of a C macro.
@@ -664,10 +666,13 @@ under development
 <a name="wiki-convert-c0">
 ## converting some C0 code
 </a>
-In this section, we will consider converting some code we wrote in C0 into C. In the process we will discuss all the things that are similar, that are different and where you have to be careful. 
-### Example 1: mask function from hw1. 
+[^ to index](#wiki-toc)<br><br>
 
-Here is the C0 version.
+In this section, we will consider converting some code we wrote in C0 into C. In the process we will discuss all the things that are similar, that are different and where you have to be careful. You may not be familiar with the context unless the following hw's were covered in the semester you took 15-122.
+ 
+### Example 1: mask function 
+
+In our first assignment (hw1-fall_12) we manipulated images. Here is the C0 version of the mask function.
 
 ```c0
 int[] apply_mask(pixel[] A, int width, int height, int[] mask, 
@@ -738,9 +743,10 @@ int* apply_mask(pixel A[], int length, int width, int height, int mask[],
 We note a few differences here. Unlike in C0, arrays are not bounded in C. So we will have to pass the length of the array as an argument to the function to make sure we do not violate the array bounds. As a result you will notice the addition of two length arguments to the function. There are few other changes, such as alloc_array was replaced by calloc, //@requires was replaced by our macro REQUIRES, loop invariant and //@ensures statements were left as C comments.
 
 
-### Example 2: dict.c0 from hw3. 
+### Example 2: dict.c0 
 
-Here is some C0 code we used in hw3.
+In another assignment (hw3-fall_12) we implemented a dictionary as an associated list. Here is the C0 version of the code we used.
+
 ```c0
 /* Implementation of dictionaries as association lists */
 
@@ -839,9 +845,9 @@ The code that allocates the struct alist_node memory must be changed (in additio
   }
 ```
 
-### Example 3: gap-buffer.c0 from hw4. 
+### Example 3: gap-buffer.c0 
 
-Here is some C0 code.
+In a text editor assignment (hw4-fall_12) we implemented a text editor using gap buffers. Here is the C0 version of the gapbuf_new function. 
 
 ```c0
 gapbuf gapbuf_new(int limit) 
@@ -884,6 +890,8 @@ gapbuf gapbuf_new(int limit)
 <a name="wiki-common-errors">
 ## Common Errors when programming in C
 </a>
+[^ to index](#wiki-toc)<br><br>
+
 There are many things that can go wrong in your C program unless you are aware of some of the most common things to look for. The following is a list of thing you can check when your program display some weird behavior or altogether crash.<br>
 <h4>Dereference of an invalid or uninitialized pointer</h4>
 ```c
