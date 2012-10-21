@@ -434,8 +434,45 @@ ptr[0]='n';
 ptr[0]='a';
 ptr[0]='\\0';
 ```
-We suggest that you familiarize yourself with <strings.h> header file that contains many of the string library functions provided to you. You can typically find 
+We suggest that you familiarize yourself with <strings.h> header file that contains many of the string library functions provided to you. Here is a comparison between C0 string functions and how to do the same in C.
 
+```c
+int string_length(string s);  <-- in C0 /* number of characters in s */
+int strlen(char* s);          <-- in C /* number of characters in s */
+```
+
+```c
+string string_join(string a, string b); <-- in C0 /* concatenate a and b */
+char* strcat(char* a, char* b);         <-- in C
+  -- append b to a. That is,  a <- a+b
+  -- important to make sure sufficient memory has been allocated for a to hold both a and b
+```
+
+```c
+string string_sub(string a, int start, int end)  /* substring a[start..end) */
+  //@requires 0 <= start && start <= end && end <= string_length(a);
+  ;
+no equivalent function in C
+```
+
+```c
+/* lexicographic comparison; less than (-1), equal (0), greater than (1) */
+int string_compare(string a, string b)    <-- in C0
+  //@ensures -1 <= \result && \result <= 1;
+  ;
+int strcmp ( const char * a, const char * b ); <-- in C
+```
+
+```c0
+string string_fromint(int i);
+string string_frombool(bool b);
+string string_fromchar(char c)
+  //@requires c != '\0';
+  ;
+-- no equivalent functions in C
+```
+
+more details on C strings libraries can be found at http://www.cplusplus.com/reference/clibrary/cstring/
 ---under development
 
 
