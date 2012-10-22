@@ -35,15 +35,15 @@ int[] fib(int n)
 To compile this code as a C program we use gcc compiler (or gnu c compiler). We recommend that you always use the following sequence of commands to compile C programs.
 
 ```c
-> gcc -Wall -Wextra -std=c99 -pedantic -Werror <files...> 
+gcc -Wall -Wextra -std=c99 -pedantic -Werror <files...> 
 ```
 
-There are few things that we need to understand in the above command line. Compiling with -Wall -Wextra, a warning will be generated if any variable is unused, and when compiling with -Werror, that warning turns into an error. <br>
+There are few things that we need to understand in the above command line. Compiling with -Wall -Wextra, a warning will be generated if any variable is unused, and when compiling with -Werror, that warning turns into an error. -pedantic options and c99 options are always recommended. Also you will need to add -c if you are just compiling fib.c without a main program.<br>
 
-Suppose you name the file that contains fib function fib.c and compile with gcc as follows. The > is the command prompt in your shell. 
+Suppose you name the file that contains fib function fib.c and compile with gcc (with -c option) as follows. 
 
 ```command
-> gcc -Wall -Wextra -std=c99 -pedantic -Werror fib.c
+gcc -Wall -Wextra -std=c99 -pedantic -Werror -c fib.c
 ```
 you will note the following error as a result.
 
@@ -57,45 +57,41 @@ It tells us that there is an error in line 1. So lets look at line 1 of the prog
 int[] fib(int n) {
 ```
 
-This has to do with how you return an array in C. C treats arrays as just pointers. A reference to an array in C is simply a pointer to the first element in the array. Since the array you want to return is an array of ints, we can think of the return type of the function as int*. So we change the line 1 of the program as follows.
+This has to do with how you return an array in C. C treats arrays just as pointers with no knowledge of its size. A reference to an array in C is simply a pointer to the first element in the array. Since the array you want to return is an array of integers, we can think of the return type of the function as int*. So we change the line 1 of the program as follows.
 
 ```c0
 int* fib(int n) {
 ```
 
-Lets compile again to see what happens
-```command
-> gcc -c -std=c99 fib.c
-```
-you will note the following errors as a result.
+Lets compile again to see what happens. You will note the following errors as a result.
+
 ```output
 fib.c: In function âfibâ:
-fib.c:3: error: expected identifier or â(â before â[â token
-fib.c:4: error: âFâ undeclared (first use in this function)
-fib.c:4: error: (Each undeclared identifier is reported only once
-fib.c:4: error: for each function it appears in.)
+fib.c:5: error: expected identifier or â(â before â[â token
+fib.c:6: error: âFâ undeclared (first use in this function)
+fib.c:6: error: (Each undeclared identifier is reported only once
+fib.c:6: error: for each function it appears in.)
 ```
 
-Unfortunately, the list of errors given above do not tell us much. So lets try to understand some differences between C0 and C first. The first thing we notice is how arrays are declared in C0. Here we define an array that can hold n integers and we call it F.
+Unfortunately, the list of errors given above do not tell us much. So lets try to understand some differences between C0 and C first. The first thing we notice is how arrays are declared in C0. Here we define an array that can hold n integers and we call it F. In C0, it keeps track of array type and its length(for contract checking). 
 
 ```c0
 int[] F = alloc_array(int, n);
 ```
 
-There are many ways to [declare and initialize](#wiki-declare-initialize) C arrays. One way to declare and initialize the array F, is by allocating enough memory to hold n ints. We express this requirement in C as follows. You should read more about how to [declare and initialize](#wiki-declare-initialize) C arrays to learn more about this topic.
+How do we declare an equivalent arrays in C? There are many ways to [declare and initialize](#wiki-declare-initialize) C arrays. In this case we need an array of n integers. We express this requirement in C as follows. You should read more about how to [declare and initialize](#wiki-declare-initialize) C arrays to learn more about this topic.
 
 ```c
 int F[sizeof(int)*n];
 ```
-
-Now, if you are overwhelmed by the syntax above, we can also express requirements as follows.
+We use sizeof(int) to find out how many bytes are needed for each integer and then allocate an array to hold n such integers. Now, if you are overwhelmed by the syntax above, we can also express requirements as follows.
 
 ```c
 int cap = sizeof(int)*n;
 int F[cap];
 ```
 
-Here sizeof(int) is a function (from <stdlib.h>) that returns the size of an int (in bytes). Note that we use sizeof(int) (instead of 4) so that our declaration is architecture independent. That is, it should work fine even if our machine represents ints as 32-bit or 64-bit (or even 128-bits) integers.
+Here sizeof(int) is a function (from stdlib.h) that returns the size of an int (in bytes). Note that we use sizeof(int) (instead of 4) so that our declaration is architecture independent. That is, it should work fine even if our machine represents ints as 32-bit or 64-bit (or even 128-bits) integers.
 
 Now lets take a look at our program again after making the changes.
 ```c
@@ -111,11 +107,24 @@ int* fib(int n) {
 
 Lets compile the code to see what happens now.
 ```output
+cc1: warnings being treated as errors
 fib.c: In function âfibâ:
-fib.c:7: warning: function returns address of local variable
+fib.c:10: error: function returns address of local variable
 ```
 
-We are almost done, with some exception. There is a warning that indicates that a return address is a local variable. Although it is a warning, it must be taken pretty seriously. We note that F is declared locally as an array. As a result, when you leave the scope of the function fib, this variable is no longer available to any calling program. So returning a reference to a local variable that no longer exists is a serious error. Unfortunate thing is that, you will not notice the impact of this error, until you start accessing this return reference in your calling program. So lets write a main program to use our fib function. We have annotated the C code to show you how C code here maps to equivalent C0 code.
+the above output indicates that warnings are treated as errors. This underscores the importance of compiling your code with "safe" options. If we had compiled the code as follows,
+
+```command
+gcc -Wall -Wextra -std=c99 -pedantic -c fib.c
+```
+
+Then we would have seen the following.
+
+```output
+fib.c: In function âfibâ:
+fib.c:10: warning: function returns address of local variable
+```
+Now it is just a warning. But it must be taken pretty seriously. We note that F is declared locally as an array. As a result, when you leave the scope of the function fib, this variable is no longer available to any calling program. So returning a reference to a local variable that no longer exists is a serious error. Unfortunate thing is that if you decide to ignore this warning, you will not notice the impact of this error until you start accessing this returned address in your calling program. So lets write a main program to use our fib function. We have annotated the C code to show you how C code here maps to equivalent C0 code.
 
 ```c
 #include <stdio.h>                 //equivalent to #use <conio>
@@ -130,44 +139,66 @@ int main(int argc, char* argv[]){  //argc and argv[] are command line arguments.
 
 ```
 
-Now lets compile the main program on its own to make sure everything is good to go.
+Now lets compile the fib.c and fibmain.c together to create the executable function a.out. Note again, we do not have the -Werror option (you should always have it. This is just an illustration of what happens if you are not careful)
+
 ```command
-[guna@unix2]$ gcc -c -std=c99 fibmain.c
-[guna@unix2]$ 
+gcc -Wall -Wextra -std=c99 -pedantic fib.c fibmain.c
 ```
-and it shows us that everything is fine as we see no errors. Now lets put all of it together and compile to create the executable file a.out.
-```command
-[guna@unix2 temp]$ gcc -std=c99 fib.c fibmain.c
+
+```output
+cc1: warnings being treated as errors
 fib.c: In function âfibâ:
-fib.c:7: warning: function returns address of local variable
+fib.c:10: warning: function returns address of local variable
+fibmain.c: In function âmainâ:
+fibmain.c:3: warning: unused parameter âargcâ
+fibmain.c:3: warning: unused parameter âargvâ
 ```
 
 Except for the warning, everything looks fine to us. Now the next step is to run the program. We get the following output (not guaranteed that you will get the same if you run this code)
 ```command
 [guna@unix2]$ ./a.out
-0 0 0 0 -647519120 32767 -61140934 32541 16 48 
+0 0 0 0 -1188248704 32767 965242938 32752 16 48
 [guna@unix2]$
 ```
-Clearly, there is something seriously wrong with our code. No one wants to believe that we got the first 10 Fibonacci numbers. So where did we go wrong? This is the price we paid for ignoring the "warning: function returns address of local variable". What our main program prints is content from a location that now may not be a valid location. So how do we fix the error? We rewrite the fib function to return an address of a valid location. That is, instead of declaring a stack array F that is deallocated when the program leaves the function scope of fib, we make F a pointer to an integer and allocate heap memory so we can return the address to that location. 
+Clearly, there is something seriously wrong with our code. No one wants to believe that we got the first 10 Fibonacci numbers. So where did we go wrong? This is the price we paid for ignoring the "warning: function returns address of local variable" and not compiling with the option -Werror. What our main program prints is some content from a location that may not be a valid location. So how do we fix the error? <br>
+We need to rewrite the fib function to return an address of a valid location. That is, instead of declaring a "stack" array F that is deallocated when the program leaves the function scope of fib, we declare a "heap" array and return the address to that location. 
+
 ```c
 #include <stdlib.h>                  //need this library to use calloc
 int* fib(int n) {
  int* F = calloc(sizeof(int),n);     // replaces: int F[sizeof(int)*n];
  F[0] = 0;
  F[1] = 1;
- for (int i = 0; i < n; i++)
+ for (int i = 0; i < n-2; i++)
    F[i+2] = F[i+1] + F[i];
  return F;
 }
 ```
-Now let us compile all modules as follows.
+Now let us compile all modules including the -Werror option as follows. 
 
 ```command
-[guna@unix2]$ gcc -std=c99 fib.c fibmain.c
-[guna@unix2]$ ./a.out
-0 1 1 2 3 5 8 13 21 34 
+cc1: warnings being treated as errors
+fibmain.c: In function âmainâ:
+fibmain.c:3: error: unused parameter âargcâ
+fibmain.c:3: error: unused parameter âargvâ
 ```
 
+Only thing we get now is the error as a result of having unused command line arguments argv and argc. We can remove this from the main
+
+instead of
+```
+int main(int argc, char* argv[])
+```
+
+use
+```
+int main()
+```
+and run the program with a.out to get the following output.
+
+```
+0 1 1 2 3 5 8 13 21 34
+```
 Now that seems like a nice output and we seem to have correctly produced the first 10 Fibonacci numbers.
 There are some few important concepts to note here though. <br>
 --- When we wrote
@@ -187,10 +218,6 @@ calloc(sizeof(int),n);
 alloc_array(int, n);
 ```
 are equivalent and the first argument to calloc is the size of a block (in this case size of an int) and first argument to alloc_array requires *type* of an element<br>
-
-
-
-
 
 <a name="c-pointers">
 ## C pointers         
