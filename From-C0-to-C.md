@@ -99,7 +99,7 @@ int* fib(int n) {
  int F[sizeof(int)*n];
  F[0] = 0;
  F[1] = 1;
- for (int i = 0; i < n; i++)
+ for (int i = 0; i < n-2; i++)
    F[i+2] = F[i+1] + F[i];
  return F;
 }
