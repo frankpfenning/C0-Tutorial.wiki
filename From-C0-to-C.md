@@ -112,7 +112,7 @@ fib.c: In function âfibâ:
 fib.c:10: error: function returns address of local variable
 ```
 
-the above output indicates that warnings are treated as errors. This underscores the importance of compiling your code with "safe" options. If we had compiled the code as follows,
+the above output indicates that warnings are treated as errors. This underscores the importance of compiling your code with "safe" options. If we had compiled the code without the -Werror option as follows,
 
 ```command
 gcc -Wall -Wextra -std=c99 -pedantic -c fib.c
