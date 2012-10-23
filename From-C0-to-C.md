@@ -437,9 +437,9 @@ The above code can resize the block, expand or shrink, as needed. There is no gu
 [^ to index](#wiki-toc)<br>
 
 
-In C0 and C Strings, used for input and output, are sequences of [[characters]].  To mention strings in program they must be enclosed in double quotes, such as: `"Hello World!\n"`. `\n` is a newline character, written as a so-called [[escape sequence|Characters#wiki-escape-sequences]].  There is an empty string, written as `""` which consists of 0 characters. C0 also has a [[string library|Strings#wiki-strings#string-library]] that can be used to perform many string operations. <br>
+In C0 and C, Strings are sequences of [[characters]].  To mention strings in program they must be enclosed in double quotes, such as: `"Hello World!\n"`. `\n` is a newline character, written as a so-called [[escape sequence|Characters#wiki-escape-sequences]].  There is an empty string, written as `""` which consists of 0 characters. C0 also has a [[string library|Strings#wiki-strings#string-library]] that can be used to perform many string operations. <br>
 
-In C0, strings are *immutable*, which means we cannot modify a string once it has been constructed. However, C strings that are represented as null terminated array of characters are "mutable". That is one can easily replace one character of a string with another. Here is an example of creating a new string, allocating memory and mutating the string.
+In C0, strings are *immutable*, meaning we cannot modify a string once it has been constructed. However, C strings that are represented as null terminated array of characters are "mutable". That is one can easily replace one character of a string with another. Here is an example of creating a new string, allocating memory and mutating the string.
 
 ```c
 #include <strings.h>                   //contains strcpy and strlen functions among others
@@ -594,11 +594,12 @@ under development
 [^ to index](#wiki-toc)<br><br>
 
 
-C0 does not have a way to represent "typeless" data. However in C, we can work with type void* to avoid binding a data structure to a particular type at the coding type. A good example would be the development of a generic stack data type. In C0, we defined the elem type and allowed the client to define what elem is. However, the problem was that there can only be one elem type. So if we need a stack of ints and a stack of queues, there is no easy way to code this in C0. Lets take a look how we would do this in C.
+C0 does not have a way to represent "typeless" data. However in C, we can work with type void* to avoid binding data to a particular type at the coding time. A good example would be the development of a generic stack data type. In C0, we defined the elem type and allowed the client to define what elem is. However, the problem was that there can only be one elem type. So if we need a stack of ints and a stack of queues, there is no easy way to code this in C0. Lets take a look how we would do this in C.
 Here is the C code for stack interface as we discussed in class.
 
 ```c0
 typedef void* elem;  <-- changed from int to void*
+typedef int bool;    <--- there is no bool type in C
 /* Interface to stacks of elems */
 typedef struct stack_header* stack;
 bool stack_empty(stack S);	/* O(1) */
@@ -609,7 +610,7 @@ elem pop(stack S)		/* O(1) */
 int stack_size(stack S);	/* O(1) */
 ```
 
-Now the stack is a collection of void*'s. This void* can be cast as an int (assuming sizeof(int) = sizeof(void*)) or another pointer. Now lets take a look at how a client may use this stack both as a stack of ints and a stack of queues.
+This stack is a collection of void*'s. The void\* can be cast as an int (assuming sizeof(int) = sizeof(void*)) or another pointer. Now lets take a look at how a client may use this stack library to define a stack of ints and a stack of queues.
 
 ```c
 /* stack of ints */
@@ -635,7 +636,7 @@ under development
 Input/output(I/O) is fundamental to any programming language. Most programming 
 languages provide libraries that can be used to do I/O operations. In C, I/O operations can be performed by using stdio.h. You are encouraged to type **man stdio.h** at the Unix prompt to read about the standard buffered input/output routines.<br> 
 
-In C, files are treated as streams of data that can come from terminal, hardrive or from an external 
+In C, files are treated as streams of data that can come from terminal, hard drive or from an external 
 storage device such as a tape or a disk. Files can be read as ASCII files or can be treated as 
 binary files. An ASCII file is an array of bytes where each byte is represented using a character in the 
 ASCII table. A binary file is a sequence of bytes and some examples of binary files are sound and image files. To process standard input and output you can use the following references.<br>
