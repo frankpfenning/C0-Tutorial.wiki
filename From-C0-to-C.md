@@ -1064,10 +1064,12 @@ int A[]={1,2,3};
 ```
 
 <h4>Array index out of bounds</h4>
+
 ```c
 int A[]={1,2,3};
 A[3] = 4;        //legal, but just violated the array boundaries. consequences are undefined
 ```  
+
 
 <a name="wiki-c-idioms">
 ## C Idioms
