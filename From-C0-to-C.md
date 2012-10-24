@@ -11,7 +11,7 @@ C0 is a safe subset of C. As we coded C0 programs, we wrote [[contracts|Contract
 6. [Generic Data Types in C](#wiki-generic-data)<br>
 7. [Function Pointers](#wiki-function-pointers)<br>
 8. [File I/O](#wiki-file-io)<br>
-9. [Converting some C0 code](#wiki-convert-c0)<br>
+9. [Converting C0 code to C](#wiki-convert-c0)<br>
 10. [Common Errors](#wiki-common-errors). 
 
 This tutorial is not intended to be a complete guide to learning C. But we hope this will serve as a helpful guide to transition from C0 to C. You can also refer to [C Idioms](#wiki-c-idioms) for some quick reference that can be helpful in completing c0vm assignment. If you find any errors or have suggestions for improvements, please email guna@cs.cmu.edu.
