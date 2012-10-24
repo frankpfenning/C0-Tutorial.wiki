@@ -1068,12 +1068,14 @@ int A[]={1,2,3};
 ```c
 int A[]={1,2,3};
 A[3] = 4;        //legal, but just violated the array boundaries. consequences are undefined
-```  
+```
+
 
 
 <a name="wiki-c-idioms">
 ## C Idioms
 </a>
+[^ to index](#wiki-toc)<br><br>
 
 This section describes a number of C idioms you may find useful in your implementation of the C0VM. This text is modified from original content written by Willam Lovas.
 
