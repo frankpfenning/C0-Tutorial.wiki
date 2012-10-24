@@ -281,11 +281,7 @@ All 4 functions seem to do the same thing, except that we pass the argument ptr 
 
 **In foo3,** argument ptr is passed as a int* const. This means that ptr cannot be changed, but *ptr can be changed. So in this case, int x=10; ptr = &x is illega; while *ptr=x; is legal. <br>
 
-**foo4 **is a combination of foo2 and foo3 actions. That is both ptr and *ptr are constants and cannot be changed by the function meaning both ptr = &x; *ptr=x; are illegal.
-
-
-
-
+**foo4** is a combination of foo2 and foo3 actions. That is both ptr and *ptr are constants and cannot be changed by the function meaning both ptr = &x; *ptr=x; are illegal.
 
 
 
@@ -341,16 +337,13 @@ In general here are number of ways to declare and initialize arrays in C.
 
 
 
-
-
-
 <a name="wiki-allocate-deallocate">
 ## Dynamically allocating and Deallocating Memory in C
 </a>
 
 [^ to index](#wiki-toc)<br>
 
-In C0 you did not worry about the garbage collection. When heap memory was allocated by using alloc or alloc_array, we could count on C0 compiler to clean up the mess when we are done with the heap memory. C0 returns a block of heap memory when you call alloc or alloc_array and it can keep track of your memory allocations and clean them up as needed. But C is quite different. C expect you to clean up your mess. The golden rule in C is "If you allocate it, you must deallocate it". 
+In C0, you did not worry about the garbage collection. When heap memory was allocated using alloc or alloc_array, we could count on C0 compiler to clean up the mess when we are done with the heap memory. C0 returns a block of heap memory when you call alloc or alloc_array and it can keep track of your memory allocations and clean them up as needed. But C is quite different. C expect you to clean up your mess. The golden rule in C is "If you allocate it, you must deallocate it". 
 Lets take a look at some of the functions that can be helpful in allocating and deallocating memory in C.<br>
 If you type the command "man malloc" in a unix shell, you are likely to see an output similar to the following.
 
@@ -423,10 +416,6 @@ void* ptr = calloc(sizeof(int),n);
 ptr = realloc(ptr, sizeof(int)*n*2);            
 ```
 The above code can resize the block, expand or shrink, as needed. There is no guarantee that it will retain the original address, but it does return a pointer to the new block. 
-
-
-
-
 
 
 
@@ -583,9 +572,6 @@ int  x = sum(10,12);  /* direct call to the function  */
 ```
 
 
-under development
-
-
 
 <a name="wiki-generic-data">
 ## Generic Data Types
@@ -707,7 +693,6 @@ All files must be closed. For example we can close the file associated with fp b
 ```c
 fclose(fp);
 ```
-...........under development 
 
 
 <a name="wiki-c-contracts">
@@ -808,14 +793,13 @@ int[] apply_mask(pixel[] A, int width, int height, int[] mask,
 Here is the equivalent C version.
 ```c
 int* apply_mask(pixel A[], int length, int width, int height, int mask[], 
-                 int mask_length, int maskwidth)
+                 int mask_length, int maskwidth) {
   REQUIRES(valid_dimensions(width, height));
   REQUIRES(length == width*height);
   REQUIRES(valid_dimensions(maskwidth, maskwidth));
   REQUIRES(maskwidth % 2 == 1;)  /* must be of odd size */
   REQUIRES(mask_length == maskwidth * maskwidth);
 
-{
   int* B = calloc(sizeof(int), width*height);
   int mdiff = maskwidth/2;	/* rounded down */
   for (int row = 0; row < height; row++)
@@ -966,11 +950,11 @@ gapbuf gapbuf_new(int limit)
 here is the equivalent C code 
 
 ```c
-gapbuf gapbuf_new(int limit) 
+gapbuf gapbuf_new(int limit){ 
 
 //@ensures is_gapbuf(\result);
 //@ensures gapbuf_empty(\result);
-{
+
   REQUIRES(limit > 0);
   gapbuf G = malloc(sizeof(struct gap_buffer));
   ASSERT(G!=NULL);
