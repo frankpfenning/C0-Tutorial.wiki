@@ -4,7 +4,7 @@ C0 is a safe subset of C. As we coded C0 programs, we wrote [[contracts|Contract
 
 
 1. [C pointers](#c-pointers) <br>
-2. [Declaring and Initializing C arrays](#wiki-declare-initialize)<br>
+2. [Declaring, Initializing and Accessing C arrays](#wiki-declare-initialize)<br>
 3. [Memory Allocation and Deallocation](#wiki-allocate-deallocate)<br>
 4. ["contracts" in C](#wiki-c-contracts)<br>
 5. [C strings](#wiki-strings)<br>
@@ -303,7 +303,7 @@ A = &x;
 
 
 <a name="wiki-declare-initialize">
-## Declaring and Initializing C Arrays
+## Declaring, Initializing and Accessing C Arrays
 </a>
 
 [^ to index](#wiki-toc)<br><br>
