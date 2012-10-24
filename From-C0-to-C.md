@@ -358,37 +358,40 @@ Are arrays and pointers are the same in C? So lets take a look at few examples.
 
 ```c
 int *x;
-int y[];
+int y[n];
 ```
 
-The first declares x as a pointer to an integer and second statement declares y as an array of integers of unspecified size. Are x and y equivalent? Yes and no. <br>
+The first declares x as a pointer to an integer and second statement declares y as an array of integers of size n. Are x and y equivalent? Yes and no. <br>
 
 For example it is legal to say
 
 ```c
-x = y;   <--- l-value of x is assigned r-value of y
+x = y;   
 ```
 
 but it is not legal to say
 ```c
-y = x;  <--- l-value of y is assigned r-value of x
+y = x;  
 ```
 
-Since the array y stores a constant pointer, it is illegal to change y. 
+Since the array y stores a constant pointer, it is illegal to change y as illustrated in foo3 function above. 
 
 In general, when we make an assignment such as 
 ```c
 a = b;
 ```
 
-the symbol a in the context means the address of the location a represent (we call this the l-value). The symbol b means, actual content of the address that b represents (we call this the r-value). An l-value is known at the compile time, but r-value may not be known until the run time. In the case of 
-```c
-y = x;  <--- l-value of y is assigned r-value of x
-```
+the symbol a in the context means the address of the location a represent (we call this the l-value). The symbol b means, actual content of the address that b represents (we call this the r-value). An l-value is known at the compile time, but r-value may not be known until the run time. <br>
 
+in general, there are few similarities and differences between arrays and pointers.<br>
+1. A pointer holds the address of data AND an array holds the data itself<br>
+2. A pointer can be allocated a dynamic block of memory at run time AND array sizes are fixed at compile time.<br>
+3. A pointer is commonly used to represent a dynamic data structure (eg: dynamic array) AND array data structure holds fixed number of elements.<br>
+4. A pointer points to anonymous data AND array points to known data (eg: array of ints)<br>
+5. If A is an array and ptr is a pointer, then **sizeof(ptr)** returns the amount of memory needed to hold an address while **sizeof(A)** returns the total bytes allocated for the array A<br>
+6. When passing an array A to a function, we are only passing a pointer to the array. The function is not aware of the sizeof(A) and hence one must always pass the length of A as a function argument.
 
-
-
+In general arrays and pointers can be used interchangeably, but you need to be aware of what is allowed and what is not.  
 
 
 <a name="wiki-allocate-deallocate">
