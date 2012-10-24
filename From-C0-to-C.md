@@ -1205,7 +1205,7 @@ array of stacks we can access the top element of the i-th stack of the array usi
 In fact, the familiar notation 'p->f' for accessing a struct field through a pointer p is just syntactic sugar for '(*p).f', and since array indexing is just syntactic sugar for pointer arithmetic. The above expression really amounts to 
 
 ```c
-...(*(stack_array+i)).top... 
+   ...(*(stack_array+i)).top... 
     or 
    (stack_array+i)->top.
 ```
@@ -1231,6 +1231,7 @@ plus however much space you want for the array.  For instance:
         struct c0_array *a = xcalloc(1, sizeof(struct c0_array) + 23);
 ```
 
+
 where xcalloc is a safe version of calloc. The above code allocates space for the c0 representation of an array containing 23 bytes, perhaps a char array.  The fields can be accessed as usual using struct-pointer notation:
 
 ```c
@@ -1238,6 +1239,7 @@ where xcalloc is a safe version of calloc. The above code allocates space for th
         a->elt_size = 1;
         ... a->elems[17] ...
 ```
+
 An alternative that would be equivalent under most implementations is to simply allocate sizeof(int) bytes for the first int plus sizeof(int) bytes for the second int plus 23 bytes for the array, giving you a block of memory laid out as follows:
 
 ```c
