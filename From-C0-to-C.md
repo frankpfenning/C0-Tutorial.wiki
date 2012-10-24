@@ -760,7 +760,7 @@ char* string_reverse(char* str, int length) {
 ```
 There are few things to note here. The REQUIRES and ENSURES are just macro replacements that are included within the function body {...}. We do not have a way to check loop_invariants in C, but still ASSERTS can be included within the loop to check expected conditions.
 
-under development   
+   
 
 <a name="wiki-convert-c0">
 ## converting some C0 code
@@ -1083,8 +1083,7 @@ int A[]={1,2,3};
 ```c
 int A[]={1,2,3};
 A[3] = 4;        //legal, but just violated the array boundaries. consequences are undefined
-```
-under development  
+```  
 
 <a name="wiki-c-idioms">
 ## C Idioms
@@ -1209,7 +1208,8 @@ In C0 and in much of our C programming, we have accessed structs through pointer
 
 ```
 
-Sometimes it is convenient to access structs directly, though, like when they're stored in an array.  To access a field f of a struct expression e, one uses the syntax 'e.f'.
+Sometimes it is convenient to access structs directly, though, like when they're stored in an array.  To access a field f of a struct expression e, one uses the syntax 'e.f'. For example, if stack_array is an
+array of stacks we can access the top element of the i-th stack of the array using stack_array[i].top
 
 ```c
         stack stack_array[] = ...
@@ -1218,17 +1218,19 @@ Sometimes it is convenient to access structs directly, though, like when they're
 
 ```
 
-In fact, the familiar notation 'p->f' for accessing a struct field through a pointer p is just syntactic sugar for '(*p).f', and since array indexing is just syntactic sugar for pointer arithmetic, the above expression really amounts to 
+In fact, the familiar notation 'p->f' for accessing a struct field through a pointer p is just syntactic sugar for '(*p).f', and since array indexing is just syntactic sugar for pointer arithmetic. The above expression really amounts to 
 
 ```c
-'(*(stack_array+i)).top', or (stack_array+i)->top.
+...(*(stack_array+i)).top... 
+    or 
+   (stack_array+i)->top.
 ```
 
 Accessing structs directly will be useful when dealing with various pools.
 
 ### 3. Flexible array members
 
-Usually, structs aren't allowed to contain arrays directly, only pointers, but C99 allows the last member of a struct to be an array of unknown size. Just as with stack-allocated arrays, the array will be contiguous in memory with the earlier struct elements.  Flexible array members are used by the "bare" C0 runtime to implement the struct c0_array, an array stored with its length and the size of its elements:
+Usually, structs aren't allowed to contain arrays directly, only pointers, but C99 allows the last member of a struct to be an array of an unknown size. Just as with stack-allocated arrays, the array will be contiguous in memory with the earlier struct elements.  Flexible array members are used by the "bare" C0 run time to implement the struct c0_array, an array stored with its length and the size of its elements:
 
 ```c
         struct c0_array {
@@ -1245,7 +1247,7 @@ plus however much space you want for the array.  For instance:
         struct c0_array *a = xcalloc(1, sizeof(struct c0_array) + 23);
 ```
 
-allocates space for the c0 representation of an array containing 23 bytes, perhaps a char array.  The fields can be accessed as usual using struct-pointer notation:
+where xcalloc is a safe version of calloc. The above code allocates space for the c0 representation of an array containing 23 bytes, perhaps a char array.  The fields can be accessed as usual using struct-pointer notation:
 
 ```c
         a->count = 23;
@@ -1255,24 +1257,21 @@ allocates space for the c0 representation of an array containing 23 bytes, perha
 An alternative that would be equivalent under most implementations is to simply allocate sizeof(int) bytes for the first int plus sizeof(int) bytes for the second int plus 23 bytes for the array, giving you a block of memory laid out as follows:
 
 ```c
-        [<- 4b ->][<- 4b ->][<--------- 23 bytes --------->]
+        [<- 4bytes ->][<- 4bytes ->][<--------- 23 bytes --------->]
 ```
 
 Using a struct with a flexible array member offers the advantage of being able to access the non-flexible fields by name.
 
 ### 4. Casting pointers <-> integers, signed <-> unsigned
 
-C99 leaves the behavior of casting pointers to integral types and the representation of signed integers up to the implementation -- they are both "implementation-defined" behaviors.  For this assignment, we look   to GCC's documentation:
+C99 leaves the behavior of casting pointers to integral types and the representation of signed integers up to the implementation. They are both "implementation-defined" behaviors. Please refer to gcc documentation:
 <br>
 GCC supports only two's complement integer types, and all bit patterns are ordinary values.
 (from  http://gcc.gnu.org/onlinedocs/gcc-4.3.5/gcc/Integers-implementation.html#Integers-implementation)
-<br>
-A cast from pointer to integer discards most-significant bits if the pointer representation is larger than the integer type, sign-extends. if the pointer representation is smaller than the integer type,otherwise the bits are unchanged.
 
 <br>
 
-A cast from integer to pointer discards most-significant bits if the pointer representation is smaller than the integer type, extends according to the signedness of the integer type if the pointer representation is larger than the integer type, otherwise the bits are unchanged.
-            (from http://gcc.gnu.org/onlinedocs/gcc-4.3.5/gcc/Arrays-and-pointers-implementation.html#Arrays-and-pointers-implementation)
+A cast from integer to pointer discards most-significant bits if the pointer representation is smaller than the integer type, extends according to the signedness of the integer type if the pointer representation is larger than the integer type, otherwise the bits are unchanged(from http://gcc.gnu.org/onlinedocs/gcc-4.3.5/gcc/Arrays-and-pointers-implementation.html#Arrays-and-pointers-implementation)
 
 We encourage you to leverage these implementation decisions to implement reliable signed modular arithmetic using unsigned modular arithmetic and to store integer types directly onto a stack that holds elements of type void \*.
 
