@@ -792,7 +792,7 @@ int[] apply_mask(pixel[] A, int width, int height, int[] mask,
 
 Here is the equivalent C version.
 ```c
-int* apply_mask(pixel A[], int length, int width, int height, int mask[], 
+int* apply_mask(pixel A[], int A_length, int width, int height, int mask[], 
                  int mask_length, int maskwidth) {
   REQUIRES(valid_dimensions(width, height));
   REQUIRES(length == width*height);
