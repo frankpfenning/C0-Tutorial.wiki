@@ -57,7 +57,7 @@ It tells us that there is an error in line 1. So lets look at line 1 of the prog
 int[] fib(int n) {
 ```
 
-This has to do with how you return an array in C. C treats arrays just as pointers with no knowledge of its size. A reference to an array in C is simply a pointer to the first element in the array. Since the array you want to return is an array of integers, we can think of the return type of the function as int*. So we change the line 1 of the program as follows.
+This has to do with how you return an array in C. int[] is not a type in C and it treats array just as a pointer with no knowledge of its size. You can return a reference to the fib array as a pointer. So we return a pointer to an integer array typed as int*. Change the line 1 of the program as follows.
 
 ```c0
 int* fib(int n) {
