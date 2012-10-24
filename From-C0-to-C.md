@@ -279,7 +279,24 @@ All 4 functions seem to do the same thing, except that we pass the argument ptr 
 
 **In foo2,** argument ptr is passed, but as a const int*. This means that *ptr cannot be changed inside the function body. Therefore *ptr=10 is an illegal statement that will be flagged by the compiler. However, one can access the value *ptr for other purposes. For example, it is legal to say int x = *ptr + 1; inside the function body. This is an important thing to remember. That is, you can pass a pointer ptr to a function without having to worry about *ptr being changed by the function. This allows us to efficiently pass an address of a variable (or large struct) to a function while keeping the content secure.<br>
 
-**In foo3,** argument ptr is passed as a int* const. This means that ptr cannot be changed, but *ptr can be changed. So in this case, int x=10; ptr = &x is illega; while *ptr=x; is legal. <br>
+**In foo3,** argument ptr is passed as a int* const. This means that ptr cannot be changed, but *ptr can be changed. So in this case, 
+
+```c
+int x=10; ptr = &x;  <-- is illegal; 
+*ptr=x;              <-- is legal. 
+```
+
+A good example of a pointer that cannot be changed is an array in C. When we declare arrays in C
+```
+int A[n];
+```
+
+we can think of A as a pointer to the beginning of the memory where array is stored. So we can access and change A[i] which is equivalent to *(A+i). However, we cannot change A for example by assigning
+```
+int x=10;
+int A[n];
+A = &x;
+```
 
 **foo4** is a combination of foo2 and foo3 actions. That is both ptr and *ptr are constants and cannot be changed by the function meaning both ptr = &x; *ptr=x; are illegal.
 
@@ -334,6 +351,43 @@ In general here are number of ways to declare and initialize arrays in C.
  int* F = malloc(sizeof(int)*n);   //same as calloc, but unlike calloc array is NOT initialize to 0
 
 ```
+
+### Arrays and Pointers
+
+Are arrays and pointers are the same in C? So lets take a look at few examples.
+
+```c
+int *x;
+int y[];
+```
+
+The first declares x as a pointer to an integer and second statement declares y as an array of integers of unspecified size. Are x and y equivalent? Yes and no. <br>
+
+For example it is legal to say
+
+```c
+x = y;   <--- l-value of x is assigned r-value of y
+```
+
+but it is not legal to say
+```c
+y = x;  <--- l-value of y is assigned r-value of x
+```
+
+Since the array y stores a constant pointer, it is illegal to change y. 
+
+In general, when we make an assignment such as 
+```c
+a = b;
+```
+
+the symbol a in the context means the address of the location a represent (we call this the l-value). The symbol b means, actual content of the address that b represents (we call this the r-value). An l-value is known at the compile time, but r-value may not be known until the run time. In the case of 
+```c
+y = x;  <--- l-value of y is assigned r-value of x
+```
+
+
+
 
 
 
@@ -609,7 +663,7 @@ queue Q = new_queue();  <-- Q is really a pointer
 push(stack_of_queues, (elem)Q);
 ```
 
-under development 
+
 
 
 <a name="wiki-file-io">
