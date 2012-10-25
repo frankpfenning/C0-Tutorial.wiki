@@ -231,7 +231,7 @@ Pointer is an address in the memory. We can declare a pointer as
 int *ptr;  /* note that  int* ptr and int * ptr and int *ptr are all equivalent */
 ```
 
-and initialize a pointer by allocating memory as follows. This allocates memory to hold a singe integer.
+and initialize a pointer by allocating memory as follows. This allocates memory to hold a single integer.
 
 ```c
 ptr = (int*)calloc(sizeof(int),1)
@@ -243,7 +243,7 @@ Altogether, we can write the following to declare, allocate and initialize the p
 int *ptr = (int*)calloc(sizeof(int),1);
 ```
 
-Now ptr is a pointer to a block of memory that is large enough to hold one integer. We hope by now, you understand the difference between pointer and "pointee". A pointer is an address of a memory location. "Pointee" is the content stored at that address. Meaning, if ptr is the pointer, then *ptr is the "pointee".
+Now ptr points to a block of memory that is large enough to hold one integer. We hope by now, you understand the difference between pointer and "pointee". A pointer is an address of a memory location. "Pointee" is the content stored at that address. Meaning, if ptr is the pointer, then *ptr is the "pointee".
 
 
 Lets say we need to initialize the "pointee". Here is how we do this.
@@ -253,7 +253,18 @@ Lets say we need to initialize the "pointee". Here is how we do this.
 ```
 
 ### Passing a pointer to a function
-Passing a pointer to a function is a great way to exploit the efficiency of passing addresses of variables or large structs into functions. When passing an argument to a function, it makes a copy of the variable content in the function stack. If the size of the variable is "large", this can lead to unnecessarily copying data during function executions. We can reduce this overhead by passing a copy of an address (or a pointer) instead of the copy of the variable content (can be large). For example, assume that we have declared the following struct in our code.
+Passing a pointer to a function as an argument is a great way to exploit the efficiency of passing addresses of variables or large structs into functions. We always pass a copy of a variable to a function. 
+
+```c
+void foo1(int x);  <--- prototype of a function
+void foo2(int* ptr);  <---- prototype of a function
+
+int x=10;
+foo1(x);    <--- passes a copy of 10 into function foo1
+foo2(&x);   <--- passes a copy of the address of x into foo2. 
+```
+
+in the first case, foo1 only gets a copy of x. It cannot change the value of x. In the second case, foo2 gets a copy of the address of x, so it can dereference and change the content of x. Passing the address of a variable is a great way to increase the efficiency of your program. For example, if the size of the variable is "large", this can lead to unnecessarily copying data during function executions. Instead we can reduce this overhead by passing a copy of an address (or a pointer) instead of the copy of the variable. Here is an example, assume that we have declared the following struct in our code.
 
 ```c
 struct large_recd {
