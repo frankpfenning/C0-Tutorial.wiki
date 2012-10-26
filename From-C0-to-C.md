@@ -796,6 +796,35 @@ int  x = sum(10,12);  /* direct call to the function  */
  int x = (*fn)(12,10);  /* call to the function through a pointer */
 ```
 
+### An array of function pointers
+
+When implementing VM, our code need to call the specific function to execute the instruction represented by the byte code. For example, you may use a function native_print that takes an array of void\*'s and returns a void\*. 
+
+```c
+void *native_print(void **args) 
+```
+
+You may have a number of similar functions. That is, functions that takes a void** and returns a void*. How would we represent all these functions conveniently. Since all such functions have very similar prototype declarations, we can start by defining a type to represent such a function. For example, we define a type native_fn as follows.
+
+```c
+typedef void *(*native_fn)(void **);
+```
+
+So now we can define an array of such function pointers as follows.
+
+```c
+native_fn native_function_table[NATIVE_FUNCTION_COUNT]
+```
+
+where native_function_table is an array of native_fn types that happens to be function pointers to functions such as 
+
+```c
+void *native_print(void **args); 
+```
+
+So for example if a pointer to the function native_print can be stored at the i-th index of the native_function_table as native_function_table[i].
+<br>
+As illustrated in the above example, it makes it extremely elegant to call a function from an array of function pointers, when different functions needs to be called from a say, eval function. You will be able to experience functions pointers in the VM assignment.
 
 
 <a name="wiki-generic-data">
