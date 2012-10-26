@@ -606,7 +606,6 @@ here is the valgrind output we get. It indicates that 10 bytes of memory id defi
 To avoid this memory leak, we should have properly deallocated the heap memory before exit. For example we should free the ptr memory before exiting as follows.
 
 ```c
-```c
 #include <stdlib.h>
 #include <assert.h>
 int main(){
