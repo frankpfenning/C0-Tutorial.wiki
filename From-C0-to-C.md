@@ -553,7 +553,92 @@ Then run the code with valgrind enabled as follows
 % valgrind --tool=memcheck --leak-check=full ./a.out 
 ```
 
-In addition to memcheck, valgrind has many other tools to check the use of functions, cache events etc. For now, we are only interested in making sure our programs don’t leak memory. Lets consider a simple example of program memory leaks.
+In addition to memcheck, valgrind has many other tools to check the use of functions, cache events etc. For now, we are only interested in making sure our programs don’t leak memory. Lets consider an example where program memory leaks occur. We detect the leaks using valgrind. Lets look at this code.
+
+```c
+#include <stdlib.h>
+#include <assert.h>
+int main(){
+  int* ptr = malloc(10);
+  assert(ptr!=NULL);
+  /* some code here */
+  ptr = NULL;
+  return 0;
+}
+```
+
+Close inspection of the above code will inform you why this code leaks memory. But let us compile and run with valgrind to detect any memory leaks.
+
+```command
+gcc -Wall -Wextra -std=c99 -pedantic -Werror filename.c
+valgrind --tool=memcheck --leak-check=full ./a.out
+```
+
+here is the valgrind output we get. It indicates that 10 bytes of memory id definitely lost. Now how would you avoid any memory leaks?
+
+```output
+[guna@unix1 ~]$ valgrind --tool=memcheck --leak-check=full ./a.out
+==7826== Memcheck, a memory error detector
+==7826== Copyright (C) 2002-2010, and GNU GPL'd, by Julian Seward et al.
+==7826== Using Valgrind-3.6.0 and LibVEX; rerun with -h for copyright info
+==7826== Command: ./a.out
+==7826== 
+==7826== 
+==7826== HEAP SUMMARY:
+==7826==     in use at exit: 10 bytes in 1 blocks
+==7826==   total heap usage: 1 allocs, 0 frees, 10 bytes allocated
+==7826== 
+==7826== 10 bytes in 1 blocks are definitely lost in loss record 1 of 1
+==7826==    at 0x4C26FDE: malloc (vg_replace_malloc.c:236)
+==7826==    by 0x4004D5: main (in /afs/andrew.cmu.edu/usr20/guna/a.out)
+==7826== 
+==7826== LEAK SUMMARY:
+==7826==    definitely lost: 10 bytes in 1 blocks
+==7826==    indirectly lost: 0 bytes in 0 blocks
+==7826==      possibly lost: 0 bytes in 0 blocks
+==7826==    still reachable: 0 bytes in 0 blocks
+==7826==         suppressed: 0 bytes in 0 blocks
+==7826== 
+==7826== For counts of detected and suppressed errors, rerun with: -v
+==7826== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 6 from 6)
+```
+
+To avoid this memory leak, we should have properly deallocated the heap memory before exit. For example we should free the ptr memory before exiting as follows.
+
+```c
+```c
+#include <stdlib.h>
+#include <assert.h>
+int main(){
+  int* ptr = malloc(10);
+  assert(ptr!=NULL);
+  /* some code here */
+  free(ptr);
+  ptr = NULL;
+  return 0;
+}
+``` 
+
+now if we compile and run the code with valgrind, we will get the following valgrind report.
+
+```output
+==8268== Memcheck, a memory error detector
+==8268== Copyright (C) 2002-2010, and GNU GPL'd, by Julian Seward et al.
+==8268== Using Valgrind-3.6.0 and LibVEX; rerun with -h for copyright info
+==8268== Command: ./a.out
+==8268== 
+==8268== 
+==8268== HEAP SUMMARY:
+==8268==     in use at exit: 0 bytes in 0 blocks
+==8268==   total heap usage: 1 allocs, 1 frees, 10 bytes allocated
+==8268== 
+==8268== All heap blocks were freed -- no leaks are possible
+==8268== 
+==8268== For counts of detected and suppressed errors, rerun with: -v
+==8268== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 6 from 6)
+```
+
+The above indicates that all heap memory were freed. So we have a clean report.
 
 
 
