@@ -618,7 +618,10 @@ int main(){
 }
 ``` 
 
+
 now if we compile and run the code with valgrind, we will get the following valgrind report.
+
+
 
 ```output
 ==8268== Memcheck, a memory error detector
