@@ -6,13 +6,15 @@ C0 is a safe subset of C. As we coded C0 programs, we wrote [[contracts|Contract
 1. [C pointers](#c-pointers) <br>
 2. [Declaring, Initializing and Accessing C arrays](#wiki-declare-initialize)<br>
 3. [Memory Allocation and Deallocation](#wiki-allocate-deallocate)<br>
-4. ["contracts" in C](#wiki-c-contracts)<br>
-5. [C strings](#wiki-strings)<br>
-6. [Generic Data Types in C](#wiki-generic-data)<br>
-7. [Function Pointers](#wiki-function-pointers)<br>
-8. [File I/O](#wiki-file-io)<br>
-9. [Converting C0 code to C](#wiki-convert-c0)<br>
-10. [Common Errors](#wiki-common-errors). 
+4. [Using valgrind](#wiki-using-valgrind)<br>
+5. ["contracts" in C](#wiki-c-contracts)<br>
+6. [C strings](#wiki-strings)<br>
+7. [Generic Data Types in C](#wiki-generic-data)<br>
+8. [Function Pointers](#wiki-function-pointers)<br>
+9. [File I/O](#wiki-file-io)<br>
+10. [Converting C0 code to C](#wiki-convert-c0)<br>
+11. [Common Errors](#wiki-common-errors)
+12. [C Idioms](#wiki-c-idioms) 
 
 This tutorial is not intended to be a complete guide to learning C. But we hope this will serve as a helpful guide to transition from C0 to C. You can also refer to [C Idioms](#wiki-c-idioms) for some quick reference that can be helpful in completing c0vm assignment. If you find any errors or have suggestions for improvements, please email guna@cs.cmu.edu.
 
@@ -484,6 +486,74 @@ void* ptr = calloc(sizeof(int),n);
 ptr = realloc(ptr, sizeof(int)*n*2);            
 ```
 The above code can resize the block, expand or shrink, as needed. There is no guarantee that it will retain the original address, but it does return a pointer to the new block. 
+
+
+<a name="wiki-using-valgrind">
+## Using valgrind to detect memory leaks
+</a>
+
+[^ to index](#wiki-toc)<br>
+
+There are tools that detects and reports memory leaks. The most widely used tool is called “valgrind”. The Valgrind home page is at http://www.valgrind.org and you can find many resources on Valgrind there. To learn more about valgrind on unix, type 
+```command
+% man valgrind 
+```
+
+and you will see something as follows
+
+```output
+VALGRIND(1)                      Release 3.6.0                     VALGRIND(1)
+
+NAME
+       valgrind - a suite of tools for debugging and profiling
+       programs
+
+SYNOPSIS
+       valgrind [valgrind-options] [your-program]
+                [your-program-options]
+
+DESCRIPTION
+       Valgrind is a flexible program for debugging and profiling
+       Linux executables. It consists of a core, which provides a
+       synthetic CPU in software, and a series of debugging and
+       profiling tools. The architecture is modular, so that new
+       tools can be created easily and without disturbing the
+       existing structure.
+
+       Some of the options described below work with all Valgrind
+       tools, and some only work with a few or one. The section
+       MEMCHECK OPTIONS and those below it describe tool-specific
+       options.
+       ...ctd
+```
+
+valgrind is a set of tools for debugging and profiling programs. 
+### INVOCATION 
+valgrind is typically invoked as follows: 
+
+```command
+valgrind program args
+```
+ 
+This runs program (with arguments args) under valgrind using the memcheck tool. memcheck performs a range of memory checking functions, including detecting accesses to uninitialized memory, misuse of allocated memory (double frees, access after free, etc.) and detecting memory leaks.<br><br>
+ 
+To use a different tool, use the --tool option: 
+```command
+valgrind --tool=toolname program args
+```
+  
+To use valgrind on linux, first compile your code as
+
+```command 
+% gcc -Wall -Wextra -std=c99 -pedantic -Werror <files...> 
+```
+ 
+Then run the code with valgrind enabled as follows
+```command
+% valgrind --tool=memcheck --leak-check=full ./a.out 
+```
+
+In addition to memcheck, valgrind has many other tools to check the use of functions, cache events etc. For now, we are only interested in making sure our programs don’t leak memory. Lets consider a simple example of program memory leaks.
 
 
 
