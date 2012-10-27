@@ -865,6 +865,7 @@ int stack_size(stack S);	/* O(1) */
 This stack is a collection of void*'s. The void\* can be cast as an int (assuming sizeof(int) = sizeof(void*)) or another pointer. Now lets take a look at how a client may use this stack library to define a stack of ints and a stack of queues.
 
 ```c
+typedef void* elem;
 /* stack of ints */
 stack int_stack = stack_new();
 push(int_stack, (elem)12);
