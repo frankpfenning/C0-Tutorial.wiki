@@ -866,13 +866,13 @@ This stack is a collection of void*'s. The void\* can be cast as an int (assumin
 
 ```c
 /* stack of ints */
-stack S = stack_new();
-push(S, (elem)12);
-push(S, (elem)15);
+stack int_stack = stack_new();
+push(int_stack, (elem)12);
+push(int_stack, (elem)15);
 /* stack of queues */
-stack stack_of_queues = stack_new();
+stack queue_stack = stack_new();
 queue Q = new_queue();  <-- Q is really a pointer
-push(stack_of_queues, (elem)Q);
+push(queue_stack, (elem)Q);
 ```
 
 
