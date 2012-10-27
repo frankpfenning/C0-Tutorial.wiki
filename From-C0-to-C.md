@@ -34,7 +34,7 @@ int[] fib(int n)
 }
 ```
 
-To compile this code as a C program we use gcc compiler (or gnu c compiler). We recommend that you always use the following sequence of commands to compile C programs.
+To compile this code as a C program we use gnu c compiler or simply known as gcc. We recommend that you always use the following sequence of commands to compile C programs.
 
 ```c
 gcc -Wall -Wextra -std=c99 -pedantic -Werror <files...> 
