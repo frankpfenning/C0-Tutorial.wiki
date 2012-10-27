@@ -635,9 +635,7 @@ Note that just making ptr=NULL does not free the memory. It only set the value o
 After adding free(ptr) we compile and run the code with valgrind to get the following valgrind report.
 
 ```c
-```
 
-```output
 ==8268== Memcheck, a memory error detector
 ==8268== Copyright (C) 2002-2010, and GNU GPL'd, by Julian Seward et al.
 ==8268== Using Valgrind-3.6.0 and LibVEX; rerun with -h for copyright info
