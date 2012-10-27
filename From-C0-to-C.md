@@ -585,7 +585,7 @@ gcc -Wall -Wextra -std=c99 -pedantic -Werror filename.c
 valgrind --tool=memcheck --leak-check=full ./a.out
 ```
 
-here is the valgrind output we get. It indicates that 10 bytes of memory id definitely lost. Now how would you avoid any memory leaks?
+here is the valgrind output we get. It indicates that 10 bytes of memory is definitely lost. Now how would you avoid any memory leaks?
 
 ```output
 [guna@unix1 ~]$ valgrind --tool=memcheck --leak-check=full ./a.out
