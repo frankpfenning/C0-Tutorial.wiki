@@ -40,14 +40,14 @@ To compile this code as a C program we use gnu c compiler or simply known as gcc
 gcc -Wall -Wextra -std=c99 -pedantic -Werror <files...> 
 ```
 
-There are few things that we need to understand in the above command line. Compiling with -Wall -Wextra, a warning will be generated if any variable is unused, and when compiling with -Werror, that warning turns into an error. -pedantic options and c99 options are always recommended. Also you will need to add -c if you are just compiling fib.c without a main program.<br>
+There are few things that we need to understand about the above command line. When we compile with -Wall -Wextra, a warning will be generated if any variable is unused. When we add -Werror, that warning turns into an error. The options -pedantic and compiling in c99 mode are always recommended. Also you will need to add -c if you are just compiling fib.c without a main program.<br>
 
-Suppose you name the file that contains fib function fib.c and compile with gcc (with -c option) as follows. 
+Suppose you name the file that contains fib function fib.c. Compile with gcc (with -c option) as follows. 
 
 ```command
 gcc -Wall -Wextra -std=c99 -pedantic -Werror -c fib.c
 ```
-you will note the following error as a result.
+This creates the object file fib.o but not a.out. You will note the following error.
 
 ```output
 fib.c:1: error: expected identifier or â(â before â[â token
@@ -59,7 +59,7 @@ It tells us that there is an error in line 1. So lets look at line 1 of the prog
 int[] fib(int n) {
 ```
 
-This has to do with how you return an array in C. int[] is not a type in C and it treats array just as a pointer with no knowledge of its size. You can return a reference to the fib array as a pointer. So we return a pointer to an integer array typed as int*. Change the line 1 of the program as follows.
+This has to do with how you return an array in C. int[] is not a type in C and function must return a pointer to the array without any knowledge of its size. So we return a pointer to the beginning of an integer array typed as int*. Therefore change the line 1 of the program as follows.
 
 ```c0
 int* fib(int n) {
@@ -75,7 +75,7 @@ fib.c:6: error: (Each undeclared identifier is reported only once
 fib.c:6: error: for each function it appears in.)
 ```
 
-Unfortunately, the list of errors given above do not tell us much. So lets try to understand some differences between C0 and C first. The first thing we notice is how arrays are declared in C0. Here we define an array that can hold n integers and we call it F. In C0, it keeps track of array type and its length(for contract checking). 
+Unfortunately, the list of errors given above do not tell us much. So lets try to understand some differences and similarities between C0 and C first. The first thing we note is how arrays are declared in C0. We use alloc_array(int,n) to define an array that can hold n integers and we call it F. In C0, it keeps track of array type and its length(for contract checking). 
 
 ```c0
 int[] F = alloc_array(int, n);
@@ -89,8 +89,8 @@ int F[sizeof(int)*n];
 We use sizeof(int) to find out how many bytes are needed for each integer and then allocate an array to hold n such integers. Now, if you are overwhelmed by the syntax above, we can also express requirements as follows.
 
 ```c
-int cap = sizeof(int)*n;
-int F[cap];
+int size = sizeof(int)*n;
+int F[size];
 ```
 
 Here sizeof(int) is a function (from stdlib.h) that returns the size of an int (in bytes). Note that we use sizeof(int) (instead of 4) so that our declaration is architecture independent. That is, it should work fine even if our machine represents ints as 32-bit or 64-bit (or even 128-bits) integers.
@@ -126,12 +126,12 @@ Then we would have seen the following.
 fib.c: In function âfibâ:
 fib.c:10: warning: function returns address of local variable
 ```
-Now it is just a warning. But it must be taken pretty seriously. We note that F is declared locally as an array. As a result, when you leave the scope of the function fib, this variable is no longer available to any calling program. So returning a reference to a local variable that no longer exists is a serious error. Unfortunate thing is that if you decide to ignore this warning, you will not notice the impact of this error until you start accessing this returned address in your calling program. So lets write a main program to use our fib function. We have annotated the C code to show you how C code here maps to equivalent C0 code.
+Now it is just a warning. But it must be taken pretty seriously. We note that F is declared locally as an array. As a result, when you leave the scope of the function fib, this variable is no longer available to any calling program. Returning a reference to a local variable that no longer exists is a serious error. Unfortunate thing is that if you decide to ignore this warning, you will not notice the impact of this error until you start accessing this returned address in your calling program. So lets write a main program to use our fib function. We have annotated the C code to show you how C code here maps to equivalent C0 code.
 
 ```c
 #include <stdio.h>                 //equivalent to #use <conio>
 int* fib(int);                     //a prototype declaration of a function that is referenced in main. 
-int main(int argc, char* argv[]){  //argc and argv[] are command line arguments. See ...
+int main(int argc, char* argv[]){  //argc and argv[] are command line arguments. 
   int* F = fib(10);                //fib returns a pointer to an int array. Assigned to F
   for (int i=0; i<10; i++)
     printf("%d ", F[i]);           //printing the values of the array 
@@ -141,7 +141,7 @@ int main(int argc, char* argv[]){  //argc and argv[] are command line arguments.
 
 ```
 
-Now lets compile the fib.c and fibmain.c together to create the executable function a.out. Note again, we do not have the -Werror option (you should always have it. This is just an illustration of what happens if you are not careful)
+Now lets compile fib.c and fibmain.c together to create the executable file a.out. Note again, we do not have the -Werror option (you should always have it. This is just an illustration of what happens if you are not careful)
 
 ```command
 gcc -Wall -Wextra -std=c99 -pedantic fib.c fibmain.c
@@ -156,7 +156,7 @@ fibmain.c:3: warning: unused parameter âargcâ
 fibmain.c:3: warning: unused parameter âargvâ
 ```
 
-Except for the warning, everything looks fine to us. Now the next step is to run the program. We get the following output (not guaranteed that you will get the same if you run this code)
+Except for the warnings, everything looks fine to us. Now the next step is to run the program. We get the following output (not guaranteed that you will get the same output if you run this code)
 ```command
 [guna@unix2]$ ./a.out
 0 0 0 0 -1188248704 32767 965242938 32752 16 48
@@ -167,8 +167,11 @@ We need to rewrite the fib function to return an address of a valid location. Th
 
 ```c
 #include <stdlib.h>                  //need this library to use calloc
+#include <assert.h>
+
 int* fib(int n) {
  int* F = calloc(sizeof(int),n);     // replaces: int F[sizeof(int)*n];
+ assert(F!=NULL);
  F[0] = 0;
  F[1] = 1;
  for (int i = 0; i < n-2; i++)
@@ -176,7 +179,7 @@ int* fib(int n) {
  return F;
 }
 ```
-Now let us compile all modules including the -Werror option as follows. 
+Now let us compile all modules with the -Werror option as follows. 
 
 ```command
 cc1: warnings being treated as errors
@@ -185,18 +188,18 @@ fibmain.c:3: error: unused parameter âargcâ
 fibmain.c:3: error: unused parameter âargvâ
 ```
 
-Only thing we get now is the error as a result of having unused command line arguments argv and argc. We can remove this from the main
+Only thing we get now is the error as a result of having unused command line arguments argv and argc. We can remove argc and argv from the main, since we did not use them this time.
 
 instead of
 ```
 int main(int argc, char* argv[])
 ```
 
-use
+you can use
 ```
 int main()
 ```
-and run the program with a.out to get the following output.
+compile and run the program using a.out to get the following output.
 
 ```
 0 1 1 2 3 5 8 13 21 34
@@ -216,10 +219,10 @@ we allocated memory from the heap. Since heap memory is not deallocated when you
 
 --- we note that 
 ```code
-calloc(sizeof(int),n);
-alloc_array(int, n);
+calloc(sizeof(int),n);  <-- c ways of allocating an array
+alloc_array(int, n);    <-- c0 way of allocating the array
 ```
-are equivalent and the first argument to calloc is the size of a block (in this case size of an int) and first argument to alloc_array requires *type* of an element<br>
+are equivalent. The first argument to calloc is the size of a block (in this case size of an int) and first argument to alloc_array requires *type* of an element<br>. We already note that c does not know the type of the elements you are planning to store in the array, but it only needs to know how much memory to allocate.
 
 <a name="c-pointers">
 ## C pointers         
@@ -230,10 +233,10 @@ are equivalent and the first argument to calloc is the size of a block (in this 
 Pointer is an address in the memory. We can declare a pointer as
 
 ```c
-int *ptr;  /* note that  int* ptr and int * ptr and int *ptr are all equivalent */
+int *ptr;  /* int* ptr , int * ptr , int *ptr  are all equivalent */
 ```
 
-and initialize a pointer by allocating memory as follows. This allocates memory to hold a single integer.
+and initialize a pointer by allocating memory as follows. Allocate memory to hold a single integer.
 
 ```c
 ptr = (int*)calloc(sizeof(int),1)
@@ -247,7 +250,6 @@ int *ptr = (int*)calloc(sizeof(int),1);
 
 Now ptr points to a block of memory that is large enough to hold one integer. We hope by now, you understand the difference between pointer and "pointee". A pointer is an address of a memory location. "Pointee" is the content stored at that address. Meaning, if ptr is the pointer, then *ptr is the "pointee".
 
-
 Lets say we need to initialize the "pointee". Here is how we do this.
 
 ```c
@@ -255,7 +257,7 @@ Lets say we need to initialize the "pointee". Here is how we do this.
 ```
 
 ### Passing a pointer to a function
-Passing a pointer to a function as an argument is a great way to exploit the efficiency of passing addresses of variables or large structs into functions. We always pass a copy of a variable to a function. 
+Passing a pointer to a function as an argument is a great way to exploit the efficiency of passing addresses of variables or large structs into functions. Arguments to functions are always passed by value. That is, you provide a copy of the value of the variable to the function. Now that value can be a numerical value like 10 or an address like 0x00FFA100. In the latter case, we may provide direct access to the variable in the calling function through its address. Let us illustrate this concept further. We define two functions below. foo1 just takes a value of a variable and foo3 takes a value of a pointer variable.
 
 ```c
 void foo1(int x);  <--- prototype of a function
@@ -266,7 +268,9 @@ foo1(x);    <--- passes a copy of 10 into function foo1
 foo2(&x);   <--- passes a copy of the address of x into foo2. 
 ```
 
-in the first case, foo1 only gets a copy of x. It cannot change the value of x. In the second case, foo2 gets a copy of the address of x, so it can dereference and change the content of x. Passing the address of a variable is a great way to increase the efficiency of your program. For example, if the size of the variable is "large", this can lead to unnecessarily copying data during function executions. Instead we can reduce this overhead by passing a copy of an address (or a pointer) instead of the copy of the variable. Here is an example, assume that we have declared the following struct in our code.
+in the first case, foo1 only gets a copy of x. It cannot change the value of x. In the second case, foo2 gets a copy of the address of x, so it can dereference and change the content of x. <br><br>
+
+Passing the address of a variable is a great way to improve the efficiency of your program. For example, if the "size" of the variable is "large", and if you pass a copy of the variable, this can lead to unnecessarily copying data during function execution. We can reduce this overhead by passing a copy of an address (or a pointer) instead of the copy of the variable. Here is an example. Assume that we have declared the following struct in our code.
 
 ```c
 struct large_recd {
@@ -276,9 +280,9 @@ struct large_recd {
 } 
 ```
 
-The point is that it is better to pass a pointer to this struct, as struct large_recd\* instead of a copy of struct large_recd itself. Passing a pointer to a function is efficient but it can also be dangerous as you may allow function to directly access content of a calling program variable. This can lead to unintended consequences if you are not careful. <br>
+The point here is that it is better to pass a pointer to this struct, as struct large_recd\* instead of a copy of struct large_recd itself. Passing a pointer to a function is efficient, but it can also be dangerous as you may allow function to directly access content of a calling program variable. This can lead to unintended consequences if you are not careful. <br>
 
-We illustrate few ways of passing variables into a function using following examples. We will define 4 versions of a function as follows. Each function is supposed to take a pointer and change the content of the pointee.
+We illustrate few ways of passing variables into functions using following examples. We will define 4 versions of a function as follows. Each function is supposed to take a pointer and change the content of the "pointee".
 
 ```c
 void foo1(int* ptr) {*ptr = 10;}
@@ -290,7 +294,14 @@ void foo4(const int* const ptr) {*ptr=10;}
 All 4 functions seem to do the same thing, except that we pass the argument ptr in 4 different ways.<br>
 **In foo1**, argument ptr is passed and any changes to *ptr within the loop body affects the value of the *ptr in the calling function. <br>
 
-**In foo2,** argument ptr is passed, but as a const int*. This means that *ptr cannot be changed inside the function body. Therefore *ptr=10 is an illegal statement that will be flagged by the compiler. However, one can access the value *ptr for other purposes. For example, it is legal to say int x = *ptr + 1; inside the function body. This is an important thing to remember. That is, you can pass a pointer ptr to a function without having to worry about *ptr being changed by the function. This allows us to efficiently pass an address of a variable (or large struct) to a function while keeping the content secure.<br>
+**In foo2,** argument ptr is passed, but as a const int*. This means that *ptr cannot be changed inside the function body. Hence 
+
+```c
+*ptr=10;        <-- is illegal /*will be flagged by the compiler*/
+x = *ptr + 1;   <-- is legal
+```
+
+This is an important thing to remember. That is, you can pass a pointer ptr to a function without having to worry about *ptr being changed by the function. This allows us to efficiently pass an address of a variable (or large struct) to a function while keeping the original content secure.<br>
 
 **In foo3,** argument ptr is passed as a int* const. This means that ptr cannot be changed, but *ptr can be changed. So in this case, 
 
