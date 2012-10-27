@@ -585,7 +585,7 @@ gcc -Wall -Wextra -std=c99 -pedantic -Werror filename.c
 valgrind --tool=memcheck --leak-check=full ./a.out
 ```
 
-here is the valgrind output we get. It indicates that 10 bytes of memory is definitely lost. Now how would you avoid any memory leaks?
+here is the valgrind output we get. It indicates that 10 bytes of memory is definitely lost. 
 
 ```output
 [guna@unix1 ~]$ valgrind --tool=memcheck --leak-check=full ./a.out
@@ -614,7 +614,7 @@ here is the valgrind output we get. It indicates that 10 bytes of memory is defi
 ==7826== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 6 from 6)
 ```
 
-To avoid this memory leak, we should have properly deallocated the heap memory before exit. For example we should free the ptr memory before exiting as follows.
+Now how would you avoid any memory leaks? To avoid this memory leak, we should have properly deallocated the heap memory before exit. For example we should free the ptr memory before exiting as follows.
 
 ```c
 #include <stdlib.h>
@@ -629,8 +629,9 @@ int main(){
 }
 ``` 
 
+Note that just making ptr=NULL does not free the memory. It only set the value of the ptr variable to NULL without having any impact on the memory ptr is pointing to.
 
-now if we compile and run the code with valgrind, we will get the following valgrind report.
+After adding free(ptr) we compile and run the code with valgrind to get the following valgrind report.
 
 
 
@@ -651,8 +652,7 @@ now if we compile and run the code with valgrind, we will get the following valg
 ==8268== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 6 from 6)
 ```
 
-The above indicates that all heap memory were freed. So we have a clean report.
-
+We have a clean report now. The above report indicates that all heap memory were freed. 
 
 
 <a name="wiki-strings">
