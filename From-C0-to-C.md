@@ -846,7 +846,7 @@ Above example is an illustration of how to use function pointers in an extremely
 [^ to index](#wiki-toc)<br><br>
 
 
-C0 does not have a way to represent "typeless" data. However in C, we can work with type void* to avoid binding data to a particular type at the coding time. A good example would be the development of a generic stack data type. In C0, we defined the elem type and allowed the client to define what elem is. However, the problem was that there can only be one elem type. So if we need a stack of ints and a stack of queues, there is no easy way to code this in C0. Lets take a look how we would do this in C.
+C0 does not have a way to represent "typeless" data. However in C, we can work with type void* to avoid binding data to a particular type at the coding time. A good example would be the development of a generic stack data type. In C0, we defined the elem type and allowed the client to define what elem is. However, the problem was that there can only be one elem type in a particular context. So if we need a stack of ints and a stack of queues, there is no easy way to code this in C0. Lets take a look how we would do this in C.
 Here is the C code for stack interface as we discussed in class.
 
 ```c0
