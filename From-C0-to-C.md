@@ -629,16 +629,14 @@ int main(){
 }
 ``` 
 
-
-
-
+```c
+```
 
 Note that just making ptr=NULL does not free the memory. It only set the value of the ptr variable to NULL without having any impact on the memory ptr is pointing to.
 
 After adding free(ptr) we compile and run the code with valgrind to get the following valgrind report.
 
 ```c
-djdjdj
 ```
 
 ```output
