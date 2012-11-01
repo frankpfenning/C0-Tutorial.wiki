@@ -731,7 +731,7 @@ string string_fromchar(char c)
 ```
 
 more details on C strings libraries can be found at http://www.cplusplus.com/reference/clibrary/cstring/
----under development
+
 
 
 
