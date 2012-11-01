@@ -857,7 +857,7 @@ Here is the C code for stack interface as we discussed in class.
 
 ```c0
 typedef void* elem;  <-- changed from int to void*
-typedef int bool;    <--- there is no bool type in C
+// there is no bool type in C, so #include <stdbool.h>
 /* Interface to stacks of elems */
 typedef struct stack_header* stack;
 bool stack_empty(stack S);	/* O(1) */
