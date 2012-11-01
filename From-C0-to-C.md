@@ -40,6 +40,12 @@ To compile this code as a C program we use gnu c compiler or simply known as gcc
 gcc -Wall -Wextra -std=c99 -pedantic -Werror <files...> 
 ```
 
+if you are planning to use debug mode and use gdb debugger, then we recommend that you use extra parameters in your command line as follows
+
+```c
+gcc -g -DEBUG -Wall -Wextra -std=c99 -pedantic -Werror <files...> 
+```
+
 There are few things that we need to understand about the above command line. When we compile with -Wall -Wextra, a warning will be generated if any variable is unused. When we add -Werror, that warning turns into an error. The options -pedantic and compiling in c99 mode are always recommended. Also you will need to add -c if you are just compiling fib.c without a main program.<br>
 
 Suppose you name the file that contains fib function fib.c. Compile with gcc (with -c option) as follows. 
@@ -1067,7 +1073,7 @@ int* apply_mask(pixel A[], int A_length, int width, int height, int mask[],
   REQUIRES(maskwidth % 2 == 1;)  /* must be of odd size */
   REQUIRES(mask_length == maskwidth * maskwidth);
 
-  int* B = calloc(sizeof(int), width*height);
+  int* B = calloc(width*height, sizeof(int));
   int mdiff = maskwidth/2;	/* rounded down */
   for (int row = 0; row < height; row++)
     //@loop_invariant 0 <= row && row <= height;   <--- only a comment in C
@@ -1226,7 +1232,7 @@ gapbuf gapbuf_new(int limit){
   gapbuf G = malloc(sizeof(struct gap_buffer));
   ASSERT(G!=NULL);
   G->limit = limit;
-  G->buffer = calloc(sizeof(char), limit));
+  G->buffer = calloc(limit, sizeof(char)));
   ASSERT(G->buffer!=NULL);
   G->gap_start = 0;
   G->gap_end = limit;
