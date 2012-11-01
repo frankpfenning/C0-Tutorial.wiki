@@ -170,7 +170,7 @@ We need to rewrite the fib function to return an address of a valid location. Th
 #include <assert.h>
 
 int* fib(int n) {
- int* F = calloc(sizeof(int),n);     // replaces: int F[sizeof(int)*n];
+ int* F = calloc(n,sizeof(int));     // replaces: int F[sizeof(int)*n];
  assert(F!=NULL);
  F[0] = 0;
  F[1] = 1;
@@ -213,7 +213,7 @@ int F[sizeof(int)*n];
 we allocated memory from the stack. This memory is no longer valid when we leave the scope of the variable. <br>
 --- When we wrote
 ```c
-int* F = calloc(sizeof(int),n);
+int* F = calloc(n, sizeof(int));
 ```
 we allocated memory from the heap. Since heap memory is not deallocated when you leave a function scope, we still have access to where the fib array is stored.<br>
 
@@ -239,13 +239,13 @@ int *ptr;  /* int* ptr , int * ptr , int *ptr  are all equivalent */
 and initialize a pointer by allocating memory as follows. Allocate memory to hold a single integer.
 
 ```c
-ptr = (int*)calloc(sizeof(int),1)
+ptr = (int*)calloc(1,sizeof(int))
 ```
 
 Altogether, we can write the following to declare, allocate and initialize the ptr.
 
 ```c
-int *ptr = (int*)calloc(sizeof(int),1);
+int *ptr = (int*)calloc(1,sizeof(int));
 ```
 
 Now ptr points to a block of memory that is large enough to hold one integer. We hope by now, you understand the difference between pointer and "pointee". A pointer is an address of a memory location. "Pointee" is the content stored at that address. Meaning, if ptr is the pointer, then *ptr is the "pointee".
@@ -343,7 +343,7 @@ However, there are number of ways to do this in C. We show below, two standard w
 ```c
 
 int F[sizeof(int)*n];             //allocate a stack array of capacity = sizeof(int)*n
-int* F = calloc(sizeof(int),n);   //allocate a heap array of capacity = sizeof(int)*n
+int* F = calloc(n, sizeof(int));   //allocate a heap array of capacity = sizeof(int)*n
 ```
 
 Although they do the same thing (that is, allocate an array), there are some subtle differences in ways this memory is handled. In the first case, we call it a "stack array" because the memory is allocated from the stack. The key here is that when F leaves its program scope, the memory is no longer available to the program. <br>
@@ -359,7 +359,7 @@ Although they do the same thing (that is, allocate an array), there are some sub
 In the second case, we call it a "heap array" because the memory is allocated from the heap. When you no longer need this memory, you must call free to deallocate this memory manually. You can read about [allocation and deallocation](#wiki-allocate-deallocate) of memory below.
 ```c
 {
- int* F = calloc(sizeof(int),n);   //allocate a heap array of capacity = sizeof(int)*n
+ int* F = calloc(n,sizeof(int));   //allocate a heap array of capacity = sizeof(int)*n
  ......
 }
  -- memory allocated for F is still available here outside of { ... }. But memory must be accessed through 
@@ -371,8 +371,8 @@ In general here are number of ways to declare and initialize arrays in C.
 ```c
  int F[n];                         //allocate a stack array of size n
  int F[] ={1,2,3,4,5};             //allocate a stack array and implicitly initialize to list {1,2,3,4,5}
- int* F = calloc(sizeof(int),n);   //allocate a heap array of capacity = sizeof(int)*n
- int* F = malloc(sizeof(int)*n);   //same as calloc, but unlike calloc array is NOT initialize to 0
+ int* F = calloc(n,sizeof(int));   //allocate a heap array of capacity = sizeof(int)*n
+ int* F = malloc(n*sizeof(int));   //same as calloc, but unlike calloc array is NOT initialize to 0
 
 ```
 
@@ -447,11 +447,11 @@ SYNOPSIS
 <stdlib.h> gives you four functions, calloc, malloc, free and realloc that allows you to manage heap memory.<br>
 Lets take a look at how each function works.
 ```c
-void* ptr = calloc(sizeof(int),n);
+void* ptr = calloc(n, sizeof(int));
 ```
 allocates a contiguous block of memory (or an array) that is enough to hold n ints. By default, all locations in the array are initialized on 0. We also note that the function returns a void\*, that is, a pointer to nothing. In order to use this pointer, you must cast this pointer to whatever type you want. Then only you can start to write something into this array. For example, we can cast the block as an array of ints and then allocate new ints into this array.
 ```c
-int* ptr = (int*)calloc(sizeof(int),n);
+int* ptr = (int*)calloc(n, sizeof(int));
 for (int i=0; i<n; i++)
    ptr[i] = i;           
 ```
@@ -461,23 +461,23 @@ We also note that a C array is a contiguous block of bytes. Unlike C0 arrays, C 
 
 The function malloc is equivalent to calloc, except that malloc does not initialize memory block to 0. If you are really curious, the glibc malloc uses it own data structure to keep track of allocated memory. When it runs out it asks the kernel for more. In some machines malloc asks for 1MB at a time. Here is an example of malloc use. In fact, both calloc and realloc are specialized versions of malloc and free.
 ```c
-int* ptr = (int*)calloc(sizeof(int),n);
+int* ptr = (int*)calloc(n, sizeof(int));
 and
-int* ptr = (int*)malloc(sizeof(int)*n);      
+int* ptr = (int*)malloc(n*sizeof(int));      
 ```
 are equivalent except for the fact that calloc does initialize locations to zero.<br>
 
 The function free is a very important function. Remember the golden rule? "if you allocate, then you must deallocate". So we do so by using the function free. In the example below, we allocate a block of memory for the pointer ptr and then later in the program, call free on the ptr to free the block of memory associated with it.
 
 ```c
-void* ptr = calloc(sizeof(int),n);
+void* ptr = calloc(n, sizeof(int));
 .....
 free(ptr);               
 ```
 
 Although this seems fine, there are many things that can go wrong in the above code. You can free only the block allocated with calloc (or malloc). However, in order to free the memory you must retain a pointer to that location. That is, if the pointer changed after allocating memory and before calling free, you might be in for a big surprise. Lets look at the following example.
 ```c
-int* ptr = (int*)calloc(sizeof(int),n);
+int* ptr = (int*)calloc(n, sizeof(int));
 int x = 10;
 ptr = &x;
 free(ptr);               
@@ -493,7 +493,7 @@ So there are few important things that you need to know about free.<br><br>
 The only function left to discuss is the realloc. Realloc also allocates memory as calloc and malloc. But realloc can resize a block of memory that was allocated before. For example, the following code shows that a block of n ints can be doubled using realloc.
 
 ```c
-void* ptr = calloc(sizeof(int),n);
+void* ptr = calloc(n, sizeof(int));
 ptr = realloc(ptr, sizeof(int)*n*2);            
 ```
 The above code can resize the block, expand or shrink, as needed. There is no guarantee that it will retain the original address, but it does return a pointer to the new block. 
