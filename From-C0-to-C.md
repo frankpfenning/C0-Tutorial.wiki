@@ -24,7 +24,7 @@ An important thing to note here is that A has no idea that it is pointing to an 
 Integer is a fundamental data type in all programming languages. Integers ...-2,-1,0,1,2,... are considerably more complex, because there are inﬁnitely many of them. Because memory is ﬁnite, only a ﬁnite
 subrange of them can be represented in computers. In C0, we use 32-bit integers. All integers obey the rules of modular arithmetic. However in C, integers are much more complicated and unpredictable in behavior. In C, there are signed and unsigned integers. Integers can be typed as short, int, or long types indicating allocation of different memory sizes, an implementation dependent detail. Integers can be casted from one type to another. Even a char can be treated as an int. This provides a great deal of flexibility in managing data types in your code, but it also introduces some complications. 
 
-### Signed versus unsigned integers
+**Signed versus unsigned integers**<br>
 unsigned integers are always positive or zero and obeys the laws of modular arithmetic. So for example, if int's are represented by 32-bits, then unsigned int's can range from 0 to 2^32-1
 
 
