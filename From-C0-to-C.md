@@ -852,11 +852,11 @@ Above example is an illustration of how to use function pointers in an extremely
 [^ to index](#wiki-toc)<br><br>
 
 
-C0 does not have a way to represent "typeless" data. However in C, we can work with type void* to avoid binding data to a particular type at the coding time. A good example would be the development of a generic stack data type. In C0, we defined the elem type and allowed the client to define what elem is. However, the problem was that there can only be one elem type in a particular context. So if we need a stack of ints and a stack of queues, there is no easy way to code this in C0. Lets take a look how we would do this in C.
-Here is the C code for stack interface as we discussed in class.
+C0 does not have a way to represent "typeless" data. However in C, we can work with type void* to represent arbitrary types. This allows us to develop generic libraries and avoid binding data to a specific type until a client defines the data type. A good example is the development of a generic stack data type. In C0, we defined the elem type and allowed the client to define what elem is. However, the problem was that there can only be one elem type in a particular context. So if we need a stack of ints and a stack of queues, there is no easy way to code this in C0. But we can find some relief in C. Lets take a look how we would do this in C.
+We defined [stack interface](http://www.cs.cmu.edu/~fp/courses/15122-f12/lectures/10-stacks/stacks.c0) in class. We convert the C0 interface code to C code as follows.
 
 ```c0
-typedef void* elem;  <-- changed from int to void*
+typedef void* elem;  <-- changed from int/string to void*
 // there is no bool type in C, so #include <stdbool.h>
 /* Interface to stacks of elems */
 typedef struct stack_header* stack;
@@ -868,7 +868,7 @@ elem pop(stack S)		/* O(1) */
 int stack_size(stack S);	/* O(1) */
 ```
 
-This stack is a collection of void*'s. The void\* can be cast as an int (assuming sizeof(int) = sizeof(void*)) or another pointer. Now lets take a look at how a client may use this stack library to define a stack of ints and a stack of queues.
+The elements in this stack are void*'s. The void\* can be cast as an int (assuming sizeof(int) = sizeof(void*)) or another pointer. Now lets take a look at how a client may use this stack library to define a stack of ints and a stack of queues.
 
 ```c
 typedef void* elem;
@@ -882,6 +882,21 @@ queue Q = new_queue();  <-- Q is really a pointer
 push(queue_stack, (elem)Q);
 ```
 
+### Dealing with void*'s
+You will have to be very careful when dealing with void*'s. Memory allocation functions such as malloc, calloc, realloc (or in our safe libraries xmalloc and xcalloc) returns an address of an arbitrary type (that is a void*). Although not required, it is a good practice to cast this pointer to the correct type. For example, you can dynamically allocate memory for one integer and cast the void* pointer to an int* as follows.
+
+```c
+int* ptr = (int*)malloc(sizeof(int));
+```
+
+One thing you are not allowed to do is to dereference a void*. For example, the following statement would cause the program to raise an exception.
+
+```c
+void* ptr = malloc(sizeof(int));
+*ptr = 10;
+```
+
+Also be extremely careful when casting integers into pointers (int to void*) as sizes may be different for each type. 
 
 
 
