@@ -42,7 +42,7 @@ char ch = (char)x;
 ```
 In this case, assuming sizeof(char) is 1, only the low order byte of x is set to ch. So we may lose information.  You can also cast signed data types to unsigned and vice versa.
 
-**Booleans**<br> 
+### Booleans<br> 
 In C0, we used type bool. But there is no data type bool in C. Instead we can use the library <stdbool.h> to have access to bool type. The boo type that can take the values TRUE or FALSE is defined in C as _Bool. But the <stdbool.h> defines bool as a macro replacement for _Bool. We consider true as 1 and false as 0 and in C, _Bool type (or macro substitution bool) is implemented as an unsigned char. There are some C nuances that we have to be careful of. For example if x and y are ints, then 
 
 ```c
@@ -58,7 +58,7 @@ while (0) {...}
 ```
 all makes sense, but may not be what you meant. As you can see, even if you forget to write one of &'s program will still act as everything is fine and will display some undefined behavior.
 
-**Pointers**<br>
+### Pointers<br>
 In C0 and C, the pointers are defined the same way. A pointer is an address in the memory. A pointer to a data type t is defined as t*. For example, in C and Co we define a pointer to an integer as 
 
 ```c
@@ -99,7 +99,7 @@ int* ptr = &ch;  <--- you may see a compiler warning here, but casting can remov
 ```
 What is the problem here? The char ch is allocated only the sizeof(char) bytes. But as we dereference the ptr, we dereference sizeof(int) bytes, an illegal access of memory that we may not get a warning about.
 
-**Structs**<br>
+### Structs<br>
 A struct is just an aggregate type, consisting of several data elements stored together of potentially different types. Compare this to arrays, which is an aggregate of elements of the same type. Structs must be explicitly declared. We use very similar syntax to declare structs in C0 and C. For example, a struct representing a point in two-dimensional space (such as the location of a pixel in an image), could be declared in C and C0 as
 
 ```c0
@@ -117,7 +117,7 @@ sizeof(t*)
 ```
 always returns the same value regardless of type t. That is sizeof(int*)=sizeof(char*)=sizeof(bool*) etc.
 
-**Strings**<br>
+### Strings<br>
 In C, C0 and all languages, string is a sequence of characters. In C0, strings are immutable, which means we cannot modify a string once it has been constructed. However in C, strings are mutable. Also C strings are NUL(\0) terminated. Here are some examples of C0 and C strings.
 
 ```c
