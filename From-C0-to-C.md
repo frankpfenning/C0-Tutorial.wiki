@@ -111,9 +111,9 @@ A struct is just an aggregate type, consisting of several data elements stored t
 
 ```c0
 struct point {
-int x;
-int y;
-bool visited;
+ int x;
+ int y;
+ bool visited;
 };
 ```
 
@@ -136,7 +136,8 @@ strcpy(s, "me");
 
 In C0, memory was implicitly allocated to hold the sequence of characters "me". In C, we had to allocate the length of "me" (equals to 2) plus 1 extra character for the NUL char. The behavior of the program is unpredictable if less memory is allocated or NUL character missing. We also note that strcpy function included in <string.h> library will add the NUL character to end of the string "me".
 
-
+# What is new in C
+There are many things you will learn about C programming in the future. For the purpose of this course we will discuss few new things such as function pointers, macros, header files, memory leaks etc.
 
 
 
