@@ -46,7 +46,7 @@ if you are planning to use debug mode and use gdb debugger, then we recommend th
 gcc -g -DEBUG -Wall -Wextra -std=c99 -pedantic -Werror <files...> 
 ```
 
-There are few things that we need to understand about the above command line. When we compile with -Wall -Wextra, a warning will be generated if any variable is unused. When we add -Werror, that warning turns into an error. The options -pedantic and compiling in c99 mode are always recommended. Also you will need to add -c if you are just compiling fib.c without a main program.<br>
+There are few things that we need to understand about the above command line. When we compile with -Wall -Wextra, a warning will be generated if any variable is unused. When we add -Werror, that warning turns into an error. We also pedantically follow the c99 standard. Also you will need to add -c if you are just compiling fib.c without a main program.<br>
 
 Suppose you name the file that contains fib function fib.c. Compile with gcc (with -c option) as follows. 
 
