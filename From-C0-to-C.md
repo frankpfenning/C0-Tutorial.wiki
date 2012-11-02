@@ -95,7 +95,7 @@ int* ptr = &ch;  <--- you may see a compiler warning here, but casting can remov
 ```
 What is the problem here? The char ch is allocated only the sizeof(char) bytes. But as we dereference the ptr, we dereference sizeof(int) bytes, an illegal access of memory that we may not get a warning about.
 
-Structs<br>
+**Structs**<br>
 A struct is just an aggregate type, consisting of several data elements stored together of potentially different types. Compare this to arrays, which is an aggregate of elements of the same type. Structs must be explicitly declared. We use very similar syntax to declare structs in C0 and C. For example, a struct representing a point in two-dimensional space (such as the location of a pixel in an image), could be declared in C and C0 as
 
 ```c0
@@ -112,14 +112,23 @@ sizeof(t*)
 ```
 always returns the same value regardless of type t. That is sizeof(int*)=sizeof(char*)=sizeof(bool*) etc.
 
+**Strings**<br>
+In C, C0 and all languages, string is a sequence of characters. In C0, strings are immutable, which means we cannot modify a string once it has been constructed. However in C, strings are mutable. Also C strings are NUL(\0) terminated. Here are some examples of C0 and C strings.
+
+```c
+string s ="me";                    <--- C0 code
+
+char* s = malloc(strlen("me")+1);  <--- C code
+strcpy(s, "me");
+``
+
+In C0, memory was implicitly allocated to hold the sequence of characters "me". In C, we had to allocate the length of "me" (equals to 2) plus 1 extra character for the NUL char. The behavior of the program is unpredictable if less memory is allocated or NUL character missing. We also note that strcpy function included in <string.h> library will add the NUL character to end of the string "me".
 
 
 
 
 
 
-
-In particular, we will cover 
 
 
 1. [C pointers](#c-pointers) <br>
