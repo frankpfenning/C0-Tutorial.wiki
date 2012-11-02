@@ -5,21 +5,28 @@ C0 is a safe subset of C. As we coded C0 programs, we wrote [[contracts|Contract
 We have organized this tutorial in such a way, that you can quickly find some of the fundamentals of transitioning from C0 to C. In particular the differences between C0 and C and some of the new things you may encounter. 
 
 ## A Quick Guide
-Lets take a look at some of the familiar C0 constructs and see how they look in C and things we need to know.
+Lets take a look at some of the familiar C0 constructs and how they look like in C.
 ### Arrays
-An array is an aggregate data structure that contains data elements of the same type (homogeneous). In C0, we define arrays of type t as t[]. So we can have integers arrays as int[] or boolean arrays as bool[]. Here is an example of allocating an array of size 10 in C0.
+An array is an aggregate data structure that contains data elements of the same type (homogeneous data structure). In C0, we define arrays of type t as t[]. So we can have integer arrays as int[] or boolean arrays as bool[]. We allocated arrays in C0 as follows.
 
 ```c0
 int[] A = alloc_array(int, 10);
 ```
-But the process is different in C. Unlike in C0, int[] does not represent an array type in C. In C, arrays are indistinguishable from pointers. C does not know how long your array is or even what type of data it holds. Since you think of a C array as a pointer, we can represent a C array as a pointer or in this case an int* 
+But the process is different in C. Unlike in C0, int[] does not represent an array type in C. In C, arrays are indistinguishable from pointers. C does not know how long your array is or even what type of data it holds. We consider C array as a pointer and therefore we can represent a C array of integers as an int* 
 So here is how the above code looks in C.
+
 ```c
-int* A = calloc(10, sizeof(int));  // must include <stdlib.h> 
+int* A = calloc(10, sizeof(int));  <--- include <stdlib.h> and check for a valid (Non-NULL) pointer 
 or
-int* A =xcalloc(10, sizeof(int)); // must include <xmalloc.h>, validates the pointer
+int* A = xcalloc(10, sizeof(int)); <--- include <xmalloc.h> and it validates the pointer
 ```
-The calloc is a function included in the C standard library <stdlib.h>, takes size of the array as the first argument and sizeof array type (int) as the second argument and returns a memory block of size 10*sizeof(int) bytes. The "sizeof" operator, which is implementation dependent, returns the number of bytes necessary to hold the data type. We note that sizeof(int) can return 32, 64 or even 128. The function calloc returns a void* (pointer to an arbitrary type), an address that holds the starting location of a memory block of size 10*sizeof(int) bytes. It is possible that calloc may return a NULL pointer if it is not able to allocate the requested heap-allocated memory and we can avoid testing for NULL pointer by using xcalloc instead.  
+
+The calloc is a function included in the C standard library <stdlib.h> that has the prototype 
+```c
+void* calloc ( size_t num, size_t size );
+```
+
+calloc takes the number of elements as the first argument and sizeof data type as the second argument and returns a memory block of size num*size. The "sizeof" operator, which is implementation dependent, returns the number of bytes necessary to hold the data type. We note that sizeof(int) can return 32, 64 or even 128. The function calloc returns a void* (pointer to an arbitrary type), an address that holds the starting location of a memory block of size 10*sizeof(int) bytes. It is possible that calloc may return a NULL pointer if it is not able to allocate the requested heap-allocated memory. We can avoid testing for NULL pointer by using xcalloc instead.  
 An important thing to note here is that A has no idea that it is pointing to an array of integers. A is just pointing to a block of memory. So why is type **int*** important then?  Because when we dereference the array as A[i], then it needs to segment this memory block based on sizeof(int) to find the respective integers. In C0, arrays are always heap-allocated. But in C, we can allocate arrays from the stack and we call them stack-allocated arrays. You can read more about stack-allocated and heap-allocated arrays in the section on [Declaring, Initializing and Accessing C arrays](#wiki-declare-initialize).
 
 ### Integers
