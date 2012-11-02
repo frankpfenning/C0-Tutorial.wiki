@@ -1,6 +1,30 @@
 <a name="toc">    
 </a>
-C0 is a safe subset of C. As we coded C0 programs, we wrote [[contracts|Contracts#wiki-contracts]], we compiled with -d flag to make sure we catch any bugs before they become big headaches and huge time wasters. Transitioning from C0 to C can be a rocky road, unless you are very careful and do some planning ahead. In C you will have to worry about implementation dependent behavior or undefined behavior that can cause the programs to behave in unexpected ways. This tutorial will cover some of the basic ideas of C programming, as you make this big transition. In particular, we will cover 
+C0 is a safe subset of C. As we coded C0 programs, we wrote [[contracts|Contracts#wiki-contracts]], we compiled with -d flag to make sure we catch any bugs before they become big headaches and huge time wasters. Transitioning from C0 to C can be a rocky road, unless you are very careful and do some planning ahead. But we need to warn you, no matter how much you prepare, there is no way to completely avoid many of the C nuances that includes weird interpretations, implementation dependent program behavior and undefined behaviors. This tutorial will cover some of the basic ideas of transitioning from C0 to C programming. In no way, this is a complete guide to learning C. You can refer to ________ for more details.
+
+We have organized this tutorial in such a way, that you can quickly find some of the fundamentals of transitioning from C0 to C. In particular the differences between C0 and C and some of the new things you may encounter. 
+
+## A Quick Guide
+Lets take a look at some of the familiar C0 constructs and see how they look in C and things we need to know.
+Arrays
+An array is an aggregate data structure that contains data elements of the same type (homogeneous). In C0, we define arrays of type t as t[]. So we can have integers arrays as int[] or boolean arrays as bool[]. Here is an example of allocating an array of size 10 in C0.
+
+```c0
+int[] A = alloc_array(int, 10);
+```
+But the process is different in C. Unlike in C0, int[] does not represent an array type in C. In C, arrays and indistinguishable from pointers. C does not know how long your array is or even what type of data it holds. Since you think of a C array as a pointer, we can represent a C array as a pointer or in this case an int* 
+So here is how the above code looks in C.
+```c
+int* A = calloc(10, sizeof(int));  // must include <stdlib.h>
+```
+The calloc is a function included in the C standard library <stdlib.h>. Also we notice that calloc takes size of the array as the first argument and sizeof array type (int) as the second argument. The "sizeof" operator returns the number of bytes necessary to hold the type. This is implementation dependent as sizeof(int) can return 32, 64 or even 128. The function calloc actually returns a void* (pointer to an arbitrary type), an address that holds the starting location of a memory block of size 10*sizeof(int) bytes. 
+As we see here, A has no idea that it is pointing to an array of integers, but it is just pointing to a block of memory. So why is int* important then?  Because when we dereference the array as A[i], then it needs to segment this memory block based on sizeof(int) to find the respective integers. 
+
+
+
+
+
+In particular, we will cover 
 
 
 1. [C pointers](#c-pointers) <br>
