@@ -12,7 +12,7 @@ An array is an aggregate data structure that contains data elements of the same 
 ```c0
 int[] A = alloc_array(int, 10);
 ```
-But the process is different in C. Unlike in C0, int[] does not represent an array type in C. In C, arrays and indistinguishable from pointers. C does not know how long your array is or even what type of data it holds. Since you think of a C array as a pointer, we can represent a C array as a pointer or in this case an int* 
+But the process is different in C. Unlike in C0, int[] does not represent an array type in C. In C, arrays are indistinguishable from pointers. C does not know how long your array is or even what type of data it holds. Since you think of a C array as a pointer, we can represent a C array as a pointer or in this case an int* 
 So here is how the above code looks in C.
 ```c
 int* A = calloc(10, sizeof(int));  // must include <stdlib.h>
