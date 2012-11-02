@@ -79,7 +79,9 @@ int x = 10;
 int* ptr = &x;
 printf("The address of the ptr we call &ptr = %x\n", &ptr);
 ```
+
 Although we won't discuss this here, you may want to think of &ptr as a int**. That is the address of an int*.
+
 **Validating pointers**<br>
 pointers must be validated by testing for NULL pointer. When calling calloc or malloc we always need to perform NULL check as follows. 
 
@@ -107,7 +109,8 @@ bool visited;
 ```
 
 The operator sizeof(struct point) returns the number of bytes necessary to hold a struct point data type. As we work with pointers and structs in C, we must be very careful. For example, sizeof(struct point) returns the total number of bytes necessary to hold the 3 fields x,y, and visited listed there. But sizeof(struct point*) only returns the bytes necessary to hold an address. It is also important to note that
-```
+
+```c
 sizeof(t*)
 ```
 always returns the same value regardless of type t. That is sizeof(int*)=sizeof(char*)=sizeof(bool*) etc.
@@ -120,7 +123,7 @@ string s ="me";                    <--- C0 code
 
 char* s = malloc(strlen("me")+1);  <--- C code
 strcpy(s, "me");
-``
+```
 
 In C0, memory was implicitly allocated to hold the sequence of characters "me". In C, we had to allocate the length of "me" (equals to 2) plus 1 extra character for the NUL char. The behavior of the program is unpredictable if less memory is allocated or NUL character missing. We also note that strcpy function included in <string.h> library will add the NUL character to end of the string "me".
 
