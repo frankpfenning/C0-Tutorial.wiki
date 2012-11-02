@@ -56,6 +56,63 @@ while (0) {...}
 ```
 all makes sense, but may not be what you meant. As you can see, even if you forget to write one of &'s program will still act as everything is fine and will display some undefined behavior.
 
+**Pointers**<br>
+In C0 and C, the pointers are defined the same way. A pointer is an address in the memory. A pointer to a data type t is defined as t*. For example, in C and Co we define a pointer to an integer as 
+
+```c
+int* ptr;
+```
+One difference you find in C is that, you can use the address operator (&) to find the address of any data location. For example, consider the following code.
+```c
+int x = 10;
+int* ptr = &x;
+printf("The value of x is %d and the address of x is %x\n", x, ptr);
+```
+The output shows the value of x and the address of x. We call &x , the lvalue of x and the x the rvalue of x. That is when we write a statement such as
+```c
+x = y;
+```
+The compiler interprets this as the rvalue of y is assigned to the lvalue of x. We can even find the address of a pointer. For example
+
+```c
+int x = 10;
+int* ptr = &x;
+printf("The address of the ptr we call &ptr = %x\n", &ptr);
+```
+Although we won't discuss this here, you may want to think of &ptr as a int**. That is the address of an int*.
+**Validating pointers**<br>
+pointers must be validated by testing for NULL pointer. When calling calloc or malloc we always need to perform NULL check as follows. 
+
+```c
+int* ptr = calloc(10,sizeof(int));
+if (ptr != NULL) {...}
+```
+A pointer can be dereferenced only if ptr is not NULL. Even then, you may dereference an illegal block of memory and can cause the program to display unpredictable behavior. For example, consider this code.
+```c
+char ch = 'a';
+int* ptr = &ch;  <--- you may see a compiler warning here, but casting can remove that as well
+*ptr = 10;
+```
+What is the problem here? The char ch is allocated only the sizeof(char) bytes. But as we dereference the ptr, we dereference sizeof(int) bytes, an illegal access of memory that we may not get a warning about.
+
+Structs<br>
+A struct is just an aggregate type, consisting of several data elements stored together of potentially different types. Compare this to arrays, which is an aggregate of elements of the same type. Structs must be explicitly declared. We use very similar syntax to declare structs in C0 and C. For example, a struct representing a point in two-dimensional space (such as the location of a pixel in an image), could be declared in C and C0 as
+
+```c0
+struct point {
+int x;
+int y;
+bool visited;
+};
+```
+
+The operator sizeof(struct point) returns the number of bytes necessary to hold a struct point data type. As we work with pointers and structs in C, we must be very careful. For example, sizeof(struct point) returns the total number of bytes necessary to hold the 3 fields x,y, and visited listed there. But sizeof(struct point*) only returns the bytes necessary to hold an address. It is also important to note that
+```
+sizeof(t*)
+```
+always returns the same value regardless of type t. That is sizeof(int*)=sizeof(char*)=sizeof(bool*) etc.
+
+
 
 
 
