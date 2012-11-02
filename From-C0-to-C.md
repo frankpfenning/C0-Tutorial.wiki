@@ -23,7 +23,7 @@ int* A = xcalloc(10, sizeof(int)); <--- include <xmalloc.h> and it validates the
 
 The calloc is a function included in the C standard library <stdlib.h> that has the prototype 
 ```c
-void* calloc ( size_t num, size_t size );
+void* calloc ( size_t num, size_t size );  <--- size_t is defined in stddef.h is an unsigned int  
 ```
 
 calloc takes the number of elements as the first argument and sizeof data type as the second argument and returns a memory block of size num*size. The "sizeof" operator, which is implementation dependent, returns the number of bytes necessary to hold the data type. We note that sizeof(int) can return 32, 64 or even 128. The function calloc returns a void* (pointer to an arbitrary type), an address that holds the starting location of a memory block of size 10*sizeof(int) bytes. It is possible that calloc may return a NULL pointer if it is not able to allocate the requested heap-allocated memory. We can avoid testing for NULL pointer by using xcalloc instead.  
