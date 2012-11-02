@@ -20,6 +20,13 @@ int* A = calloc(10, sizeof(int));  // must include <stdlib.h>
 The calloc is a function included in the C standard library <stdlib.h>, takes size of the array as the first argument and sizeof array type (int) as the second argument and returns a memory block of size 10*sizeof(int) bytes. The "sizeof" operator, which is implementation dependent, returns the number of bytes necessary to hold the data type. We note that sizeof(int) can return 32, 64 or even 128. The function calloc returns a void* (pointer to an arbitrary type), an address that holds the starting location of a memory block of size 10*sizeof(int) bytes. It is possible that calloc may return a NULL pointer if it is not able to allocate the requested heap-allocated memory and we can avoid testing for NULL pointer by using xcalloc instead.  
 An important thing to note here is that A has no idea that it is pointing to an array of integers. A is just pointing to a block of memory. So why is type **int*** important then?  Because when we dereference the array as A[i], then it needs to segment this memory block based on sizeof(int) to find the respective integers. In C0, arrays are always heap-allocated. But in C, we can allocate arrays from the stack and we call them stack-allocated arrays. You can read more about stack-allocated and heap-allocated arrays in the section on [Declaring, Initializing and Accessing C arrays](#wiki-declare-initialize).
 
+### Integers
+Integer is a fundamental data type in all programming languages. Integers ...-2,-1,0,1,2,... are considerably more complex, because there are inﬁnitely many of them. Because memory is ﬁnite, only a ﬁnite
+subrange of them can be represented in computers. In C0, we use 32-bit integers. All integers obey the rules of modular arithmetic. However in C, integers are much more complicated and unpredictable in behavior. In C, there are signed and unsigned integers. Integers can be typed as short, int, or long types indicating allocation of different memory sizes, an implementation dependent detail. Integers can be casted from one type to another. Even a char can be treated as an int. This provides a great deal of flexibility in managing data types in your code, but it also introduces some complications. 
+
+### Signed versus unsigned integers
+unsigned integers are always positive or zero and obeys the laws of modular arithmetic. So for example, if int's are represented by 32-bits, then unsigned int's can range from 0 to 2^32-1
+
 
 
 
