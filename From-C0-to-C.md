@@ -1,6 +1,6 @@
 <a name="toc">    
 </a>
-C0 is a safe subset of C. As we coded C0 programs, we wrote [[contracts|Contracts#wiki-contracts]], we compiled with -d flag to make sure we catch any bugs before they become big headaches and huge time wasters. Transitioning from C0 to C can be a rocky road, unless you are very careful and do some planning ahead. This tutorial will cover some of the basic ideas of C programming, as you make this big transition. In particular, we will cover 
+C0 is a safe subset of C. As we coded C0 programs, we wrote [[contracts|Contracts#wiki-contracts]], we compiled with -d flag to make sure we catch any bugs before they become big headaches and huge time wasters. Transitioning from C0 to C can be a rocky road, unless you are very careful and do some planning ahead. In C you will have to worry about implementation dependent behavior or undefined behavior that can cause the programs to behave in unexpected ways. This tutorial will cover some of the basic ideas of C programming, as you make this big transition. In particular, we will cover 
 
 
 1. [C pointers](#c-pointers) <br>
