@@ -273,6 +273,7 @@ gcc -Wall -Wextra -std=c99 -pedantic -Werror -c stack.o foo.o main.c
 ## File IO
 In C0, the conio library contained functions for performing basic console input and output. First we will show how to do the same in C. lets consider all the print functions we used in C0.
 
+### writing to standard output (stdout)
 ```c
 void print(string s); /* print s to standard output */  <--- in C0
 void println(string s); /* print s with trailing newline */
@@ -284,13 +285,14 @@ All of the above functions are now replaced by printf function given by the foll
 ```c
 int printf (const char* format, ... );
 ```
-Where the format is a string and ... indicates variable number of arguments. For example, the C0 Statement
+Where the format is a string and ... indicates variable number of arguments. For example, a signed integer x can be printed in C0 and C as follows.
 
 ```c
 printint(x);     <--- in C0
+
 printf("%d",x);  <--- in C
 ```
-meaning that x will be printed as a signed decimal integer %d. There are many other ways printf can be used as follows.
+x is printed as a signed decimal integer format %d. There are many other ways printf can be used as follows.
 
 ```c
 printf("%d\n",x);  <--- print x and then a newline
@@ -300,12 +302,21 @@ printf("%u", x);   <--- print x as an unsigned integer
 printf("%x", 65);  <--- print 65 in hexadecimal
 printf("%s + %d", "me", 65);  <--- prints the string "me + 65"
 ```
+Reading from standard input (stdin)
+C provides the function scanf for reading from standard input. The scanf function prototype is given as
+```c
+int scanf (const char* format, ... );
+```
+very similar to printf. Here are some examples of C0 and C code.
  
+```c
+string s = readline(); <--- reads a string in C0
+
+scanf("%s",s);         <--- reads a string in C
+```
+**Caution:** Unlike in C0, we need to have memory pre-allocated for reading into s. If no memory or insufficient memory is allocated for s, the program can have undefined behavior. These statements in C also can cause "buffer overflow" a serious vulnerability exploited by hackers. We provide more about input/output in the section on [File I/O](#wiki-file-io). 
 
 
-string readline(); /* read a line from standard input */
-/* do not include the trailing newline */
-void error(string s); /* print s to standard error and abort */
 
  
 
