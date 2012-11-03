@@ -194,34 +194,48 @@ A macro allows us to define expressions that is replaced by a text during pre-co
 #define size 10
 ```
 allows us to use size throughout our program, but size is actually replaced by 10 after the pre-processing stage. This accomplishes two things. One is that, it makes the code more readable. The second thing is that, because it is a just a text replacement, there is no overhead associated with macro substitutions (unlike defining a constant or variable). We can do other interesting things with macro substitutions. For example,
+
 ```c
 #define alloc(t) (xcalloc(1,sizeof(t)))
 ```
+
 allows us to use C0 construct alloc in our C code without having to convert all alloc statements to calloc. 
 Similarly, we can use a macro substitution for alloc_array as,
+
 ```c
 #define alloc_array(t,n) (xcalloc(n,sizeof(t)))
 ``` 
+
 In both cases, after the pre-processing stage, any code with alloc(t) will be replaced by the corresponding macro definition. For example, your C0 code
+
 ```c
 int* a = alloc(int);
 ```
+
 is replaced by
+
 ```c
 int* a = (xcalloc(1,sizeof(int)));
 ```   
+
 So it is only a text substitution. Macros can be used for other purposes such as defining simple function look alikes without having to overhead the compiler with an actual function definition. For example, a max macro can be defined as
+
 ```c
 #define max(x,y)  ((x)>(y)?(x):(y))
 ```
+
 So a statement such as
+
 ```c
 int x = max(6+4, 5+6);
 ```
+
 is translated to
+
 ```c
 int x = ((6+4)>(5+6)?(6+4):(5+6));
 ```
+
 after the pre-processing stage. In this case it returns 11 as the max. We also note the use of only ternary operator in C, ?: with the form (expression)?if_true:if_false. We also heavily use macros in expressing C0 style contracts in C using #REQUIRES, #ENSURES and #ASSERT macros that are explained in detail in ["contracts" in C](#wiki-c-contracts) section.  
 
 1. [C pointers](#c-pointers) <br>
