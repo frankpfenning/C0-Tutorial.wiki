@@ -190,10 +190,12 @@ Perhaps one of the most useful construct in C is the ability to define a pointer
 
 ## C macros
 A macro allows us to define expressions that is replaced by a text during pre-compilation process. For example,
+
 ```c
 #define size 10
 ```
-allows us to use size throughout our program, but size is actually replaced by 10 after the pre-processing stage. This accomplishes two things. One is that, it makes the code more readable. The second thing is that, because it is a just a text replacement, there is no overhead associated with macro substitutions (unlike defining a constant or variable). We can do other interesting things with macro substitutions. For example,
+
+allows us to use size throughout our program. But size is actually replaced by 10 after the pre-processing stage. This accomplishes two things. One is that, it makes the code more readable. The second thing is that, because it is a just a text replacement, there is no overhead associated with macro substitutions (unlike defining a constant or variable). We can do other interesting things with macro substitutions. For example,
 
 ```c
 #define alloc(t) (xcalloc(1,sizeof(t)))
