@@ -146,7 +146,7 @@ strcpy(s, "me");
 In C0, memory was implicitly allocated to hold the sequence of characters "me"(and any overhead) and string s was initialized to "me". In C, we had to explicitly allocate the string length of "me" (equals to 2) plus 1 extra character for the NUL char. The behavior of the program is undefined if less memory is allocated or NUL character missing. We also note that strcpy function included in <string.h> library will add the NUL character to end of the string "me".
 
 # Not in C0, but in C
-There are many things you will learn about C programming in the future. For the purpose of this course we will discuss few things such as [Function Pointers](#wiki-function-pointers), [Generic Data Types in C](#wiki-generic-data), [C macros](#wiki-c-contracts), header files,  [detecting memory leaks](#wiki-using-valgrind) that were not covered in C0.
+There are many things you will learn about C programming in the future. For the purpose of this course we will discuss few things such as [Function Pointers](#wiki-function-pointers), [Generic Data Types in C](#wiki-generic-data), [C macros](#wiki-c-contracts), header files, [File I/O](#wiki-file-io), [detecting memory leaks](#wiki-using-valgrind), separate compilation that were not covered in C0.
 
 ## Function Pointers
 Function is itself is not a variable. But we can define pointers to functions we call function pointers. The function pointers can be stored in arrays, passed to other functions and can be returned from other functions. A notation to define a function pointer is somewhat different. For example, a statement such as
@@ -185,10 +185,44 @@ qsort(A,3,sizeof(int), intcompare);  <--- calls the qsort function on array A
 ```
 More details about how to use function pointer are given in the section on [Function Pointers](#wiki-function-pointers). 
 
+## Generic Data Types in C
+Perhaps one of the most useful construct in C is the ability to define a pointer to an arbitrary type. We call this void*. Defining a pointer to an arbitrary type allows us to develop code without having to bind data to any particular type. For example, we may develop a stack library using using elem type void*. This will allow us to use the stack with any data type, ints, strings or any struct. A a good discussion on [Generic Data Types in C](#wiki-generic-data) is given later.
 
-
-
-
+## C macros
+A macro allows us to define expressions that is replaced by a text during pre-compilation process. For example,
+```c
+#define size 10
+```
+allows us to use size throughout our program, but size is actually replaced by 10 after the pre-processing stage. This accomplishes two things. One is that, it makes the code more readable. The second thing is that, because it is a just a text replacement, there is no overhead associated with macro substitutions (unlike defining a constant or variable). We can do other interesting things with macro substitutions. For example,
+```c
+#define alloc(t) (xcalloc(1,sizeof(t)))
+```
+allows us to use C0 construct alloc in our C code without having to convert all alloc statements to calloc. 
+Similarly, we can use a macro substitution for alloc_array as,
+```c
+#define alloc_array(t,n) (xcalloc(n,sizeof(t)))
+``` 
+In both cases, after the pre-processing stage, any code with alloc(t) will be replaced by the corresponding macro definition. For example, your C0 code
+```c
+int* a = alloc(int);
+```
+is replaced by
+```c
+int* a = (xcalloc(1,sizeof(int)));
+```   
+So it is only a text substitution. Macros can be used for other purposes such as defining simple function look alikes without having to overhead the compiler with an actual function definition. For example, a max macro can be defined as
+```c
+#define max(x,y)  ((x)>(y)?(x):(y))
+```
+So a statement such as
+```c
+int x = max(6+4, 5+6);
+```
+is translated to
+```c
+int x = ((6+4)>(5+6)?(6+4):(5+6));
+```
+after the pre-processing stage. In this case it returns 11 as the max. We also note the use of only ternary operator in C, ?: with the form (expression)?if_true:if_false. We also heavily use macros in expressing C0 style contracts in C using #REQUIRES, #ENSURES and #ASSERT macros that are explained in detail in ["contracts" in C](#wiki-c-contracts) section.  
 
 1. [C pointers](#c-pointers) <br>
 2. [Declaring, Initializing and Accessing C arrays](#wiki-declare-initialize)<br>
