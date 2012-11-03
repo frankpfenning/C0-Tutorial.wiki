@@ -287,18 +287,20 @@ int printf (const char* format, ... );
 Where the format is a string and ... indicates variable number of arguments. For example, the C0 Statement
 
 ```c
-printint(x);
+printint(x);     <--- in C0
+printf("%d",x);  <--- in C
 ```
+meaning that x will be printed as a signed decimal integer %d. There are many other ways printf can be used as follows.
 
-is translated into C as
 ```c
-printf("%d",x);
+printf("%d\n",x);  <--- print x and then a newline
+printf("%s", s);   <--- print s as a string
+printf("%c", 65);  <--- print ASCII 65 as character A
+printf("%u", x);   <--- print x as an unsigned integer
+printf("%x", 65);  <--- print 65 in hexadecimal
+printf("%s + %d", "me", 65);  <--- prints the string "me + 65"
 ```
-meaning that x will be printed in decimal format %d. We can also include a newline character after printing x as follows.
-```c
-printf("%d\n",x);
-```
-You can read more about 
+ 
 
 
 string readline(); /* read a line from standard input */
