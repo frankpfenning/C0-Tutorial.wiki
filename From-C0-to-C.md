@@ -270,6 +270,41 @@ This generates the file foo.o and when foo is all debugged, we can combine the s
 gcc -Wall -Wextra -std=c99 -pedantic -Werror -c stack.o foo.o main.c 
 ```
 
+## File IO
+In C0, the conio library contained functions for performing basic console input and output. First we will show how to do the same in C. lets consider all the print functions we used in C0.
+
+```c
+void print(string s); /* print s to standard output */  <--- in C0
+void println(string s); /* print s with trailing newline */
+void printint(int i); /* print i to standard output */
+void printbool(bool b); /* print b to standard output */
+void printchar(char c); /* print c to standard output */
+```
+All of the above functions are now replaced by printf function given by the following prototype.
+```c
+int printf (const char* format, ... );
+```
+Where the format is a string and ... indicates variable number of arguments. For example, the C0 Statement
+
+```c
+printint(x);
+```
+
+is translated into C as
+```c
+printf("%d",x);
+```
+meaning that x will be printed in decimal format %d. We can also include a newline character after printing x as follows.
+```c
+printf("%d\n",x);
+```
+You can read more about 
+
+
+string readline(); /* read a line from standard input */
+/* do not include the trailing newline */
+void error(string s); /* print s to standard error and abort */
+
  
 
 1. [C pointers](#c-pointers) <br>
