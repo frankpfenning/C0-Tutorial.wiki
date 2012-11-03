@@ -2,8 +2,9 @@
 </a>
 C0 is a safe subset of C. As we coded C0 programs, we wrote [[contracts|Contracts#wiki-contracts]], we compiled with -d flag to make sure we catch any bugs before they become big headaches and huge time wasters. Transitioning from C0 to C can be a rocky road, unless you are very careful and do some planning ahead. But we need to warn you, no matter how much you prepare, there is no way to completely avoid many of the C nuances. They may include weird interpretations, implementation dependent behavior and undefined program behavior. This tutorial will cover some of the basic ideas of transitioning from C0 to C programming. In no way, this is a complete guide to learning C. A good resource for learning C is the book titled "[C Programming Language](http://en.wikipedia.org/wiki/The_C_Programming_Language)".
 
-We have organized this tutorial in such a way, that you can quickly find some helpful ideas when transitioning from C0 to C. If you need a quick reference, we recommend that you start with the Quick Guide that explains familiar C0 constructs and how they look in C as well as some of the new things that you may encounter in this course. Finally, we give you more material to understand all concepts in some depth as well as helpful constructs that we may not cover in this course, but can be useful in upstream courses.
+We have organized this tutorial in such a way, that you can quickly find some helpful ideas when transitioning from C0 to C. If you need a quick reference, we recommend that you start with the [quick guide](#wiki-quick-guide) that explains familiar C0 constructs and how they look in C as well as some of the [constructs in C](#wiki-new-things) that you have not seen so far. Finally, we give you more material to understand all concepts in [some depth](#wiki-some-depth) as well as other helpful constructs that we may not cover in this course, but can be useful in upstream courses.
 
+<a name="wiki-quick-guide">
 ## A Quick Guide
 Lets take a look at some of the familiar C0 constructs and how they look like in C.
 ### Arrays
@@ -145,6 +146,7 @@ strcpy(s, "me");
 
 In C0, memory was implicitly allocated to hold the sequence of characters "me"(and any overhead) and string s was initialized to "me". In C, we had to explicitly allocate the string length of "me" (equals to 2) plus 1 extra character for the NUL char. The behavior of the program is undefined if less memory is allocated or NUL character missing. We also note that strcpy function included in <string.h> library will add the NUL character to end of the string "me".
 
+<a name="wiki-new-things">
 # Not in C0, but in C
 There are many things you will learn about C programming in the future. For the purpose of this course we will discuss few things such as [Function Pointers](#wiki-function-pointers), [Generic Data Types in C](#wiki-generic-data), [C macros](#wiki-c-contracts), header files, [File I/O](#wiki-file-io), [detecting memory leaks](#wiki-using-valgrind), separate compilation that were not covered in C0.
 
@@ -316,25 +318,10 @@ scanf("%s",s);         <--- reads a string in C
 ```
 **Caution:** Unlike in C0, we need to have memory pre-allocated for reading into s. If no memory or insufficient memory is allocated for s, the program can have undefined behavior. These statements in C also can cause "buffer overflow" a serious vulnerability exploited by hackers. We provide more about input/output in the section on [File I/O](#wiki-file-io). 
 
-
-
- 
-
-1. [C pointers](#c-pointers) <br>
-2. [Declaring, Initializing and Accessing C arrays](#wiki-declare-initialize)<br>
-3. [Memory Allocation and Deallocation](#wiki-allocate-deallocate)<br>
-4. [Using valgrind](#wiki-using-valgrind)<br>
-5. ["contracts" in C](#wiki-c-contracts)<br>
-6. [C strings](#wiki-strings)<br>
-7. [Generic Data Types in C](#wiki-generic-data)<br>
-8. [Function Pointers](#wiki-function-pointers)<br>
-9. [File I/O](#wiki-file-io)<br>
-10. [Converting C0 code to C](#wiki-convert-c0)<br>
-11. [Common Errors](#wiki-common-errors)
-12. [C Idioms](#wiki-c-idioms) 
-
-This tutorial is not intended to be a complete guide to learning C. But we hope this will serve as a helpful guide to transition from C0 to C. You can also refer to [C Idioms](#wiki-c-idioms) for some quick reference that can be helpful in completing c0vm assignment. If you find any errors or have suggestions for improvements, please email guna@cs.cmu.edu.
-
+<a name="wiki-some-depth">
+# Detailed Section
+This section expands and reiterate some of the ideas that were discussed in quick start guide. One can just focus on this section or use both quick section and the detailed section as needed. In this section we cover the C topics some of which may have been addressed briefly before. We will start this section with an example.
+## An Example 
 Lets start with a simple C0 [[array|Arrays#wiki-arrays]] example. Here is a C0 function that we wrote to compute the first n Fibonacci numbers.
 
 ```c0
@@ -546,6 +533,20 @@ calloc(sizeof(int),n);  <-- c ways of allocating an array
 alloc_array(int, n);    <-- c0 way of allocating the array
 ```
 are equivalent. The first argument to calloc is the size of a block (in this case size of an int) and first argument to alloc_array requires *type* of an element<br>. We already note that c does not know the type of the elements you are planning to store in the array, but it only needs to know how much memory to allocate.
+
+
+1. [C pointers](#c-pointers) <br>
+2. [Declaring, Initializing and Accessing C arrays](#wiki-declare-initialize)<br>
+3. [Memory Allocation and Deallocation](#wiki-allocate-deallocate)<br>
+4. [Using valgrind](#wiki-using-valgrind)<br>
+5. ["contracts" in C](#wiki-c-contracts)<br>
+6. [C strings](#wiki-strings)<br>
+7. [Generic Data Types in C](#wiki-generic-data)<br>
+8. [Function Pointers](#wiki-function-pointers)<br>
+9. [File I/O](#wiki-file-io)<br>
+10. [Converting C0 code to C](#wiki-convert-c0)<br>
+11. [Common Errors](#wiki-common-errors)
+12. [C Idioms](#wiki-c-idioms) 
 
 <a name="c-pointers">
 ## C pointers         
