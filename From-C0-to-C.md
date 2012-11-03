@@ -240,6 +240,38 @@ int x = ((6+4)>(5+6)?(6+4):(5+6));
 
 after the pre-processing stage. In this case it returns 11 as the max. We also note the use of only ternary operator in C, ?: with the form (expression)?if_true:if_false. We also heavily use macros in expressing C0 style contracts in C using #REQUIRES, #ENSURES and #ASSERT macros that are explained in detail in ["contracts" in C](#wiki-c-contracts) section.  
 
+## header files and separate compilation
+Unlike in C0, your C code can be separated into two units. A C header file (.h) may contain variables,  function prototypes and other identifiers. For example, stack.h file may define the interface to our stack library. Our stack.h header file may look like,
+```c
+#ifndef STACK_H
+#define STACK_H
+stack stack_new(int n);
+void stack_push(stack s, elem x);
+elem stack_pop(stack s);
+bool stack_empty(stack s);
+bool stack_full(stack s);
+#endif
+```
+
+We only define function prototypes and leave the implementation details to the file stack.c. One advantage of having a header file is that, you can provide a client the header file so code can be compiled without having the actual library code in stack.c available. For example, a function can include
+
+```c
+#include "stack.h"
+void foo(){
+   //uses functions in stack.h
+}
+```
+So foo can be separately compiled without having access to stack.c or main.c as follows.
+```c
+gcc -Wall -Wextra -std=c99 -pedantic -Werror -c foo.c 
+```
+This generates the file foo.o and when foo is all debugged, we can combine the stack library (compiled into its object code file stack.o) with the main program to create the executable a.out as follows.
+```c
+gcc -Wall -Wextra -std=c99 -pedantic -Werror -c stack.o foo.o main.c 
+```
+
+ 
+
 1. [C pointers](#c-pointers) <br>
 2. [Declaring, Initializing and Accessing C arrays](#wiki-declare-initialize)<br>
 3. [Memory Allocation and Deallocation](#wiki-allocate-deallocate)<br>
