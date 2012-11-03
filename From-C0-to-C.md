@@ -145,8 +145,45 @@ strcpy(s, "me");
 
 In C0, memory was implicitly allocated to hold the sequence of characters "me"(and any overhead) and string s was initialized to "me". In C, we had to explicitly allocate the string length of "me" (equals to 2) plus 1 extra character for the NUL char. The behavior of the program is undefined if less memory is allocated or NUL character missing. We also note that strcpy function included in <string.h> library will add the NUL character to end of the string "me".
 
-# What is new in C
-There are many things you will learn about C programming in the future. For the purpose of this course we will discuss few new things such as [Function Pointers](#wiki-function-pointers), [Generic Data Types in C](#wiki-generic-data), [C macros](#wiki-c-contracts), header files,  [detecting memory leaks](#wiki-using-valgrind).
+# Not in C0, but in C
+There are many things you will learn about C programming in the future. For the purpose of this course we will discuss few things such as [Function Pointers](#wiki-function-pointers), [Generic Data Types in C](#wiki-generic-data), [C macros](#wiki-c-contracts), header files,  [detecting memory leaks](#wiki-using-valgrind) that were not covered in C0.
+
+## Function Pointers
+Function is itself is not a variable. But we can define pointers to functions we call function pointers. The function pointers can be stored in arrays, passed to other functions and can be returned from other functions. A notation to define a function pointer is somewhat different. For example, a statement such as
+```c
+int (*fn)(int x, int y);
+```
+actually defines a function pointer fn. The main confusion is where the actual function pointer is placed in the declaration. Unlike declaring other pointers (eg: int* ptr) where the pointer variable ptr is placed at the end, in the above declaration, the pointer variable is actually placed in the middle.
+
+### Using the function pointer 
+to use the function pointer declared above, we need an actual function with the same signature. For example, we can consider a simple sum function as
+```c
+int sum(int x, int y) {return x+y;}
+```
+and use function pointer defined above as
+```
+*fn = sum;   
+```
+Since fn is a function pointer, we dereference the pointer as *fn and assign the name of an actual function. 
+### Differences between pointers and function pointers
+You can treat both as pointers to something, but unlike regular pointers where you can allocate memory using calloc, malloc, xmalloc or xcalloc, no memory can be assigned for function pointers. There is no memory to free when dealing with function pointers. But having access to function pointers makes it possible to do elegant things such as passing a function as an argument to another function. A good example of passing a function pointer to another function is the qsort function. The qsort function prototype defined as
+```c
+void qsort(void *base, size_t nmemb, size_t size, int(*compar)(const void *a, const void *b)); 
+```
+takes a pointer to a compare function as its fourth argument. Here is an example of a compare function that can be used with qsort above.
+```c
+int intcompare(const void* a, const void* b){
+    int x = *((int*)a);   <--- cast void* to int* before dereference
+    int y = *((int*)b);   <--- cast void* to int* before dereference
+    return (x-y);
+}
+```
+The function above returns positive, zero or negative value based on content stored at a and b. The qsort function then can be used as follows.
+```c
+int A[3]={4,1,3};   <---- define a stack-allocated array of size 3 and initialize elements
+qsort(A,3,sizeof(int), intcompare);  <--- calls the qsort function on array A
+```
+More details about how to use function pointer are given in the section on [Function Pointers](#wiki-function-pointers). 
 
 
 
