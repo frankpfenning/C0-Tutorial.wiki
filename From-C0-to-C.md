@@ -242,9 +242,8 @@ gcc -Wall -Wextra -std=c99 -pedantic -Werror -c stack.o foo.o main.c
 ```
 
 ## Standard IO
-In C0, the conio library contained functions for performing basic console input and output. First we will show how to do the same in C. lets consider all the print functions we used in C0.
+In C0, the conio library contained functions for performing basic console input and output. First we will show how to do the same in C. lets consider all the print functions we used in C0. Here are the C0 functions used to write to standard output (stdout)
 
-### writing to standard output (stdout)
 ```c
 void print(string s); /* print s to standard output */  <--- in C0
 void println(string s); /* print s with trailing newline */
@@ -252,18 +251,20 @@ void printint(int i); /* print i to standard output */
 void printbool(bool b); /* print b to standard output */
 void printchar(char c); /* print c to standard output */
 ```
+
 All of the above functions are now replaced by printf function given by the following prototype.
 ```c
 int printf (const char* format, ... );
 ```
-Where the format is a string and ... indicates variable number of arguments. For example, a signed integer x can be printed in C0 and C as follows.
+
+Where the format is a string(char*) and three dots(...) indicates variable number of arguments. For example, a signed integer x can be printed in C0 and C as follows.
 
 ```c
 printint(x);     <--- in C0
 
 printf("%d",x);  <--- in C
 ```
-x is printed as a signed decimal integer format %d. There are many other ways printf can be used as follows.
+In the latter, x is printed as a signed decimal integer format %d. There are many other ways printf can be used as shown below.
 
 ```c
 printf("%d\n",x);  <--- print x and then a newline
