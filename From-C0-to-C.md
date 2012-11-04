@@ -197,6 +197,22 @@ A macro allows us to define expressions that is replaced by a text during pre-co
 #define size 10
 ```
 
+allows us to use size throughout our program. But size is actually replaced by 10 after the pre-processing stage. This accomplishes two things. One is that, it makes the code more readable. The second thing is that, because it is a just a text replacement, there is no overhead associated with macro substitutions (unlike defining a constant or variable). We can do other interesting things with macro substitutions. For example,
+
+```c
+#define alloc(t) (xcalloc(1,sizeof(t)))
+```
+
+allows us to use C0 construct alloc in our C code without having to convert all alloc statements to calloc. 
+Similarly, we can use a macro substitution for C0 function alloc_array as
+
+```
+#define alloc_array(t,n) (xcalloc(n,sizeof(t)))
+``` 
+
+
+
+
 ## header files and separate compilation
 Unlike in C0, your C code can be separated into two units. A C header file (.h) may contain variables,  function prototypes and other identifiers. For example, stack.h file may define the interface to our stack library. Our stack.h header file may look like,
 ```c
