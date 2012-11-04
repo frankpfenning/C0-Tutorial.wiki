@@ -4,10 +4,10 @@ C0 is a safe subset of C. As we coded C0 programs, we wrote [[contracts|Contract
 We have organized this tutorial in such a way, that you can [quickly](#wiki-quick-guide) find some helpful ideas when transitioning from C0 to C. In particular we briefly introduce some familiar C0 concepts such as [arrays](#wiki-arrays),[integers](#wiki-integers), [booleans](#wiki-booleans), [pointers](#wiki-pointers), [structs](#wiki-structs) and [strings](#wiki-strings) and then move on to introduce some things that are in C but were not covered in C0. The list includes, [function pointers](#wiki-function_pointers), [generic data types](#wiki-generics), [C macros](#wiki-c-macros), [header files](#wiki-header-files), [C pre processing](#wiki-pre-processing), [separate compilation](#wiki-separate-compilation) and [C standard IO](#wiki-standard-io). We recommend that you start with this [quick guide](#wiki-quick-guide) that explains familiar C0 constructs and how they look in C as well as some of the [constructs in C](#wiki-new-things) that you have not seen so far in C0. 
 
 ## Detailed Section
-Finally, we give you more material to understand all concepts in [some detail](#wiki-some-depth) later as well as other helpful constructs that can be useful in upstream courses. If you would like to start with the table of content of the detailed section [click here](#wiki-toc) 
+We have also developed a detailed section that cover more material and show more examples to explain C concepts in [some detail](#wiki-some-depth).  We also include extra concepts such as [file IO](#wiki-file-io)that can be useful in upstream courses. If you would like to start with the table of content of the detailed section [click here](#wiki-toc) 
 
 <a name="wiki-quick-guide">
-## A Quick Guide
+## A Quick Tutorial
 Lets take a look at some of the familiar C0 constructs and how they look like in C.
 ### arrays
 An array is an aggregate data structure that contains data elements of the same type (we call arrays homogeneous data structures). In C0, we define arrays of type t as t[]. So we can have integer arrays as int[] or boolean arrays as bool[]. We allocated arrays in C0 as follows.
