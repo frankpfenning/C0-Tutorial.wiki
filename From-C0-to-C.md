@@ -185,7 +185,8 @@ Perhaps one of the most useful construct in C is the ability to define a pointer
 Here we define a stack-allocated array of void*'s and initialize each element to point to an array of ints.
 
 ```c
-int A[n];
+#define n 3
+int A[n]={3,1,2};
 void* ptr[n];
 for (int i=0; i<n; i++) {ptr[i]=&A[i];}
 ```
