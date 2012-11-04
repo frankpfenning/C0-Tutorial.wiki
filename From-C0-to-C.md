@@ -1,4 +1,3 @@
-
 C0 is a safe subset of C. As we coded C0 programs, we wrote [[contracts|Contracts#wiki-contracts]], we compiled with -d flag to make sure we catch any bugs before they become big headaches and huge time wasters. Transitioning from C0 to C can be a rocky road, unless you are very careful and do some planning ahead. But we need to warn you, no matter how much you prepare, there is no way to completely avoid many of the C nuances. They may include weird interpretations, implementation dependent behavior and undefined program behavior. This tutorial will cover some of the basic ideas of transitioning from C0 to C programming. This guide is only intended for those who are familiar with C0 and now wants to make a transition to C programming language. A good resource for learning C is the book titled "[C Programming Language](http://en.wikipedia.org/wiki/The_C_Programming_Language)".
 
 We have organized this tutorial in such a way, that you can quickly find some helpful ideas when transitioning from C0 to C. If you need a quick reference, we recommend that you start with the [quick guide](#wiki-quick-guide) that explains familiar C0 constructs and how they look in C as well as some of the [constructs in C](#wiki-new-things) that you have not seen so far in C0. Finally, we give you more material to understand all concepts in [some depth](#wiki-some-depth) as well as other helpful constructs that we may not cover in this course, but can be useful in upstream courses.
@@ -1887,3 +1886,6 @@ The proper solution is to mention the unused variable on a line by itself but ad
 ```
 
 That should eliminate the warning and get you back on track to compiling and testing your code.
+
+## Conclusion
+This tutorial is intended for those who are already familiar with C0 language and want to make a transition into C. We plan to expand this tutorial to include more examples in the near future. In the meantime, if you find any errors or have any comments or suggestions, please send email to andyguna@gmail.com
