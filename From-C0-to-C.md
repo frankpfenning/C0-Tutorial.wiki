@@ -1174,14 +1174,14 @@ elem pop(stack S)		/* O(1) */
 int stack_size(stack S);	/* O(1) */
 ```
 
-The elements in this stack are void*'s. The void\* can be cast as an int (assuming sizeof(int) = sizeof(void*)) or another pointer. Now lets take a look at how a client may use this stack library to define a stack of ints and a stack of queues.
+The elements in this stack are void*'s. The void\* can be cast as an int (assuming sizeof(int) = sizeof(void*)) or another pointer. Now lets take a look at how a client may use this stack library to define a stack of strings and a stack of queues.
 
 ```c
 typedef void* elem;
 /* stack of ints */
-stack int_stack = stack_new();
-push(int_stack, (elem)12);
-push(int_stack, (elem)15);
+stack string_stack = stack_new();
+push(int_stack, (elem)s1);   <-- assume that s1 is a properly allocated C string
+push(int_stack, (elem)s2);   <-- assume that s2 is a properly allocated C string
 /* stack of queues */
 stack queue_stack = stack_new();
 queue Q = new_queue();  <-- Q is really a pointer
