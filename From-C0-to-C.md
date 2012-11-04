@@ -64,7 +64,7 @@ x&&y   <---  logical operator && is applied to x and y and returns 0 or 1.
 Therefore using constructs such as
 ```c
 while (x&y) {...}    <--- this loop can run for ever unless x=0 and y=0 
-while (x&&y) {...}   <--- this loop can run for ever unless x=0 and y=0
+while (x&&y) {...}   <--- this loop can run for ever unless x=0 or y=0
 while (1) {...}      <--- this is an infinite loop unless you break
 while (0) {...}      <--- this loop never runs
 ```
@@ -82,12 +82,7 @@ int x = 10;
 int* ptr = &x;
 printf("The value of x is %d and the address of x is %x\n", x, ptr);
 ```
-The output shows the value of x and the address of x. The ampersand(&) operator gives the address of a variable or where the variable is stored in memory. This is also a good place to understand the notions of **lvalue** and **rvalue** of a variable. We defined "lvalue" of a variable as the address where the variable is stored and "rvalue" as the content of the variable at that address. So for example, it is important to note that when we write a statement such as
-```c
-x = y;
-```
-The compiler interprets this as the rvalue of y is assigned to the lvalue of x. <br><br>
-Even pointer variables have addresses. Consider the following code where we print the address of the pointer variable ptr.
+The output shows the value of x and the address of x. The ampersand(&) operator gives the address of a variable or where the variable is stored in memory. Even pointer variables have addresses. Consider the following code where we print the address of the pointer variable ptr.
 
 ```c
 int x = 10;
