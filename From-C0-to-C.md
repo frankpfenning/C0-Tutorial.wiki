@@ -376,12 +376,20 @@ C provides the function scanf for reading from standard input. The scanf functio
 ```c
 int scanf (const char* format, ... );
 ```
-very similar to printf. Here are some examples of C0 and C code.
+Here is an example of reading a signed integer in C
+```c
+int x;
+scanf("%d",&x);
+```
+Note that the second argument in scanf is the address of x. Since static memory for x is already assigned by the previous statement this works.
+**Caution:**Forgetting to write & in scanf will cause to program to display undefined behavior.
+ 
+Here is another example of reading into a string.
  
 ```c
 string s = readline(); <--- reads a string in C0
 
-scanf("%s",s);         <--- reads a string in C
+scanf("%s",s);         <--- reads into C string s (char*)
 ```
 **Caution:** Unlike in C0, we need to have memory pre-allocated for reading into s. If no memory or insufficient memory is allocated for s, the program can have undefined behavior. These statements in C also can cause "buffer overflow" a serious vulnerability exploited by hackers. We provide more about input/output in the section on [File I/O](#wiki-file-io). 
 
