@@ -9,6 +9,7 @@ We have also developed a detailed section that cover more material and show more
 <a name="wiki-quick-guide">
 ## A Quick Tutorial
 Lets take a look at some of the familiar C0 constructs and how they look like in C.
+<a name="wiki-arrays">
 ### arrays
 An array is an aggregate data structure that contains data elements of the same type (we call arrays homogeneous data structures). In C0, we define arrays of type t as t[]. So we can have integer arrays as int[] or boolean arrays as bool[]. We allocated arrays in C0 as follows.
 
@@ -44,6 +45,7 @@ constant-expression must be an integral expression and must have a value > 0. Th
 
 The stack-allocated arrays are fixed in size and are discarded when array goes out of scope. You can read more about stack-allocated and heap-allocated arrays in the section on [Declaring, Initializing and Accessing C arrays](#wiki-declare-initialize).
 
+<a name="wiki-integers">
 ### integers
 Integer is a fundamental data type in all programming languages. There are infinitely many integers and only a ﬁnite sub range of them can be represented in computers. In C0, we use 32-bit integers. All C0 integers obey the rules of modular arithmetic. However in C, there are **signed** and **unsigned** integers. Integers can be typed as **short int, int,** or **long int** indicating allocation of different memory sizes, an implementation dependent detail. Integers can be casted from one type to another. Even a char can be treated as an int. This provides a great deal of flexibility in managing data types in your code, but it may also introduce some weird behavior. 
 
@@ -80,6 +82,7 @@ unsigned int uz = x + y;
 ```
 In the case of expression x + y, the signed integer y is converted to an unsigned integer before adding x and y in the unsigned mode. The result is then converted back to signed or unsigned type based on expression on the left hand side (int z or unsigned int uz).
 
+<a name="wiki-booleans">
 ### booleans<br> 
 In C0, we used the type bool. But there is no data type bool in C. Instead we can use the library <stdbool.h> to have access to a bool type. The _Bool type that can take the values TRUE(represented as 1) or FALSE(represented as 0) is defined as **bool** in the "stdbool.h". The **bool** is a macro replacement for _Bool. Just for the curious, the _Bool type (or macro substitution bool) is implemented as an unsigned char. The type bool in C can take only two values (0 or 1) and there are some C nuances that we have to be careful of. For example even if x and y are unsigned integers, we can still do the following. 
 
@@ -96,6 +99,7 @@ while (0) {...}      <--- this loop never runs
 ```
 all legal, but may not be what you want.
 
+<a name="wiki-pointers">
 ### pointers<br>
 In C0 and C, the pointers are defined the same way. A pointer is an address in the memory. A pointer to a data type t is defined as t*. For example, in C and Co we can define a pointer to an integer as 
 
@@ -135,6 +139,7 @@ int* ptr = (int*)&ch;
 ```
 What is the problem here? The char ch is allocated only the sizeof(char) bytes. But as we dereference the ptr, we dereference sizeof(int) bytes, an illegal access of memory that we may not get a warning about.
 
+<a name="wiki-structs">
 ### structs<br>
 A struct is just an aggregate type, consisting of several data elements stored together of potentially different types. Compare this to arrays, which is an aggregate of elements of the same type. Structs must be explicitly declared. We use very similar syntax in C and C0 to declare structs. For example, a struct representing a point in two-dimensional space (such as the location of a pixel in an image), could be declared in C and C0 as
 
@@ -152,6 +157,7 @@ sizeof(t*)
 ```
 always returns the same value regardless of type t. That is, sizeof(int*) and sizeof(char*) and sizeof(bool*) for are all the same value.
 
+<a name="wiki-strings">
 ### strings<br>
 In C and C0, string is a sequence of characters. In C0, strings are immutable, which means we cannot modify a string once it has been constructed. However in C, strings are mutable. Also C strings are NUL(\0) terminated. Here is an example of C0 and C strings.
 
@@ -168,6 +174,7 @@ In C0, memory was implicitly allocated to hold the sequence of characters "me"(p
 # not in C0, but in C
 There are many things you will learn about C programming in the future. For the purpose of this tutorial we will discuss few things such as [function pointers](#wiki-function-pointers), [generic data types](#wiki-generic-data), [C macros](#wiki-c-macros), [header files](#wiki-header-files), [C pre_processor](#wiki-pre-processor), [standard IO](#wiki-standard-io), [detecting memory leaks](#wiki-using-valgrind), and [separate compilation](#wiki-separate-compilation) that were not covered in C0.
 
+<a name="wiki-function_pointers">
 ## function pointers
 Function is itself is not a variable. But we can define pointers to functions, we call **function pointers**. The function pointers can be stored in arrays, passed to other functions and can be returned from other functions. A notation to define a function pointer is somewhat different. For example, a statement such as
 ```c
@@ -206,6 +213,7 @@ qsort(A,3,sizeof(int), intcompare);  <--- calls the qsort function on array A
 ```
 More details about how to use function pointer are given in the section on [Function Pointers](#wiki-function-pointers). 
 
+<a name="wiki-generics">
 ## generic data types in C
 Perhaps one of the most useful construct in C is the ability to define a pointer to an arbitrary type. We call this void*. Defining a pointer to an arbitrary type allows us to develop generic C libraries without having to bind data to any particular type. The arbitrary type void* can also be used for multiple purposes.
 Here we define a stack-allocated array of void*'s and initialize each element to point to an array of ints.
