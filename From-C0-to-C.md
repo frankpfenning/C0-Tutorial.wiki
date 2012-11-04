@@ -162,7 +162,7 @@ In C0, memory was implicitly allocated to hold the sequence of characters "me"(p
 
 <a name="wiki-new-things">
 # not in C0, but in C
-There are many things you will learn about C programming in the future. For the purpose of this tutorial we will discuss few things such as [function pointers](#wiki-function-pointers), [generic data types](#wiki-generic-data), [C macros](#wiki-c-contracts), [header files](#wiki-header-files), [C pre_processor](#wiki-pre-processor), [standard IO](#wiki-standard-io), [detecting memory leaks](#wiki-using-valgrind), and [separate compilation](#wiki-separate-compilation) that were not covered in C0.
+There are many things you will learn about C programming in the future. For the purpose of this tutorial we will discuss few things such as [function pointers](#wiki-function-pointers), [generic data types](#wiki-generic-data), [C macros](#wiki-c-macros), [header files](#wiki-header-files), [C pre_processor](#wiki-pre-processor), [standard IO](#wiki-standard-io), [detecting memory leaks](#wiki-using-valgrind), and [separate compilation](#wiki-separate-compilation) that were not covered in C0.
 
 ## function pointers
 Function is itself is not a variable. But we can define pointers to functions, we call **function pointers**. The function pointers can be stored in arrays, passed to other functions and can be returned from other functions. A notation to define a function pointer is somewhat different. For example, a statement such as
@@ -255,6 +255,27 @@ int* ptr = (xcalloc(1,sizeof(int)));  <--- C code after macro substitution
 ```
 
 C macros are a great way to improve the readability and manageability of your code.
+
+<a name="wiki-header-files">
+## header files
+C has a rich collection of header files that can be included with your code. Here are some of the header files that may be of use.
+
+```
+#include <assert.h>     <--- useful for debugging programs
+#include <stdio.h>      <--- include functions such as printf and scanf for IO
+#include <stdlib.h>     <--- includes malloc, calloc, rand etc
+#include <math.h>       <--- common math functions such as abs, sqrt
+#include <string.h>     <--- string processing functions strlen, strcpy, strcmp
+#include <stdbool.h>    <--- bool type that represents TRUE(1) and FALSE(0)
+#include <limits.h>     <--- limits of data types INT_MAX, INT_MIN, CHAR_MAX etc
+#include <time.h>       <--- time functions such as clock, difftime, time
+```
+
+You can also develop your own header files such as stack.h that can be included in your code as follows
+```
+#include "stack.h"
+```
+
 
 <a name="wiki-pre-processor">
 ## C pre_processing
