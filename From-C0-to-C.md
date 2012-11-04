@@ -222,12 +222,12 @@ is replaced by
 int* a = (xcalloc(1,sizeof(int)));
 ```   
 
-as a text substitution after the pre-processor compilation. Macros can be used for many other purposes such as defining simple function look alike without having to overhead the compiler with an actual function definition. We have used REQUIRES, ASSERT and ENSURES macro as defined in [[Contracts in C|Contracts#wiki-contracts]] section.
-
+as a text substitution after the pre-processor compilation. Macros can be used for many other purposes such as defining simple function look alike without having to overhead the compiler with an actual function definition. We have used REQUIRES, ASSERT and ENSURES to continue our good practice of writing "contracts" for our C code.
 
 
 ## header files and separate compilation
 Unlike in C0, your C code can be separated into two units. A C header file (.h) may contain variables,  function prototypes and other identifiers. For example, stack.h file may define the interface to our stack library. Our stack.h header file may look like,
+
 ```c
 #ifndef STACK_H
 #define STACK_H
