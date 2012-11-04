@@ -222,25 +222,11 @@ is replaced by
 int* a = (xcalloc(1,sizeof(int)));
 ```   
 
-So it is only a text substitution. Macros can be used for other purposes such as defining simple function look alikes without having to overhead the compiler with an actual function definition. For example, a max macro can be defined as
+as a text substitution after the pre-processor compilation. Macros can be used for other purposes such as defining simple function look alikes without having to overhead the compiler with an actual function definition. For example, a max macro can be defined as
 
 ```
 #define max(x,y)  ((x)>(y)?(x):(y))
 ```
-
-So a statement such as
-
-```
-int x = max(6+4, 5+6);
-```
-
-is translated to
-
-```
-int x = ((6+4)>(5+6)?(6+4):(5+6));
-```
-
-after the pre-processing stage. In this case it returns 11 as the max. We also note the use of only ternary operator in C, ?: with the form (expression)?if_true:if_false. We also heavily use macros in expressing C0 style contracts in C using #REQUIRES, #ENSURES and #ASSERT macros that are explained in detail in ["contracts" in C](#wiki-c-contracts) section.  
 
 
 
