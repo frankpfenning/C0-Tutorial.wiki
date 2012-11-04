@@ -5,7 +5,7 @@ We have organized this tutorial in such a way, that you can [quickly](#wiki-quic
 <a name="wiki-quick-guide">
 ## A Quick Guide
 Lets take a look at some of the familiar C0 constructs and how they look like in C.
-### a0rrays
+### arrays
 An array is an aggregate data structure that contains data elements of the same type (we call arrays homogeneous data structures). In C0, we define arrays of type t as t[]. So we can have integer arrays as int[] or boolean arrays as bool[]. We allocated arrays in C0 as follows.
 
 ```c0
