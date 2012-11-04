@@ -207,7 +207,7 @@ allows us to use C0 construct alloc in our C code without having to convert all 
 Similarly, we can use a macro substitution for C0 function alloc_array as
 
 ```c
-#define alloc(t) (xcalloc(1,sizeof(t)))
+#define alloc_array(t,n) (xcalloc(n,sizeof(t)))
 ```
 
 
