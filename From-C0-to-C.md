@@ -5,18 +5,18 @@ We have organized this tutorial in such a way, that you can [quickly](#wiki-quic
 <a name="wiki-quick-guide">
 ## A Quick Guide
 Lets take a look at some of the familiar C0 constructs and how they look like in C.
-### Arrays
+### a0rrays
 An array is an aggregate data structure that contains data elements of the same type (we call arrays homogeneous data structures). In C0, we define arrays of type t as t[]. So we can have integer arrays as int[] or boolean arrays as bool[]. We allocated arrays in C0 as follows.
 
 ```c0
 int[] A = alloc_array(int, 10);
 ```
-But the process is different in C. Unlike in C0, int[] does not represent an array type in C. In C, arrays are indistinguishable from pointers. C does not know how long your array is or even what type of data it holds. We consider C array as just a pointer. So the C0 code above can be converted to C as follows.
+But the process is different in C. Unlike in C0, int[] does not represent an array type in C. In C, arrays are indistinguishable from pointers. C does not know how long your array is or even what type of data it holds. We consider C array just as a pointer. So the C0 code above can be converted to C as follows.
 
 ```c
 int* A = calloc(10, sizeof(int));  <--- include <stdlib.h> to access calloc 
 or
-int* A = xcalloc(10, sizeof(int)); <--- safe version of calloc (validates A != NULL)
+int* A = xcalloc(10, sizeof(int)); <--- a safe version of calloc is xcalloc (validates A != NULL)
                                    <--- include <xalloc.h> 
 ```
 
@@ -25,24 +25,29 @@ The calloc is a function that is included in the C standard library <stdlib.h> w
 void* calloc ( size_t num, size_t size );  <--- size_t is defined in stddef.h as an unsigned int  
 ```
 
-calloc takes the number of elements as the first argument and sizeof data type as the second argument and returns a memory block of total capacity num*size. The "sizeof" operator, which is implementation dependent, returns the number of bytes necessary to hold the data type. We note that sizeof(int) can return 32, 64 or even 128. The function calloc returns a void* (pointer to an arbitrary type), an address that holds the starting location of a memory block of num*size bytes. It is possible that calloc may return a NULL pointer if it is not able to allocate the requested heap-allocated memory. We can avoid testing for NULL pointer by using xcalloc instead (included in the xalloc.h library). So we allocate an integer array of size 10 as follows.
+calloc takes the number of elements as the first argument and sizeof data type as the second argument and returns a memory block of total capacity num*size (initialized to 0). The "sizeof" operator, which is implementation dependent, returns the number of bytes necessary to hold the data type. We note that sizeof(int) can return 32, 64 or even 128. The function calloc returns a void* (pointer to an arbitrary type), an address that holds the starting location of a memory block of **num*size** bytes. It is possible that calloc may return a NULL pointer if it is not able to allocate the requested heap-allocated memory. We can avoid testing for NULL pointer by using xcalloc instead (included in the CMU-based xalloc.h library). The following code allocates an array of 10 integers and initializes the all elements to zero.
 
 ```c
 int* A = xcalloc(10, sizeof(int));
 ```
  
-**IMPORTANT:** A has no idea that it is pointing to an array of integers. A is just pointing to a block of memory. So why is type **int*** important then?  Because when we dereference the array as A[i], then it needs to segment this memory block based on sizeof(int) to find the respective integers. <br>
-In C0, arrays are always heap-allocated. But in C, we can also allocate arrays from the stack and we call them stack-allocated arrays. You can read more about stack-allocated and heap-allocated arrays in the section on [Declaring, Initializing and Accessing C arrays](#wiki-declare-initialize).
+**IMPORTANT:** A has no idea that it is pointing to an array of integers. A is just pointing to a block of memory. So why is type **int*** important then?  Because when we dereference the array A as A[i], then it needs to segment this memory block based on sizeof(int) to find the respective integers. <br>
+In C0, arrays are always heap-allocated. But in C, we can also allocate arrays from the stack or heap. A stack-allocated array A of type T has the form
+```c
+T A[constant_expression];
+```
+constant-expression must be an integral expression and must have a value > 0. The type T can be any standard type such int or char, a struct, or even another array [to create multidimensional arrays]
 
-### Integers
-Integer is a fundamental data type in all programming languages. Integers ...-2,-1,0,1,2,... are considerably more complex, because there are inﬁnitely many of them. Because memory is ﬁnite, only a ﬁnite
-sub range of them can be represented in computers. In C0, we use 32-bit integers. All C0 integers obey the rules of modular arithmetic. However in C, integers are much more complicated and unpredictable in behavior. In C, there are **signed** and **unsigned** integers. Integers can be typed as **short int, int,** or **long int** types indicating allocation of different memory sizes, an implementation dependent detail. Integers can be casted from one type to another. Even a char can be treated as an int. This provides a great deal of flexibility in managing data types in your code, but it may also introduce some weird behavior. 
+The stack-allocated arrays are fixed in size and are discarded when array goes out of scope. You can read more about stack-allocated and heap-allocated arrays in the section on [Declaring, Initializing and Accessing C arrays](#wiki-declare-initialize).
 
-**Signed versus unsigned integers**<br>
-unsigned integers are always positive or zero and obeys the laws of modular arithmetic. So for example, if int's are represented by 32-bits, then unsigned int's can range from 0 to 2**32-1. Integers can be casted between types, but we must be careful in doing so. For example, a long int can be casted to an int as
+### integers
+Integer is a fundamental data type in all programming languages. There are infinitely many integers and only a ﬁnite sub range of them can be represented in computers. In C0, we use 32-bit integers. All C0 integers obey the rules of modular arithmetic. However in C, there are **signed** and **unsigned** integers. Integers can be typed as **short int, int,** or **long int** indicating allocation of different memory sizes, an implementation dependent detail. Integers can be casted from one type to another. Even a char can be treated as an int. This provides a great deal of flexibility in managing data types in your code, but it may also introduce some weird behavior. 
+
+**signed versus unsigned integers**<br>
+Any integer declared using int is by default a signed integer. Signed integers in C may not obey the laws of modular arithematic. But unsigned integers are always positive or zero and obeys the laws of modular arithmetic. If int's are represented by 32-bits, then unsigned int's range from 0 to 2^32-1 where ^ is the exponent operator. Integers can be casted between types, but we must be careful in doing so. For example, a long int can be casted to an int as
 
 ```c
-long int x = /*initialize x to some large value*/;
+long int x =     /*initialize x to some large value*/;
 int y = (int)x;  /* cast long int x to an int y */
 ```
 
@@ -53,6 +58,23 @@ int x = 256;
 char ch = (char)x;
 ```
 In this case, assuming sizeof(char) is 1, only the lowest order byte of x is set to ch.  You can also cast signed data types to unsigned types and vice versa.
+
+<br>
+We can convert between signed and unsigned integers. For example,
+```c
+int x = -10;
+unsigned int y = (unsigned int)x;
+```
+In this case, -10 will be converted to an unsigned integer by adding UINT_MAX + 1 where UINT_MAX is defined in the header file <limits.h> is the maximal value that can be stored in an unsigned integer. <br>
+
+We can also mix expressions that contains signed and unsigned ints. For example,
+```c
+unsigned int x = 45;
+int y = -56;
+int z = x + y;
+unsigned int uz = x + y;
+```
+In the case of expression (x+y), the signed integer y is converted to an unsigned integer before adding x and y in the unsigned mode. The result is then converted back to signed or unsigned type based on expression on the left hand side (int z or unsigned int uz).
 
 ### Booleans<br> 
 In C0, we used the type bool. But there is no data type bool in C. Instead we can use the library <stdbool.h> to have access to a bool type. The bool type that can take the values TRUE(represented as 1) or FALSE(represented as 0) is defined in C as _Bool. The <stdbool.h> defines **bool** as a macro replacement for _Bool. Just for the curious the _Bool type (or macro substitution bool) is implemented as an unsigned char. The type bool in C can take only two values (0 or 1) and there are some C nuances that we have to be careful of. For example if x and y are unsigned integer types (not booleans) we can still do the following. 
