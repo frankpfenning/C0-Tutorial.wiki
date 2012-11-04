@@ -216,13 +216,6 @@ In both cases, after the pre-processing stage, any code with alloc(t) will be re
 int* a = alloc(int);
 ```
 
-is replaced by
-
-```
-int* a = (xcalloc(1,sizeof(int)));
-```   
-
-
 
 ## header files and separate compilation
 Unlike in C0, your C code can be separated into two units. A C header file (.h) may contain variables,  function prototypes and other identifiers. For example, stack.h file may define the interface to our stack library. Our stack.h header file may look like,
