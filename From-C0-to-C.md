@@ -181,7 +181,23 @@ qsort(A,3,sizeof(int), intcompare);  <--- calls the qsort function on array A
 More details about how to use function pointer are given in the section on [Function Pointers](#wiki-function-pointers). 
 
 ## Generic Data Types in C
-Perhaps one of the most useful construct in C is the ability to define a pointer to an arbitrary type. We call this void*. Defining a pointer to an arbitrary type allows us to develop code without having to bind data to any particular type. For example, we may develop a stack library using using elem type void*. This will allow us to use the stack with any data type, ints, strings or any struct. A a good discussion on [Generic Data Types in C](#wiki-generic-data) is given later.
+Perhaps one of the most useful construct in C is the ability to define a pointer to an arbitrary type. We call this void*. Defining a pointer to an arbitrary type allows us to develop generic C libraries without having to bind data to any particular type. The arbitrary type void* can also be used for multiple purposes.
+Here we define a stack-allocated array of void*'s and initialize each element to point to an array of ints.
+
+```c
+int A[n];
+void* ptr[n];
+for (int i=0; i<n; i++) {ptr[i]=&A[i];}
+```
+Now if we need to print the content of array A using the indirect references in ptr array, we must do the following.
+
+```c
+for (int i=0; i<n; i++) {
+  printf ("%d ", *((int*)ptr[i]));
+}
+```
+Since we can never dereference a void*, we casted the pointer to an int* before dereferencing as an int. 
+A longer discussion on [Generic Data Types in C](#wiki-generic-data) is given later.
 
 ## C macros
 A macro allows us to define expressions that is replaced by a text during pre-compilation process. For example,
