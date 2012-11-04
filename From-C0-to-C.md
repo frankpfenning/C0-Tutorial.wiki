@@ -1,8 +1,8 @@
 <a name="toc">    
 </a>
-C0 is a safe subset of C. As we coded C0 programs, we wrote [[contracts|Contracts#wiki-contracts]], we compiled with -d flag to make sure we catch any bugs before they become big headaches and huge time wasters. Transitioning from C0 to C can be a rocky road, unless you are very careful and do some planning ahead. But we need to warn you, no matter how much you prepare, there is no way to completely avoid many of the C nuances. They may include weird interpretations, implementation dependent behavior and undefined program behavior. This tutorial will cover some of the basic ideas of transitioning from C0 to C programming. In no way, this is a complete guide to learning C. A good resource for learning C is the book titled "[C Programming Language](http://en.wikipedia.org/wiki/The_C_Programming_Language)".
+C0 is a safe subset of C. As we coded C0 programs, we wrote [[contracts|Contracts#wiki-contracts]], we compiled with -d flag to make sure we catch any bugs before they become big headaches and huge time wasters. Transitioning from C0 to C can be a rocky road, unless you are very careful and do some planning ahead. But we need to warn you, no matter how much you prepare, there is no way to completely avoid many of the C nuances. They may include weird interpretations, implementation dependent behavior and undefined program behavior. This tutorial will cover some of the basic ideas of transitioning from C0 to C programming. This guide is only intended for those who are familiar with C0 and now wants to make a transition to C programming language. A good resource for learning C is the book titled "[C Programming Language](http://en.wikipedia.org/wiki/The_C_Programming_Language)".
 
-We have organized this tutorial in such a way, that you can quickly find some helpful ideas when transitioning from C0 to C. If you need a quick reference, we recommend that you start with the [quick guide](#wiki-quick-guide) that explains familiar C0 constructs and how they look in C as well as some of the [constructs in C](#wiki-new-things) that you have not seen so far. Finally, we give you more material to understand all concepts in [some depth](#wiki-some-depth) as well as other helpful constructs that we may not cover in this course, but can be useful in upstream courses.
+We have organized this tutorial in such a way, that you can quickly find some helpful ideas when transitioning from C0 to C. If you need a quick reference, we recommend that you start with the [quick guide](#wiki-quick-guide) that explains familiar C0 constructs and how they look in C as well as some of the [constructs in C](#wiki-new-things) that you have not seen so far in C0. Finally, we give you more material to understand all concepts in [some depth](#wiki-some-depth) as well as other helpful constructs that we may not cover in this course, but can be useful in upstream courses.
 
 <a name="wiki-quick-guide">
 ## A Quick Guide
@@ -320,7 +320,8 @@ scanf("%s",s);         <--- reads a string in C
 
 <a name="wiki-some-depth">
 # Detailed Section
-This section expands and reiterate some of the ideas that were discussed in quick start guide. One can just focus on this section or use both quick section and the detailed section as needed. In this section we cover the C topics some of which may have been addressed briefly before. We will start this section with an example.
+This section reiterates and expands some of the ideas that were discussed in the quick start guide. One can just focus on this section or use both quick section and the detailed section as needed. Some of the C topics we discuss here may have been addressed briefly before. We will start this section with an example.
+
 ## An Example 
 Lets start with a simple C0 [[array|Arrays#wiki-arrays]] example. Here is a C0 function that we wrote to compute the first n Fibonacci numbers.
 
@@ -338,7 +339,7 @@ int[] fib(int n)
 }
 ```
 
-To compile this code as a C program we use gnu c compiler or simply known as gcc. We recommend that you always use the following sequence of commands to compile C programs.
+To compile this code as a C program we use gnu C compiler or simply known as gcc. We recommend that you always use the following sequence of commands to compile C programs. The recommended command line sequence for compiling C code is as follows.
 
 ```c
 gcc -Wall -Wextra -std=c99 -pedantic -Werror <files...> 
@@ -347,20 +348,20 @@ gcc -Wall -Wextra -std=c99 -pedantic -Werror <files...>
 if you are planning to use debug mode and use gdb debugger, then we recommend that you use extra parameters in your command line as follows
 
 ```c
-gcc -g -DEBUG -Wall -Wextra -std=c99 -pedantic -Werror <files...> 
+gcc -g -DDEBUG -ggdb -Wall -Wextra -std=c99 -pedantic -Werror <files...> 
 ```
 
-There are few things that we need to understand about the above command line. When we compile with -Wall -Wextra, a warning will be generated if any variable is unused. When we add -Werror, that warning turns into an error. We also pedantically follow the c99 standard. Also you will need to add -c if you are just compiling fib.c without a main program.<br>
-
-Suppose you name the file that contains fib function fib.c. Compile with gcc (with -c option) as follows. 
+There are few things that we need to understand about the above command line. The -Wall and -Wextra enable all warnings and when we add -Werror, those warning turns into errors. We also pedantically follow the c99 standard. Also you will need to add -c for separate compilation of code.<br>
+<br>
+We name the file that contains fib function fib.c and compile with gcc (with -c option) as follows. 
 
 ```command
 gcc -Wall -Wextra -std=c99 -pedantic -Werror -c fib.c
 ```
-This creates the object file fib.o but not a.out. You will note the following error.
+This creates the object file fib.o but not a.out. We note the following error.
 
 ```output
-fib.c:1: error: expected identifier or â(â before â[â token
+fib.c:3: error: expected identifier or ( before a token
 ```
 
 It tells us that there is an error in line 1. So lets look at line 1 of the program.
@@ -369,7 +370,7 @@ It tells us that there is an error in line 1. So lets look at line 1 of the prog
 int[] fib(int n) {
 ```
 
-This has to do with how you return an array in C. int[] is not a type in C and function must return a pointer to the array without any knowledge of its size. So we return a pointer to the beginning of an integer array typed as int*. Therefore change the line 1 of the program as follows.
+The fib function is expected return an array. Unlike in C0, int[] is not a type in C and arrays and pointers in C are indistinguishable. An array in C can be regarded as a pointer to some data type. So in this case. we change the line 1 of the program as follows.
 
 ```c0
 int* fib(int n) {
@@ -378,37 +379,30 @@ int* fib(int n) {
 Lets compile again to see what happens. You will note the following errors as a result.
 
 ```output
-fib.c: In function âfibâ:
-fib.c:5: error: expected identifier or â(â before â[â token
-fib.c:6: error: âFâ undeclared (first use in this function)
-fib.c:6: error: (Each undeclared identifier is reported only once
-fib.c:6: error: for each function it appears in.)
+fib.c: In function fib:
+fib.c:7: error: expected identifier or ( before a token
+fib.c:8: error: F undeclared (first use in this function)
+fib.c:8: error: (Each undeclared identifier is reported only once
+fib.c:8: error: for each function it appears in.)
 ```
 
-Unfortunately, the list of errors given above do not tell us much. So lets try to understand some differences and similarities between C0 and C first. The first thing we note is how arrays are declared in C0. We use alloc_array(int,n) to define an array that can hold n integers and we call it F. In C0, it keeps track of array type and its length(for contract checking). 
+Unfortunately, the list of errors given above do not tell us much. So lets try to convert more of our C0 code to C. The first thing we note is how arrays are declared in C0. We use alloc_array(int,n) to define an array that can hold n integers. In C0, it keeps track of array type and its length(for contract checking). 
 
 ```c0
 int[] F = alloc_array(int, n);
 ```
 
-How do we declare an equivalent arrays in C? There are many ways to [declare and initialize](#wiki-declare-initialize) C arrays. In this case we need an array of n integers. We express this requirement in C as follows. You should read more about how to [declare and initialize](#wiki-declare-initialize) C arrays to learn more about this topic.
+How do we declare an equivalent arrays in C? There are many ways to [declare and initialize](#wiki-declare-initialize) C arrays. In particular there are heap-allocated arrays and stack-allocated arrays in C (all C0 arrays are heap-allocated). To define a stack-allocated array of size n, we write the following C code. You should read more about how to [declare and initialize](#wiki-declare-initialize) C arrays to learn more about this topic.
 
 ```c
-int F[sizeof(int)*n];
+int F[n*sizeof(int)];  
 ```
-We use sizeof(int) to find out how many bytes are needed for each integer and then allocate an array to hold n such integers. Now, if you are overwhelmed by the syntax above, we can also express requirements as follows.
-
-```c
-int size = sizeof(int)*n;
-int F[size];
-```
-
-Here sizeof(int) is a function (from stdlib.h) that returns the size of an int (in bytes). Note that we use sizeof(int) (instead of 4) so that our declaration is architecture independent. That is, it should work fine even if our machine represents ints as 32-bit or 64-bit (or even 128-bits) integers.
+The sizeof is an operator and sizeof(int) returns the number of bytes required to hold an integer an implementation dependent quantity. We use sizeof operator instead of assuming our implementation uses 32-bit integers. In this case our code  should work fine even if our implementation represents ints as 32-bit or 64-bit (or even 128-bits) integers.
 
 Now lets take a look at our program again after making the changes.
 ```c
 int* fib(int n) {
- int F[sizeof(int)*n];
+ int F[n*sizeof(int)];
  F[0] = 0;
  F[1] = 1;
  for (int i = 0; i < n-2; i++)
@@ -420,8 +414,8 @@ int* fib(int n) {
 Lets compile the code to see what happens now.
 ```output
 cc1: warnings being treated as errors
-fib.c: In function âfibâ:
-fib.c:10: error: function returns address of local variable
+fib.c: In function fib:
+fib.c:12: error: function returns address of local variable
 ```
 
 the above output indicates that warnings are treated as errors. This underscores the importance of compiling your code with "safe" options. If we had compiled the code without the -Werror option as follows,
@@ -433,10 +427,10 @@ gcc -Wall -Wextra -std=c99 -pedantic -c fib.c
 Then we would have seen the following.
 
 ```output
-fib.c: In function âfibâ:
+fib.c: In function fib:
 fib.c:10: warning: function returns address of local variable
 ```
-Now it is just a warning. But it must be taken pretty seriously. We note that F is declared locally as an array. As a result, when you leave the scope of the function fib, this variable is no longer available to any calling program. Returning a reference to a local variable that no longer exists is a serious error. Unfortunate thing is that if you decide to ignore this warning, you will not notice the impact of this error until you start accessing this returned address in your calling program. So lets write a main program to use our fib function. We have annotated the C code to show you how C code here maps to equivalent C0 code.
+Now it is just a warning. But it must be taken pretty seriously. We note that F is declared locally as a stack-allocated array. As a result, when you leave the scope of the function fib, this variable is no longer available to any calling program. Returning a reference to a local variable that no longer exists is a serious error. Unfortunate thing is that if you decide to ignore this warning, you will not notice the impact of this error until you start accessing this returned address in your calling program. So lets write a main program to use our fib function. We have annotated the C code to show you how C code here maps to equivalent C0 code.
 
 ```c
 #include <stdio.h>                 //equivalent to #use <conio>
@@ -459,11 +453,11 @@ gcc -Wall -Wextra -std=c99 -pedantic fib.c fibmain.c
 
 ```output
 cc1: warnings being treated as errors
-fib.c: In function âfibâ:
+fib.c: In function fib:
 fib.c:10: warning: function returns address of local variable
-fibmain.c: In function âmainâ:
-fibmain.c:3: warning: unused parameter âargcâ
-fibmain.c:3: warning: unused parameter âargvâ
+fibmain.c: In function main:
+fibmain.c:3: warning: unused parameter argc
+fibmain.c:3: warning: unused parameter argv
 ```
 
 Except for the warnings, everything looks fine to us. Now the next step is to run the program. We get the following output (not guaranteed that you will get the same output if you run this code)
@@ -473,7 +467,7 @@ Except for the warnings, everything looks fine to us. Now the next step is to ru
 [guna@unix2]$
 ```
 Clearly, there is something seriously wrong with our code. No one wants to believe that we got the first 10 Fibonacci numbers. So where did we go wrong? This is the price we paid for ignoring the "warning: function returns address of local variable" and not compiling with the option -Werror. What our main program prints is some content from a location that may not be a valid location. So how do we fix the error? <br>
-We need to rewrite the fib function to return an address of a valid location. That is, instead of declaring a "stack" array F that is deallocated when the program leaves the function scope of fib, we declare a "heap" array and return the address to that location. 
+We need to rewrite the fib function to return an address of a valid location. That is, instead of declaring a stack-allocated array F that is deallocated when the program leaves the function scope of fib, we declare a heap-allocated array and return the address to that location. 
 
 ```c
 #include <stdlib.h>                  //need this library to use calloc
@@ -493,20 +487,19 @@ Now let us compile all modules with the -Werror option as follows.
 
 ```command
 cc1: warnings being treated as errors
-fibmain.c: In function âmainâ:
-fibmain.c:3: error: unused parameter âargcâ
-fibmain.c:3: error: unused parameter âargvâ
+fibmain.c: In function main:
+fibmain.c:3: error: unused parameter argc
+fibmain.c:3: error: unused parameter argv
 ```
 
 Only thing we get now is the error as a result of having unused command line arguments argv and argc. We can remove argc and argv from the main, since we did not use them this time.
 
 instead of
-```
+```c
 int main(int argc, char* argv[])
-```
 
 you can use
-```
+
 int main()
 ```
 compile and run the program using a.out to get the following output.
@@ -529,11 +522,12 @@ we allocated memory from the heap. Since heap memory is not deallocated when you
 
 --- we note that 
 ```code
-calloc(sizeof(int),n);  <-- c ways of allocating an array
+calloc(n,sizeof(int));  <-- c ways of allocating an array
 alloc_array(int, n);    <-- c0 way of allocating the array
 ```
-are equivalent. The first argument to calloc is the size of a block (in this case size of an int) and first argument to alloc_array requires *type* of an element<br>. We already note that c does not know the type of the elements you are planning to store in the array, but it only needs to know how much memory to allocate.
-
+are equivalent. The first argument to calloc is the size of the array and the first argument to alloc_array requires *type* of an element<br>. We already note that C does not know the type of the elements you are planning to store in the array, but it only needs to know how much memory to allocate. It is possible to use the CMU developed library xalloc.h that contains the function xcalloc that not only returns a heap-allocated array, but also validates (check for NULL) the pointer. If you decide to use the standard function calloc then you must validate the pointer before dereferencing it.
+<br><br>
+Now we list some of the topics we plan to cover in this tutorial. In particular, we cover <br> 
 
 1. [C pointers](#c-pointers) <br>
 2. [Declaring, Initializing and Accessing C arrays](#wiki-declare-initialize)<br>
@@ -547,6 +541,8 @@ are equivalent. The first argument to calloc is the size of a block (in this cas
 10. [Converting C0 code to C](#wiki-convert-c0)<br>
 11. [Common Errors](#wiki-common-errors)
 12. [C Idioms](#wiki-c-idioms) 
+<br><br>
+in some detail here. A stated this tutorial is only intended for those who are familiar with C0 language, a safe subset of C. Throughout this tutorial we refer to C0 constructs and how they look in C.  We start with pointers.
 
 <a name="c-pointers">
 ## C pointers         
