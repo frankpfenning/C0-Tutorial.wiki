@@ -162,7 +162,7 @@ In C0, memory was implicitly allocated to hold the sequence of characters "me"(p
 
 <a name="wiki-new-things">
 # not in C0, but in C
-There are many things you will learn about C programming in the future. For the purpose of this tutorial we will discuss few things such as [function pointers](#wiki-function-pointers), [generic data types](#wiki-generic-data), [C macros](#wiki-c-contracts), header files, [standard IO](#wiki-std-io), [detecting memory leaks](#wiki-using-valgrind), and separate compilation that were not covered in C0.
+There are many things you will learn about C programming in the future. For the purpose of this tutorial we will discuss few things such as [function pointers](#wiki-function-pointers), [generic data types](#wiki-generic-data), [C macros](#wiki-c-contracts), [header files](#wiki-header-files), [C pre_processor](#wiki-pre-processor), [standard IO](#wiki-standard-io), [detecting memory leaks](#wiki-using-valgrind), and [separate compilation](#wiki-separate-compilation) that were not covered in C0.
 
 ## function pointers
 Function is itself is not a variable. But we can define pointers to functions, we call **function pointers**. The function pointers can be stored in arrays, passed to other functions and can be returned from other functions. A notation to define a function pointer is somewhat different. For example, a statement such as
@@ -255,6 +255,20 @@ int* ptr = (xcalloc(1,sizeof(int)));  <--- C code after macro substitution
 
 C macros are a great way to improve the readability and manageability of your code.
 
+## C pre_processing
+A pre processor performs some important functions. Among them are macro substitutions, conditional compilations and inclusion of header files. The pre_processor directives begin with # and syntax of these lines are independent of the rest of the code. They can appear anywhere and have an effect that last until the end of the compilation unit. Here are some examples of pre_processor directives.
+
+```c
+#include <stdlib.h>    <--- includes the standard library functions
+#include "mylib.h"     <--- a header file of a library you have developed
+
+#define max(x,y) ((x)>(y)?(x):(y))   <-- defines a function macro
+
+#ifndef STACK_H       <--- avoids multiple inclusion of code
+#define STACK_H
+  ....
+#endif
+```
 
 ## header files and separate compilation
 Unlike in C0, your C code can be separated into two units. A C header file (.h) may contain variables,  function prototypes and other identifiers. For example, stack.h file may define the interface to our stack library. Our stack.h header file may look like,
