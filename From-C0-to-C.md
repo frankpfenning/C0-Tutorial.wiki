@@ -512,11 +512,11 @@ calloc(n,sizeof(int));  <-- c ways of allocating an array
 alloc_array(int, n);    <-- c0 way of allocating the array
 ```
 are equivalent. The first argument to calloc is the size of the array and the first argument to alloc_array requires *type* of an element<br>. We already note that C does not know the type of the elements you are planning to store in the array, but it only needs to know how much memory to allocate. It is possible to use the CMU developed library xalloc.h that contains the function xcalloc that not only returns a heap-allocated array, but also validates (check for NULL) the pointer. If you decide to use the standard function calloc then you must validate the pointer before dereferencing it.
-<br><br>
+
 
 <a name="toc">    
 </a>
-Now we list some of the topics we plan to cover in this tutorial. In particular, we cover <br> 
+So far you may have seen brief discussions on several topics. Now we plan to expand some of the topics with more details and examples. The following tutorial will cover <br> 
 
 1. [C pointers](#c-pointers) <br>
 2. [Declaring, Initializing and Accessing C arrays](#wiki-declare-initialize)<br>
