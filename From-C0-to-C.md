@@ -1354,137 +1354,140 @@ There are few things to note here. The REQUIRES and ENSURES are just macro repla
 </a>
 [^ to index](#wiki-toc)<br><br>
 
-In this section, we will consider converting some code we wrote in C0 into C. In the process we will discuss all the things that are similar, that are different and where you have to be careful. You may not be familiar with the context unless the following hw's were covered in the semester you took 15-122.
+In this section, we will consider converting some code we wrote in C0 into C. In the process we will discuss all the things that are similar, that are different and where you have to be careful. .
  
-### Example 1: mask function 
+### Example 1: binary search 
 
-In our first assignment (hw1-fall_12) we manipulated images. Here is the C0 version of the mask function.
+Here is the correct binary search function we wrote in class.
 
 ```c0
-int[] apply_mask(pixel[] A, int width, int height, int[] mask, 
-                 int maskwidth)
-//@requires valid_dimensions(width, height);
-//@requires \length(A) == width*height;
-//@requires valid_dimensions(maskwidth, maskwidth);
-//@requires maskwidth % 2 == 1;  /* must be of odd size */
-//@requires \length(mask) == maskwidth * maskwidth;
-//@ensures \length(\result) == width*height;
-{
-  int[] B = alloc_array(int, width*height);
-  int mdiff = maskwidth/2;	/* rounded down */
-  for (int row = 0; row < height; row++)
-    //@loop_invariant 0 <= row && row <= height;
-    for (int col = 0; col < width; col++)
-      //@loop_invariant 0 <= col && col <= width;
-      { int sum = 0;
-	for (int x = -mdiff; x <= mdiff; x++)
-	  //@loop_invariant -mdiff <= x && x <= mdiff+1;
-	  for (int y = -mdiff; y <= mdiff; y++)
-	    //@loop_invariant -mdiff <= y && y <= mdiff+1;
-	    if (is_valid_pixel(row+y, col+x, width, height)) {
-	      int p = A[get_index(row+y, col+x, width, height)];
-	      int gray = (get_red(p) + get_green(p) + get_blue(p))/3;
-	      sum += mask[get_index(mdiff+y, mdiff+x, maskwidth, maskwidth)] * gray;
-	    }
-	B[get_index(row, col, width, height)] = sum;
-      }
-  return B;
+int binsearch(int x, int[] A, int n)
+//@requires 0 <= n && n <= \length(A);
+//@requires is_sorted(A,n);
+/*@ensures (-1 == \result && !is_in(x, A, n))
+|| ((0 <= \result && \result < n) && A[\result] == x);
+@*/
+{ int lower = 0;
+  int upper = n;
+  while (lower < upper)
+  //@loop_invariant 0 <= lower && lower <= upper && upper <= n;
+  //@loop_invariant (lower == 0 || A[lower-1] < x);
+  //@loop_invariant (upper == n || A[upper] > x);
+   { int mid = lower + (upper-lower)/2;
+     //@assert lower <= mid && mid < upper;
+     if (A[mid] == x) return mid;
+     else if (A[mid] < x) lower = mid+1;
+     else /*@assert(A[mid] > x);@*/
+     upper = mid;
+}
+  return -1;
 }
 ```
 
 Here is the equivalent C version.
 ```c
-int* apply_mask(pixel A[], int A_length, int width, int height, int mask[], 
-                 int mask_length, int maskwidth) {
-  REQUIRES(valid_dimensions(width, height));
-  REQUIRES(length == width*height);
-  REQUIRES(valid_dimensions(maskwidth, maskwidth));
-  REQUIRES(maskwidth % 2 == 1;)  /* must be of odd size */
-  REQUIRES(mask_length == maskwidth * maskwidth);
-
-  int* B = calloc(width*height, sizeof(int));
-  int mdiff = maskwidth/2;	/* rounded down */
-  for (int row = 0; row < height; row++)
-    //@loop_invariant 0 <= row && row <= height;   <--- only a comment in C
-    for (int col = 0; col < width; col++)
-      //@loop_invariant 0 <= col && col <= width;  <--- only a comment in C
-      { int sum = 0;
-	for (int x = -mdiff; x <= mdiff; x++)
-	  //@loop_invariant -mdiff <= x && x <= mdiff+1;  <--- only a comment in C
-	  for (int y = -mdiff; y <= mdiff; y++)
-	    //@loop_invariant -mdiff <= y && y <= mdiff+1;  <--- only a comment in C
-	    if (is_valid_pixel(row+y, col+x, width, height)) {
-	      int p = A[get_index(row+y, col+x, width, height)];
-	      int gray = (get_red(p) + get_green(p) + get_blue(p))/3;
-	      sum += mask[get_index(mdiff+y, mdiff+x, maskwidth, maskwidth)] * gray;
-	    }
-	B[get_index(row, col, width, height)] = sum;
-      }
-  //@ensures(\length(\result) == width*height);  <--- only a comment in C
-  return B;
+int binsearch(int x, int* A, int length, int n)
+{
+ REQUIRES (0 <= n && n <= length);        <--- changed to use REQUIRES macro
+ REQUIRES (is_sorted(A,n));               <--- changed to use REQUIRES macro
+/*@ensures (-1 == \result && !is_in(x, A, n))
+|| ((0 <= \result && \result < n) && A[\result] == x);  <--- left as a C comment
+@*/
+{ int lower = 0;
+  int upper = n;
+  while (lower < upper)
+  //@loop_invariant 0 <= lower && lower <= upper && upper <= n;  <-- left as a C comment
+  //@loop_invariant (lower == 0 || A[lower-1] < x);              <-- left as a C comment
+  //@loop_invariant (upper == n || A[upper] > x);                <-- left as a C comment
+   { int mid = lower + (upper-lower)/2;
+     ASSERT(lower <= mid && mid < upper);                      <-- changed to use ASSERT macro
+     if (A[mid] == x) return mid;
+     else if (A[mid] < x) lower = mid+1;
+     else /*@assert(A[mid] > x);@*/
+     upper = mid;
+}
+  return -1;
 }
 ```
 
-We note a few differences here. Unlike in C0, arrays are not bounded in C. So we will have to pass the length of the array as an argument to the function to make sure we do not violate the array bounds. As a result you will notice the addition of two length arguments to the function. There are few other changes, such as alloc_array was replaced by calloc, //@requires was replaced by our macro REQUIRES, loop invariant and //@ensures statements were left as C comments.
+There are few changes to note here.
+```
+int binsearch(int x, int[] A, int n)   <--- C0 version
+
+int binsearch(int x, int* A, int n)   <--- C version
+```
+The difference is that int[] is not a type in C and instead we replace int[] in C0 as int* in C. We also note that once an array is passed to a function as a pointer, it has no knowledge of its length. Hence we need to pass length also as an argument and assure that n is less or equal to length. C does not have contracts. But to continue our good practice of writing contracts using the macros REQUIRES and ASSERTS and in some cases ENSURES. In this code //@requires was replaced by our macro REQUIRES, //@assert was replaced by macro ASSERT and loop invariant and //@ensures statements were left as C comments.
 
 
-### Example 2: dict.c0 
+### Example 2: partition in quicksort
 
-In another assignment (hw3-fall_12) we implemented a dictionary as an associated list. Here is the C0 version of the code we used.
+We discussed the recursive quicksort in the lecture and the partition function is a key component of the quicksort function. Here is the C0 version of partition.
 
 ```c0
-/* Implementation of dictionaries as association lists */
-
-/* Association lists */
-struct alist_node {
-  string name;
-  queue def;
-  struct alist_node* next;
-};
-typedef struct alist_node alist;
-
-/* Dictionaries */
-struct dict_header {
-  alist* assoclist;
-};
-
-alist* alist_find(alist* p, string name)
-//@ensures \result == NULL || string_equal(\result->name, name);
+int partition(int[] A, int lower, int pivot_index, int upper)
+//@requires 0 <= lower && lower <= pivot_index;
+//@requires pivot_index < upper && upper <= \length(A);
+//@ensures lower <= \result && \result < upper;
+//@ensures ge_seg(A[\result], A, lower, \result);
+//@ensures le_seg(A[\result], A, \result+1, upper);
 {
-  while (p != NULL) {
-    if (string_equal(p->name, name))
-      return p;
-    p = p->next;
+ int pivot = A[pivot_index];
+ swap(A, pivot_index, upper-1);
+ int left = lower;
+ int right = upper-2;
+ while (left <= right)
+ //@loop_invariant lower <= left && left <= right+1 && right+1 < upper;
+ //@loop_invariant ge_seg(pivot, A, lower, left);
+ //@loop_invariant le_seg(pivot, A, right+1, upper-1);
+ {
+  if (A[left] <= pivot) {
+  left++;
+  } 
+  else { //@assert A[left] > pivot;
+         swap(A, left, right);
+         right--;
   }
-  return NULL;
+}
+ //@assert left == right+1;
+ //@assert A[upper-1] == pivot;
+ swap(A, left, upper-1);
+ return left;
 }
 ```
 
-here is the equivalent C code.
+We assume the existence of some other functions used here and convert the code to C as follows.
 ```c
-/* Implementation of dictionaries as association lists */
-
-/* Association lists */
-struct alist_node {
-  char* name;  <-- note the change from c0 to c
-  queue def;   <-- assume that queue is defined elsewhere*/
-  struct alist_node* next;
-};
-typedef struct alist_node alist;
-
-/* Dictionaries */
-struct dict_header {
-  alist* assoclist;
-};
-
-alist* alist_find(alist* p, char* name)
+int partition(int* A, int length, int lower, int pivot_index, int upper)
 {
-  while (p != NULL) {
-    if (!strcmp(p->name, name)) <-- must include <string.h>
-      return p;
-    p = p->next;
+  REQUIRES(0 <= lower && lower <= pivot_index);       <--- replaced with REQUIRES macro
+  REQUIRES( pivot_index < upper && upper <= length);  <--- replaced with REQUIRES macro
+ 
+ int pivot = A[pivot_index];
+ swap(A, pivot_index, upper-1);   <--- assumes the existence of C swap function
+ int left = lower;
+ int right = upper-2;
+ while (left <= right)
+ //@loop_invariant lower <= left && left <= right+1 && right+1 < upper;   <--- left as a C comment
+ //@loop_invariant ge_seg(pivot, A, lower, left);                         <--- left as a C comment
+ //@loop_invariant le_seg(pivot, A, right+1, upper-1);                    <--- left as a C comment
+ {
+  if (A[left] <= pivot) {
+   left++;
+  } 
+  else { 
+     ASSERT(A[left] > pivot);
+     swap(A, left, right);   <--- assumes the existence of C swap function
+     right--;
   }
-  return NULL;
+}
+ ASSERT(left == right+1);
+ ASSERT(A[upper-1] == pivot);
+ swap(A, left, upper-1);   <--- assumes the existence of C swap function
+
+ ENSURES(lower <= left && left < upper);           <--- ensures can only be checked here with macro
+ ENSURES(ge_seg(A[left], A, lower, left);          <--- \result is replaced by left, the return value
+ ENSURES(le_seg(A[left], A, left+1, upper);        <--- assumes the functions ge_seg and le_seg
+ return left;
 }
 ```
 
