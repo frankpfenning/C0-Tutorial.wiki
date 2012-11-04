@@ -222,11 +222,7 @@ is replaced by
 int* a = (xcalloc(1,sizeof(int)));
 ```   
 
-as a text substitution after the pre-processor compilation. Macros can be used for other purposes such as defining simple function look alikes without having to overhead the compiler with an actual function definition. For example, a max macro can be defined as
-
-```
-#define max(x,y)  ((x)>(y)?(x):(y))
-```
+as a text substitution after the pre-processor compilation. Macros can be used for many other purposes such as defining simple function look alike without having to overhead the compiler with an actual function definition. We have used REQUIRES, ASSERT and ENSURES macro as defined in [[Contracts in C|Contracts#wiki-contracts]] section.
 
 
 
