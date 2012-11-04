@@ -222,6 +222,7 @@ for (int i=0; i<n; i++) {
 Since we can **never dereference** a void*, we casted the pointer to an int* before dereferencing as an int. 
 A longer discussion on [Generic Data Types in C](#wiki-generic-data) is given later.
 
+<a name="wiki-c-macros">
 ## C macros
 A macro allows us to define expressions that is replaced by a text during pre-compilation process. A generic form of a macro substitution is
 ```
@@ -255,6 +256,7 @@ int* ptr = (xcalloc(1,sizeof(int)));  <--- C code after macro substitution
 
 C macros are a great way to improve the readability and manageability of your code.
 
+<a name="wiki-pre-processor">
 ## C pre_processing
 A pre processor performs some important functions. Among them are macro substitutions, conditional compilations and inclusion of header files. The pre_processor directives begin with # and syntax of these lines are independent of the rest of the code. They can appear anywhere and have an effect that last until the end of the compilation unit. Here are some examples of pre_processor directives.
 
@@ -270,6 +272,7 @@ A pre processor performs some important functions. Among them are macro substitu
 #endif
 ```
 
+<a name="wiki-separate-compilation">
 ## header files and separate compilation
 Unlike in C0, your C code can be separated into two units. A C header file (.h) may contain variables,  function prototypes and other identifiers. For example, stack.h file may define the interface to our stack library. Our stack.h header file may look like,
 
@@ -301,6 +304,7 @@ This generates the file foo.o and when foo is all debugged, we can combine the s
 gcc -Wall -Wextra -std=c99 -pedantic -Werror -c stack.o foo.o main.c 
 ```
 
+<a name="wiki-standard-io">
 ## Standard IO
 In C0, the conio library contained functions for performing basic console input and output. First we will show how to do the same in C. lets consider all the print functions we used in C0. Here are the C0 functions used to write to standard output (stdout)
 
