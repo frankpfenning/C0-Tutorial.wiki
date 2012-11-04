@@ -206,9 +206,6 @@ allows us to use size throughout our program. But size is actually replaced by 1
 allows us to use C0 construct alloc in our C code without having to convert all alloc statements to calloc. 
 Similarly, we can use a macro substitution for C0 function alloc_array as
 
-```
-#define alloc_array(t,n) (xcalloc(n,sizeof(t))
-``` 
 
 
 
