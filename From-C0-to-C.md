@@ -1,5 +1,4 @@
-<a name="toc">    
-</a>
+
 C0 is a safe subset of C. As we coded C0 programs, we wrote [[contracts|Contracts#wiki-contracts]], we compiled with -d flag to make sure we catch any bugs before they become big headaches and huge time wasters. Transitioning from C0 to C can be a rocky road, unless you are very careful and do some planning ahead. But we need to warn you, no matter how much you prepare, there is no way to completely avoid many of the C nuances. They may include weird interpretations, implementation dependent behavior and undefined program behavior. This tutorial will cover some of the basic ideas of transitioning from C0 to C programming. This guide is only intended for those who are familiar with C0 and now wants to make a transition to C programming language. A good resource for learning C is the book titled "[C Programming Language](http://en.wikipedia.org/wiki/The_C_Programming_Language)".
 
 We have organized this tutorial in such a way, that you can quickly find some helpful ideas when transitioning from C0 to C. If you need a quick reference, we recommend that you start with the [quick guide](#wiki-quick-guide) that explains familiar C0 constructs and how they look in C as well as some of the [constructs in C](#wiki-new-things) that you have not seen so far in C0. Finally, we give you more material to understand all concepts in [some depth](#wiki-some-depth) as well as other helpful constructs that we may not cover in this course, but can be useful in upstream courses.
@@ -503,6 +502,9 @@ alloc_array(int, n);    <-- c0 way of allocating the array
 ```
 are equivalent. The first argument to calloc is the size of the array and the first argument to alloc_array requires *type* of an element<br>. We already note that C does not know the type of the elements you are planning to store in the array, but it only needs to know how much memory to allocate. It is possible to use the CMU developed library xalloc.h that contains the function xcalloc that not only returns a heap-allocated array, but also validates (check for NULL) the pointer. If you decide to use the standard function calloc then you must validate the pointer before dereferencing it.
 <br><br>
+
+<a name="toc">    
+</a>
 Now we list some of the topics we plan to cover in this tutorial. In particular, we cover <br> 
 
 1. [C pointers](#c-pointers) <br>
