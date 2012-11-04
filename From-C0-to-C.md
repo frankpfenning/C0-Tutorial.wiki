@@ -1491,88 +1491,96 @@ int partition(int* A, int length, int lower, int pivot_index, int upper)
 }
 ```
 
-There are few things to note here. There is no string type in C. So string name was to char* name. Here is something to be very careful about. Note the function dict_insert in C0 as given below. 
+### Example 3: implementing binary search trees
 
+In this example, we will discuss how to convert some of our binary search tree(bst) C0 code to C. Lets start with the tree_node declaration in C0.
+ 
 ```c0
-void dict_insert(dictionary D, string name, queue def)
-//@requires is_dict(D);
-//@ensures is_dict(D);
-//@ensures dict_lookup(D, name) == def;
-{
-  alist* p = D->assoclist;
-  alist* q = alist_find(p, name); /* NULL if undefined */
-  //@assert q == NULL || string_equal(q->name, name);
-  if (q == NULL) {
-    /* insert at beginning of association list */
-    q = alloc(struct alist_node);
-    q->name = name;
-    q->def = def;
-    q->next = p;
-    D->assoclist = q;
-  } else {
-    /* update existing definition */
-    q->def = def;
-  }
-  return;
-}
+struct tree_node {
+ elem data;
+ struct tree_node* left;
+ struct tree_node* right;
+};
+typedef struct tree_node tree;
+
+struct bst_header {
+ tree* root;
+};
 ```
 
-The code that allocates the struct alist_node memory must be changed (in addition to few minor changes) as follows in C. In particular, note the sizeof operator to find the right amount of memory to allocate for struct alist_node.
+assuming that elem is defined by the client, here is the equivalent C code 
 
 ```c
- if (q == NULL) {
-    /* insert at beginning of association list */
-    q = malloc(sizeof(struct alist_node));
-    q->name = name; <-- name is passed as a char* 
-    q->def = def;
-    q->next = p;
-    D->assoclist = q;
-  } else {
-    /* update existing definition */
-    q->def = def;
-  }
+struct tree_node {
+ elem data;
+ struct tree_node* left;
+ struct tree_node* right;
+};
+typedef struct tree_node tree;
+
+struct bst_header {
+ tree* root;
+};
 ```
 
-### Example 3: gap-buffer.c0 
-
-In a text editor assignment (hw4-fall_12) we implemented a text editor using gap buffers. Here is the C0 version of the gapbuf_new function. 
+As you can see, the definition of a struct in C and C0 are identical. Now lets take a look at the C0 function bst_insert.
 
 ```c0
-gapbuf gapbuf_new(int limit) 
-//@requires limit > 0;
-//@ensures is_gapbuf(\result);
-//@ensures gapbuf_empty(\result);
+tree* tree_insert(tree* T, elem e)
+ //@requires is_ordtree(T);
+ //@requires e != NULL;
+ //@ensures is_ordtree(\result);
 {
-  gapbuf G = alloc(struct gap_buffer);
-  G->limit = limit;
-  G->buffer = alloc_array(char, limit);
-  G->gap_start = 0;
-  G->gap_end = limit;
-  return G;
+ if (T == NULL) {
+ /* create new node and return it */
+ T = alloc(struct tree_node);
+ T->data = e;
+ T->left = NULL; T->right = NULL;
+ return T;
+}
+ int r = key_compare(elem_key(e), elem_key(T->data));
+ if (r == 0)
+  T->data = e; /* modify in place */
+ else if (r < 0)
+  T->left = tree_insert(T->left, e);
+ else //@assert r > 0;
+  T->right = tree_insert(T->right, e);
+ return T;
 }
 ```
 
-here is the equivalent C code 
+Here is the equivalent code in C.
 
 ```c
-gapbuf gapbuf_new(int limit){ 
+tree* tree_insert(tree* T, elem e)
+{
+  REQUIRES(is_ordtree(T));
+  REQUIRES(e != NULL;
+  //@ensures is_ordtree(\result);   <--- left as a C comment for now. See below
 
-//@ensures is_gapbuf(\result);
-//@ensures gapbuf_empty(\result);
-
-  REQUIRES(limit > 0);
-  gapbuf G = malloc(sizeof(struct gap_buffer));
-  ASSERT(G!=NULL);
-  G->limit = limit;
-  G->buffer = calloc(limit, sizeof(char)));
-  ASSERT(G->buffer!=NULL);
-  G->gap_start = 0;
-  G->gap_end = limit;
-  ENSURES(is_gapbuf(G));
-  ENSURES(gapbuf_empty(G));
-  return G;
+  if (T == NULL) {
+   /* create new node and return it */
+   T = xcalloc(1,sizeof(struct tree_node));  <--- changed from C0 alloc to C xcalloc
+   T->data = e;
+   T->left = NULL; T->right = NULL;
+   ENSURES(is_ordtree(T));
+   return T;
+  }
+  int r = key_compare(elem_key(e), elem_key(T->data));  <-- assume the existence of C functions
+  if (r == 0)
+   T->data = e; /* modify in place */
+  else if (r < 0)
+   T->left = tree_insert(T->left, e);
+  else {
+   ASSERT(r > 0);
+   T->right = tree_insert(T->right, e);
+   ENSURES(is_ordtree(T));
+   return T;
+  }
 }
 ```
+
+The above C code is annotated to show the changes made. We have also used the macro ENSURES as we can check the return value just before the return is executed.
 
 
 <a name="wiki-common-errors">
