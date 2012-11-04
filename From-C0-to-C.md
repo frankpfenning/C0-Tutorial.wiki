@@ -222,7 +222,6 @@ is replaced by
 int* a = (xcalloc(1,sizeof(int)));
 ```   
 
-as a text substitution after the pre-processor compilation. Macros can be used for many other purposes such as defining simple function look alike without having to overhead the compiler with an actual function definition. We have used REQUIRES, ASSERT and ENSURES to continue our good practice of writing "contracts" for our C code.
 
 
 ## header files and separate compilation
