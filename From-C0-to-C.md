@@ -141,7 +141,7 @@ In C0, memory was implicitly allocated to hold the sequence of characters "me"(a
 
 <a name="wiki-new-things">
 # Not in C0, but in C
-There are many things you will learn about C programming in the future. For the purpose of this course we will discuss few things such as [Function Pointers](#wiki-function-pointers), [Generic Data Types in C](#wiki-generic-data), [C macros](#wiki-c-contracts), header files, [File I/O](#wiki-file-io), [detecting memory leaks](#wiki-using-valgrind), separate compilation that were not covered in C0.
+There are many things you will learn about C programming in the future. For the purpose of this course we will discuss few things such as [Function Pointers](#wiki-function-pointers), [Generic Data Types in C](#wiki-generic-data), [C macros](#wiki-c-contracts), header files, [standard IO](#wiki-std-io), [detecting memory leaks](#wiki-using-valgrind), separate compilation that were not covered in C0.
 
 ## Function Pointers
 Function is itself is not a variable. But we can define pointers to functions we call function pointers. The function pointers can be stored in arrays, passed to other functions and can be returned from other functions. A notation to define a function pointer is somewhat different. For example, a statement such as
@@ -241,7 +241,7 @@ This generates the file foo.o and when foo is all debugged, we can combine the s
 gcc -Wall -Wextra -std=c99 -pedantic -Werror -c stack.o foo.o main.c 
 ```
 
-## File IO
+## Standard IO
 In C0, the conio library contained functions for performing basic console input and output. First we will show how to do the same in C. lets consider all the print functions we used in C0.
 
 ### writing to standard output (stdout)
