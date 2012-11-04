@@ -625,48 +625,51 @@ A = &x;
 
 [^ to index](#wiki-toc)<br><br>
 
-There are many ways to declare and initialize arrays in C. First we start with the simple array declaration and initializing statement in C0. This line means allocating an array of n ints called F.
+There are many ways to declare and initialize arrays in C. First we start with the simple array declaration and initializing statement in C0. This line means allocating an array of n ints called F. C0 always allocate arrays from the heap.
 
 ```c0
 int[] F = alloc_array(int, n);
 ```
 
-However, there are number of ways to do this in C. We show below, two standard ways of allocating an array of capacity = sizeof(int)*n in C
+However C arrays can be allocated from heap or from stack. We show below, two standard ways of allocating an array of capacity = sizeof(int)*n in C
 
 ```c
 
-int F[sizeof(int)*n];             //allocate a stack array of capacity = sizeof(int)*n
-int* F = calloc(n, sizeof(int));   //allocate a heap array of capacity = sizeof(int)*n
+int F[sizeof(int)*n];              //a stack-allocated array of capacity = sizeof(int)*n
+int* F = calloc(n, sizeof(int));   //a heap-allocated array of capacity = sizeof(int)*n
+int* F = xcalloc(n, sizeof(int));  //a heap-allocated "validated" array of capacity = sizeof(int)*n
 ```
 
-Although they do the same thing (that is, allocate an array), there are some subtle differences in ways this memory is handled. In the first case, we call it a "stack array" because the memory is allocated from the stack. The key here is that when F leaves its program scope, the memory is no longer available to the program. <br>
+Although they do the same thing (that is, allocate an array), there are some subtle differences in ways the memory is allocated. In the first case, we call it a "stack-allocated array" because the memory is allocated from the stack. The key here is that when F leaves its program scope, the memory is no longer available to the program. <br>
 
 ```c
 {
- int F[sizeof(int)*n];             //allocate a stack array of capacity = sizeof(int)*n
+ int F[sizeof(int)*n];             //a stack-allocated array of capacity = sizeof(int)*n
  ......
 }
  -- memory allocated for F is no longer available here outside of { ... }
 ```
 
-In the second case, we call it a "heap array" because the memory is allocated from the heap. When you no longer need this memory, you must call free to deallocate this memory manually. You can read about [allocation and deallocation](#wiki-allocate-deallocate) of memory below.
+In the second case, we call it a "heap-allocated array" because the memory is allocated from the heap. When you no longer need this memory, you must call free to deallocate this memory manually. You can read more about [allocation and deallocation](#wiki-allocate-deallocate) of memory below.
 ```c
 {
- int* F = calloc(n,sizeof(int));   //allocate a heap array of capacity = sizeof(int)*n
+ int* F = calloc(n,sizeof(int));   //a heap-allocated array of capacity = sizeof(int)*n
  ......
 }
  -- memory allocated for F is still available here outside of { ... }. But memory must be accessed through 
-a valid variable that contains a reference to F
+    a valid variable that contains a reference to F
 ```
 
 In general here are number of ways to declare and initialize arrays in C.
 
 ```c
- int F[n];                         //allocate a stack array of size n
- int F[] ={1,2,3,4,5};             //allocate a stack array and implicitly initialize to list {1,2,3,4,5}
- int* F = calloc(n,sizeof(int));   //allocate a heap array of capacity = sizeof(int)*n
- int* F = malloc(n*sizeof(int));   //same as calloc, but unlike calloc array is NOT initialize to 0
-
+ int F[n];                         //a stack-allocated array of size n
+ int F[] ={1,2,3,4,5};             //a stack-allocated array initialized to list {1,2,3,4,5}
+ int* F = calloc(n,sizeof(int));   //a heap-allocated array of capacity = sizeof(int)*n
+ int* F = malloc(n*sizeof(int));   //a heap-allocated array using malloc, but unlike calloc, 
+                                     array is NOT initialized to 0
+ int* F = xcalloc(n,sizeof(int));  //a heap-allocated array with a validated pointer (same as calloc above)
+ int* F = xmalloc(n*sizeof(int));  //a heap-allocated array with a validated pointer (same as malloc above)
 ```
 
 ### Arrays and Pointers
