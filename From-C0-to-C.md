@@ -17,7 +17,7 @@ An array is an aggregate data structure that contains data elements of the same 
 int[] A = alloc_array(int, 10);
 ```
 
-In C,, arrays that are explicitly allocated on the heap are indistinguishable from pointers. C does not know how long your array is or even what type of data it holds.  In other words, it is the programmer's responsibility rather than the compiler's to track this information. So the C0 code above can be converted to C as follows.
+In C, arrays that are explicitly allocated on the heap are indistinguishable from pointers. C does not know how long your array is or even what type of data it holds.  In other words, it is the programmer's responsibility rather than the compiler's to track this information. So the C0 code above can be converted to C as follows.
 
 ```c
 int* A = calloc(10, sizeof(int));  <--- include <stdlib.h> to access calloc 
@@ -26,12 +26,12 @@ int* A = xcalloc(10, sizeof(int)); <--- a safe version of calloc is xcalloc (val
                                    <--- include <xalloc.h> 
 ```
 
-The calloc is a function that is included in the C standard library <stdlib.h> with the prototype 
+`calloc` is a function that is included in the C standard library <stdlib.h> with the prototype 
 ```c
 void* calloc (size_t num, size_t size);  <--- size_t is defined in stddef.h as an unsigned int  
 ```
 
-calloc takes the number of elements as the first argument and the size of each element (in bytes) as the second argument and returns a memory block of total size (num&times;size) bytes (initialized to 0). The `sizeof` operator, which is implementation dependent, returns the number of bytes necessary to hold the data type. We note that `sizeof(int)` can return 32, 64 or even 128. The function `calloc` returns a `void*` (pointer to data of arbitrary type), an address that holds the starting location of a memory block of (num&times;size) bytes. It is possible that calloc may return a `NULL` pointer if it is not able to allocate the requested heap-allocated memory. We can avoid testing for `NULL` pointers by using xcalloc instead (included in the CMU-based `xalloc` library). The following code allocates an array of 10 integers and initializes the all elements to zero.
+`calloc` takes the number of elements as the first argument and the size of each element (in bytes) as the second argument and returns a memory block of total size (num&times;size) bytes (initialized to 0). The `sizeof` operator, which is implementation dependent, returns the number of bytes necessary to hold the data type. We note that `sizeof(int)` can return 32, 64 or even 128. The function `calloc` returns a `void*` (pointer to data of arbitrary type), an address that holds the starting location of a memory block of (num&times;size) bytes. It is possible that calloc may return a `NULL` pointer if it is not able to allocate the requested heap-allocated memory. We can avoid testing for `NULL` pointers by using xcalloc instead (included in the CMU-based `xalloc` library). The following code allocates an array of 10 integers and initializes the all elements to zero.
 
 ```c
 int* A = xcalloc(10, sizeof(int));
@@ -76,15 +76,18 @@ We can convert between signed and unsigned integers. For example,
 int x = -10;
 unsigned int y = (unsigned int)x;
 ```
+
 In this case, -10 will be converted to an unsigned integer by adding `UINT_MAX + 1` where `UINT_MAX` is defined in the header file `<limits.h>`.  It is the maximal value that can be stored in an unsigned integer.
 
 We can also mix expressions that contains signed and unsigned ints. For example,
+
 ```c
 unsigned int x = 45;
 int y = -56;
 int z = x + y;
 unsigned int uz = x + y;
 ```
+
 In the case of expression `x + y`, the signed integer `y` is converted to an unsigned integer before adding `x` and `y` in the unsigned mode. The result is then converted back to signed or unsigned type based on expression on the left hand side (`int z` or `unsigned int uz`).
 
 <a name="wiki-booleans">
@@ -96,14 +99,17 @@ In C0, we used the type `bool`. But there is no data type bool in C. Instead we 
 x&y    <---  bitwise operator & is applied to x and y and returns 0 (false) or some non-zero value
 x&&y   <---  logical operator && is applied to x and y and returns 0 or 1. 
 ```
+
 Therefore using constructs such as
+
 ```c
 while (x&y) {...}    <--- this loop can run for ever unless x&y=0 
 while (x&&y) {...}   <--- this loop can run for ever unless x=0 or y=0
 while (1) {...}      <--- this is an infinite loop unless you break
 while (0) {...}      <--- this loop never runs
 ```
-all legal, but may not be what you want.
+
+are all legal, but may not be what you want.
 
 <a name="wiki-pointers">
 ### Pointers<br>
@@ -112,12 +118,15 @@ In C0 and C, pointers are defined the same way. A pointer is an address in memor
 ```c
 int* ptr;   <--- define pointer in C and C0
 ```
-One difference you find in C is that, you can use the unary address operator (&) to find the address of any data location. For example, consider the following C code.
+
+One difference you find in C is that, you can use the unary address-of operator (&) to find the address of any data location. For example, consider the following C code.
+
 ```c
 int x = 10;
 int* ptr = &x;
 printf("The value of x is %d and the address of x is %p\n", x, ptr);
 ```
+
 The output shows the value of x and the address of x. The unary & operator when applied to the operand x (&x) gives the address of where the operand x is stored in memory. Even pointer variables have addresses. Consider the following code where we print the address of the pointer variable ptr.
 
 ```c
@@ -133,14 +142,17 @@ pointers must be validated by testing for NULL pointer. When calling calloc or m
 int* ptr = calloc(10,sizeof(int));
 if (ptr != NULL) {...}
 ```
+
 But you can avoid NULL checks by using the CMU-based (not standard C) library `xalloc.h` that contains the `xcalloc` and `xmalloc` functions.
 
 A pointer can be dereferenced only if it is not null. Even then, you may dereference an illegal block of memory and can cause the program to display undefined behavior. For example, consider this code.
+
 ```c
 char ch = 'a';
 int* ptr = (int*)&ch;  
 *ptr = 1000;
 ```
+
 What is the problem here? The char ch is allocated only the sizeof(char) bytes. But as we dereference the ptr, we dereference sizeof(int) bytes, an illegal access of memory that we may not get a warning about.
 
 <a name="wiki-structs">
@@ -159,6 +171,7 @@ The expression `sizeof(struct point)` returns the number of bytes necessary to h
 ```c
 sizeof(t*)
 ```
+
 always returns the same value regardless of type t. That is, sizeof(int*) and sizeof(char*) and sizeof(bool*) for are all the same value.
 
 <a name="wiki-strings">
@@ -184,29 +197,39 @@ There are many things you will learn about C programming in the future. For the 
 ## Function pointers
 
 Function is itself is not a variable. But we can define pointers to functions, we call **function pointers**. The function pointers can be stored in arrays, passed to other functions and can be returned from other functions. A notation to declare the type of a function pointer is somewhat opaque. For example, a declaration such as
+
 ```c
 int (*fn)(int x, int y);
 ```
+
 actually declares a function pointer `fn`. The main confusion here is where the actual function pointer is placed in the declaration. Unlike declaring other pointers (eg: int* ptr) where the pointer variable ptr is placed at the end, in the above declaration, the pointer variable is actually placed in the middle.
 
-### Using a function pointer 
-To use the function pointer declared above, we need an actual function with the same signature. For example, we can consider a simple sum function as
+### Getting function pointers
+
+We don't allocate space for function pointers like we do for pointers to integers or structs; instead, we use the address-of operation to get the address of an existing function. To use the function pointer declared above, we need an actual function with the same signature. For example, we can consider a simple sum function as
+
 ```c
 int sum(int x, int y) {return x+y;}
 ```
+
 and use function pointer defined above as
+
 ```
 *fn = &sum;   
 ```
+
 Since fn is a function pointer, we dereference the pointer as `(*fn)`.
 
-### Differences between pointers and function pointers
+### Using function pointers
 
-Pointers and function pointers are different in some sense. With regular pointers, you can allocate memory using calloc, malloc, xmalloc or xcalloc. However, no memory can be assigned for function pointers. There is no memory to free when dealing with function pointers. Having access to function pointers in C makes it possible to do elegant things such as passing a function as an argument to another function. A good example of passing a function pointer to another function is the qsort function. The qsort function prototype defined as
+Having access to function pointers in C makes it possible to do elegant things such as passing a function as an argument to another function. A good example of passing a function pointer to another function is the qsort function. The qsort function prototype defined as
+
 ```c
 void qsort(void *base, size_t nmemb, size_t size, int(*compar)(const void *a, const void *b)); 
 ```
+
 takes a pointer to a compare function as its fourth argument. Here is an example of a compare function that can be used with qsort above.
+
 ```c
 int intcompare(const void* a, const void* b){
     int x = *((int*)a);   <--- cast void* to int* before dereference
@@ -214,11 +237,14 @@ int intcompare(const void* a, const void* b){
     return (x-y);
 }
 ```
+
 The intcompare function returns positive, zero or negative value based on content stored at a and b. The qsort function can then be used as follows.
+
 ```c
 int A[3] = {4,1,3};   <---- define a stack-allocated array of size 3 and initializes elements
 qsort(A, 3, sizeof(int), &intcompare);  <--- calls the qsort function on array A
 ```
+
 More details about how to use function pointer are given in the section on [Function Pointers](#wiki-function-pointers). 
 
 <a name="wiki-generics">
