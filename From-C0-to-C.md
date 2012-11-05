@@ -17,7 +17,7 @@ An array is an aggregate data structure that contains data elements of the same 
 int[] A = alloc_array(int, 10);
 ```
 
-In C, arrays that are explicitly allocated on the heap are indistinguishable from pointers. C does not know how long your array is or even what type of data it holds.  In other words, it is the programmer's responsibility rather than the compiler's to track this information. So the C0 code above can be converted to C as follows.
+In C,, arrays that are explicitly allocated on the heap are indistinguishable from pointers. C does not know how long your array is or even what type of data it holds.  In other words, it is the programmer's responsibility rather than the compiler's to track this information. So the C0 code above can be converted to C as follows.
 
 ```c
 int* A = calloc(10, sizeof(int));  <--- include <stdlib.h> to access calloc 
