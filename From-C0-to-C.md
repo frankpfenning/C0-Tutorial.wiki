@@ -16,6 +16,7 @@ An array is an aggregate data structure that contains data elements of the same 
 ```c0
 int[] A = alloc_array(int, 10);
 ```
+
 In C, arrays that are explicitly allocated on the heap are indistinguishable from pointers. C does not know how long your array is or even what type of data it holds.  In other words, it is the programmer's responsibility rather than the compiler's to track this information. So the C0 code above can be converted to C as follows.
 
 ```c
@@ -30,25 +31,27 @@ The calloc is a function that is included in the C standard library <stdlib.h> w
 void* calloc (size_t num, size_t size);  <--- size_t is defined in stddef.h as an unsigned int  
 ```
 
-calloc takes the number of elements as the first argument and the size of each element (in bytes) as the second argument and returns a memory block of total size num*size bytes (initialized to 0). The `sizeof` operator, which is implementation dependent, returns the number of bytes necessary to hold the data type. We note that `sizeof(int)` can return 32, 64 or even 128. The function `calloc  returns a `void*` (pointer to data of arbitrary type), an address that holds the starting location of a memory block of `num*size` bytes. It is possible that calloc may return a `NULL` pointer if it is not able to allocate the requested heap-allocated memory. We can avoid testing for NULL pointer by using xcalloc instead (included in the CMU-based `xalloc` library). The following code allocates an array of 10 integers and initializes the all elements to zero.
+calloc takes the number of elements as the first argument and the size of each element (in bytes) as the second argument and returns a memory block of total size (num&times;size) bytes (initialized to 0). The `sizeof` operator, which is implementation dependent, returns the number of bytes necessary to hold the data type. We note that `sizeof(int)` can return 32, 64 or even 128. The function `calloc` returns a `void*` (pointer to data of arbitrary type), an address that holds the starting location of a memory block of (num&times;size) bytes. It is possible that calloc may return a `NULL` pointer if it is not able to allocate the requested heap-allocated memory. We can avoid testing for `NULL` pointers by using xcalloc instead (included in the CMU-based `xalloc` library). The following code allocates an array of 10 integers and initializes the all elements to zero.
 
 ```c
 int* A = xcalloc(10, sizeof(int));
 ```
  
-A here is just a pointer to a block of memory. Why is its type `int` important then?  For one, the compiler can produce a warning or error if you are trying to use it inconsistently.  Second, when we dereference the array `A` as `A[i]`, then it needs to calculate the address of element `i` in the array based on the size of each element.
+`A` here is just a pointer to a block of memory. Why is its type `int` important then?  For one, the compiler can produce a warning or error if you are trying to use it inconsistently.  Second, when we dereference the array `A` as `A[i]`, then it needs to calculate the address of element `i` in the array based on the size of each element.
 
 In C0, arrays are always heap-allocated. But in C, we can also allocate arrays on the stack. A stack-allocated array `A` of type `t` has the form
+
 ```c
 t A[constant_expression];
 ```
+
 constant-expression must be an integral expression and must have a value > 0. The type t can be any standard type such `int` or `char`, a struct, or even another array.
 
 Stack-allocated arrays are fixed in size and are discarded when variable `A` goes out of scope. You can read more about stack-allocated and heap-allocated arrays in the section on [Declaring, Initializing and Accessing C arrays](#wiki-declare-initialize).
 
 <a name="wiki-integers">
 ### Integers
-Integer are a fundamental data type in all programming languages. There are infinitely many integers and a ﬁnite subrange of them can be represented directly in computers. In C0, we use 32-bit integers. All C0 integers obey the rules of modular arithmetic. However in C, there are **signed** and **unsigned** integers. Integers can be typed as **short int, int,** or **long int** indicating allocation of different memory sizes, an implementation dependent detail. Integers of different sizes can be converted to each other. Even a character (type `char`) can be treated as an integer (type `int`). This provides a great deal of flexibility in managing data types in your code, but it may also introduce some strange behavior. 
+Integer are a fundamental data type in all programming languages. There are infinitely many integers and a ﬁnite subrange of them can be represented directly in computers. In C0, we use 32-bit signed integers, and all C0 integers obey the rules of modular arithmetic. However in C, there are **signed** and **unsigned** integers. Integers can be typed as `short int`, `int`, or `long int` indicating allocation of different memory sizes, an implementation dependent detail. Integers of different sizes can be converted to each other. Even a character (type `char`) can be treated as an integer (type `int`). This provides a great deal of flexibility in managing data types in your code, but it may also introduce some strange behavior. 
 
 **Signed versus unsigned integers**<br>
 Any integer declared as an `int` is by default a signed integer. Signed integers in C may not obey the laws of modular arithematic. But unsigned integers are always positive or zero and obeys the laws of modular arithmetic. If int's are represented by 32-bits, then unsigned int's range from 0 to 2<sup>32</sup>-1. Integers can be cast between types, but we must be careful in doing so. For example, a long int can be casted to an int as
@@ -64,10 +67,11 @@ Depending on the implementation (int, long and short can be the same size), this
 int x = 256;
 char ch = (char)x;
 ```
-In this case, assuming sizeof(char) is 1, only the lowest order byte of x is set to ch.  You can also cast signed data types to unsigned types and vice versa.
 
-<br>
+In this case, assuming `sizeof(char)` is 1, then `ch` will contain only the lowest order byte of `x`.  You can also cast signed data types to unsigned types and vice versa.
+
 We can convert between signed and unsigned integers. For example,
+
 ```c
 int x = -10;
 unsigned int y = (unsigned int)x;
