@@ -1,7 +1,7 @@
-C0 is a safe subset of C. As we coded C0 programs, we wrote [[contracts|Contracts#wiki-contracts]], we compiled with -d flag to make sure we catch any bugs before they become big headaches and huge time wasters. Transitioning from C0 to C can be a rocky road, unless you are very careful and do some planning ahead. But we need to warn you, no matter how much you prepare, there is no way to completely avoid many of the C nuances. They may include weird interpretations, implementation dependent behavior and undefined program behavior. This tutorial will cover some of the basic ideas of transitioning from C0 to C programming. This guide is **only intended** for those who are familiar with C0 and now wants to make a transition to C programming language. A good resource for learning C is the book titled "[ The C Programming Language](http://en.wikipedia.org/wiki/The_C_Programming_Language)".  The book is written by Brian Kernighan and Dennis Ritchie, who originally designed and implemented the C language. They were also involved with co-designing the Unix operating system. The C language and an UNIX operating system are closely intertwined.
+C0 is a safe subset of C. As we coded C0 programs, we wrote [[contracts|Contracts#wiki-contracts]], we compiled with `-d` flag to make sure we catch any bugs before they become big headaches and huge time wasters. Transitioning from C0 to C can be a rocky road, unless you are very careful and do some planning ahead. But we need to warn you, no matter how much you prepare, there is no way to completely avoid many of C's nuances. They may include weird interpretations, implementation-dependent behavior and undefined program behavior. This tutorial will cover some of the basic ideas of transitioning from C0 to C programming. This guide is **only intended** for those who are familiar with C0 and now want to make a transition to C programming language. A good resource for learning C is the book titled "[The C Programming Language](http://en.wikipedia.org/wiki/The_C_Programming_Language)" by Brian Kernighan and Dennis Ritchie, who originally designed and implemented the C language. They were also involved with co-designing the Unix operating system. The C language and an UNIX operating system are closely intertwined.
 
 ## Quick Tutorial
-We have organized this tutorial in such a way, that you can [quickly](#wiki-quick-guide) find some helpful ideas when transitioning from C0 to C. In particular we briefly introduce some familiar C0 concepts such as [arrays](#wiki-arrays),[integers](#wiki-integers), [booleans](#wiki-booleans), [pointers](#wiki-pointers), [structs](#wiki-structs) and [strings](#wiki-strings) and then move on to introduce some things that are in C but were not covered in C0. The list includes, [function pointers](#wiki-function_pointers), [generic data types](#wiki-generics), [C macros](#wiki-c-macros), [header files](#wiki-header-files), [C pre processing](#wiki-pre-processor), [separate compilation](#wiki-separate-compilation) and [C standard IO](#wiki-standard-io). We recommend that you start with this [quick guide](#wiki-quick-guide) that explains familiar C0 constructs and how they look in C as well as some of the [constructs in C](#wiki-new-things) that you have not seen so far in C0. 
+We have organized this tutorial in such a way, that you can [quickly](#wiki-quick-guide) find some helpful ideas when transitioning from C0 to C. In particular we briefly introduce some familiar C0 concepts such as [arrays](#wiki-arrays), [integers](#wiki-integers), [booleans](#wiki-booleans), [pointers](#wiki-pointers), [structs](#wiki-structs) and [strings](#wiki-strings) and then move on to introduce some things that are in C but were not covered in C0. The list includes, [function pointers](#wiki-function_pointers), [generic data types](#wiki-generics), [C macros](#wiki-c-macros), [header files](#wiki-header-files), [C preprocessing](#wiki-pre-processor), [separate compilation](#wiki-separate-compilation) and [C standard IO](#wiki-standard-io). We recommend that you start with this [quick guide](#wiki-quick-guide) that explains familiar C0 constructs and how they look in C as well as some of the [constructs in C](#wiki-new-things) that you have not seen so far in C0. 
 
 ## Detailed Section
 We have also developed a detailed section that cover more material and show more examples to explain C concepts in [some detail](#wiki-some-depth).  We also include extra concepts such as [file IO](#wiki-file-io)that can be useful in upstream courses. If you would like to start with the table of content of the detailed section [click here](#wiki-toc) 
@@ -10,13 +10,13 @@ We have also developed a detailed section that cover more material and show more
 ## A Quick Tutorial
 Lets take a look at some of the familiar C0 constructs and how they look like in C.
 <a name="wiki-arrays">
-### arrays
-An array is an aggregate data structure that contains data elements of the same type (we call arrays homogeneous data structures). In C0, we define arrays of type t as t[]. So we can have integer arrays as int[] or boolean arrays as bool[]. We allocated arrays in C0 as follows.
+### Arrays
+An array is an aggregate data structure that contains data elements of the same type (we call arrays homogeneous data structures). In C0, we define arrays of type `t` as `t[]`. So we can have integer arrays as `int[]` or boolean arrays as `bool[]`. We allocated arrays in C0 as follows.
 
 ```c0
 int[] A = alloc_array(int, 10);
 ```
-But the process is different in C. Unlike in C0, int[] does not represent an array type in C. In C, arrays are indistinguishable from pointers. C does not know how long your array is or even what type of data it holds. We consider C array just as a pointer. So the C0 code above can be converted to C as follows.
+In C, arrays that are explicitly allocated on the heap are indistinguishable from pointers. C does not know how long your array is or even what type of data it holds.  In other words, it is the programmer's responsibility rather than the compiler's to track this information. So the C0 code above can be converted to C as follows.
 
 ```c
 int* A = calloc(10, sizeof(int));  <--- include <stdlib.h> to access calloc 
@@ -27,37 +27,38 @@ int* A = xcalloc(10, sizeof(int)); <--- a safe version of calloc is xcalloc (val
 
 The calloc is a function that is included in the C standard library <stdlib.h> with the prototype 
 ```c
-void* calloc ( size_t num, size_t size );  <--- size_t is defined in stddef.h as an unsigned int  
+void* calloc (size_t num, size_t size);  <--- size_t is defined in stddef.h as an unsigned int  
 ```
 
-calloc takes the number of elements as the first argument and sizeof data type as the second argument and returns a memory block of total capacity num*size (initialized to 0). The "sizeof" operator, which is implementation dependent, returns the number of bytes necessary to hold the data type. We note that sizeof(int) can return 32, 64 or even 128. The function calloc returns a void* (pointer to an arbitrary type), an address that holds the starting location of a memory block of **num*size** bytes. It is possible that calloc may return a NULL pointer if it is not able to allocate the requested heap-allocated memory. We can avoid testing for NULL pointer by using xcalloc instead (included in the CMU-based xalloc.h library). The following code allocates an array of 10 integers and initializes the all elements to zero.
+calloc takes the number of elements as the first argument and the size of each element (in bytes) as the second argument and returns a memory block of total size num*size bytes (initialized to 0). The `sizeof` operator, which is implementation dependent, returns the number of bytes necessary to hold the data type. We note that `sizeof(int)` can return 32, 64 or even 128. The function `calloc  returns a `void*` (pointer to data of arbitrary type), an address that holds the starting location of a memory block of `num*size` bytes. It is possible that calloc may return a `NULL` pointer if it is not able to allocate the requested heap-allocated memory. We can avoid testing for NULL pointer by using xcalloc instead (included in the CMU-based `xalloc` library). The following code allocates an array of 10 integers and initializes the all elements to zero.
 
 ```c
 int* A = xcalloc(10, sizeof(int));
 ```
  
-**IMPORTANT:** A has no idea that it is pointing to an array of integers. A is just pointing to a block of memory. So why is type **int*** important then?  Because when we dereference the array A as A[i], then it needs to segment this memory block based on sizeof(int) to find the respective integers. <br>
-In C0, arrays are always heap-allocated. But in C, we can also allocate arrays from the stack or heap. A stack-allocated array A of type t has the form
+A here is just a pointer to a block of memory. Why is its type `int` important then?  For one, the compiler can produce a warning or error if you are trying to use it inconsistently.  Second, when we dereference the array `A` as `A[i]`, then it needs to calculate the address of element `i` in the array based on the size of each element.
+
+In C0, arrays are always heap-allocated. But in C, we can also allocate arrays on the stack. A stack-allocated array `A` of type `t` has the form
 ```c
 t A[constant_expression];
 ```
-constant-expression must be an integral expression and must have a value > 0. The type t can be any standard type such int or char, a struct, or even another array [to create multidimensional arrays]
+constant-expression must be an integral expression and must have a value > 0. The type t can be any standard type such `int` or `char`, a struct, or even another array.
 
-The stack-allocated arrays are fixed in size and are discarded when array goes out of scope. You can read more about stack-allocated and heap-allocated arrays in the section on [Declaring, Initializing and Accessing C arrays](#wiki-declare-initialize).
+Stack-allocated arrays are fixed in size and are discarded when variable `A` goes out of scope. You can read more about stack-allocated and heap-allocated arrays in the section on [Declaring, Initializing and Accessing C arrays](#wiki-declare-initialize).
 
 <a name="wiki-integers">
-### integers
-Integer is a fundamental data type in all programming languages. There are infinitely many integers and only a ﬁnite sub range of them can be represented in computers. In C0, we use 32-bit integers. All C0 integers obey the rules of modular arithmetic. However in C, there are **signed** and **unsigned** integers. Integers can be typed as **short int, int,** or **long int** indicating allocation of different memory sizes, an implementation dependent detail. Integers can be casted from one type to another. Even a char can be treated as an int. This provides a great deal of flexibility in managing data types in your code, but it may also introduce some weird behavior. 
+### Integers
+Integer are a fundamental data type in all programming languages. There are infinitely many integers and a ﬁnite subrange of them can be represented directly in computers. In C0, we use 32-bit integers. All C0 integers obey the rules of modular arithmetic. However in C, there are **signed** and **unsigned** integers. Integers can be typed as **short int, int,** or **long int** indicating allocation of different memory sizes, an implementation dependent detail. Integers of different sizes can be converted to each other. Even a character (type `char`) can be treated as an integer (type `int`). This provides a great deal of flexibility in managing data types in your code, but it may also introduce some strange behavior. 
 
-**signed versus unsigned integers**<br>
-Any integer declared using int is by default a signed integer. Signed integers in C may not obey the laws of modular arithematic. But unsigned integers are always positive or zero and obeys the laws of modular arithmetic. If int's are represented by 32-bits, then unsigned int's range from 0 to 2^32-1 where ^ is the exponent operator. Integers can be casted between types, but we must be careful in doing so. For example, a long int can be casted to an int as
+**Signed versus unsigned integers**<br>
+Any integer declared as an `int` is by default a signed integer. Signed integers in C may not obey the laws of modular arithematic. But unsigned integers are always positive or zero and obeys the laws of modular arithmetic. If int's are represented by 32-bits, then unsigned int's range from 0 to 2<sup>32</sup>-1. Integers can be cast between types, but we must be careful in doing so. For example, a long int can be casted to an int as
 
 ```c
-long int x =     /*initialize x to some large value*/;
+long int x = 83748572718389549;   /*initialize x to some large value*/;
 int y = (int)x;  /* cast long int x to an int y */
 ```
 
-Depending on the implementation (int, long and short can be the same size), this may truncate or extend the data type from one type to another. So for example, we can do the following.
+Depending on the implementation (int, long and short can be the same size), this may truncate or extend the data from one type to another. So for example, we can do the following.
 
 ```c
 int x = 256;
@@ -71,7 +72,7 @@ We can convert between signed and unsigned integers. For example,
 int x = -10;
 unsigned int y = (unsigned int)x;
 ```
-In this case, -10 will be converted to an unsigned integer by adding UINT_MAX + 1 where UINT_MAX is defined in the header file "limits.h" is the maximal value that can be stored in an unsigned integer. <br>
+In this case, -10 will be converted to an unsigned integer by adding `UINT_MAX + 1` where `UINT_MAX` is defined in the header file `<limits.h>`.  It is the maximal value that can be stored in an unsigned integer.
 
 We can also mix expressions that contains signed and unsigned ints. For example,
 ```c
@@ -80,14 +81,15 @@ int y = -56;
 int z = x + y;
 unsigned int uz = x + y;
 ```
-In the case of expression x + y, the signed integer y is converted to an unsigned integer before adding x and y in the unsigned mode. The result is then converted back to signed or unsigned type based on expression on the left hand side (int z or unsigned int uz).
+In the case of expression `x + y`, the signed integer `y` is converted to an unsigned integer before adding `x` and `y` in the unsigned mode. The result is then converted back to signed or unsigned type based on expression on the left hand side (`int z` or `unsigned int uz`).
 
 <a name="wiki-booleans">
-### booleans<br> 
-In C0, we used the type bool. But there is no data type bool in C. Instead we can use the library <stdbool.h> to have access to a bool type. The _Bool type that can take the values TRUE(represented as 1) or FALSE(represented as 0) is defined as **bool** in the "stdbool.h". The **bool** is a macro replacement for _Bool. Just for the curious, the _Bool type (or macro substitution bool) is implemented as an unsigned char. The type bool in C can take only two values (0 or 1) and there are some C nuances that we have to be careful of. For example even if x and y are unsigned integers, we can still do the following. 
+### Booleans
+
+In C0, we used the type `bool`. But there is no data type bool in C. Instead we can use the library `<stdbool.h>` to have access to a defined type `bool` and constants `true` and `false`.  Internally, these are just integers, where `true` is `1` and `false` is `0`.  Boolean operations interpret all non-zero values as true and zero as false.  For example even if x and y are integers, we can still do the following. 
 
 ```c
-x&y    <---  bitwise operator & is applied to x and y and returns 0(false) or some non-zero value
+x&y    <---  bitwise operator & is applied to x and y and returns 0 (false) or some non-zero value
 x&&y   <---  logical operator && is applied to x and y and returns 0 or 1. 
 ```
 Therefore using constructs such as
@@ -100,8 +102,8 @@ while (0) {...}      <--- this loop never runs
 all legal, but may not be what you want.
 
 <a name="wiki-pointers">
-### pointers<br>
-In C0 and C, the pointers are defined the same way. A pointer is an address in the memory. A pointer to a data type t is defined as t*. For example, in C and Co we can define a pointer to an integer as 
+### Pointers<br>
+In C0 and C, pointers are defined the same way. A pointer is an address in memory. A pointer to a data type `t` is defined as `t*`. For example, in C and Co we can define a pointer to an integer as 
 
 ```c
 int* ptr;   <--- define pointer in C and C0
@@ -110,7 +112,7 @@ One difference you find in C is that, you can use the unary address operator (&)
 ```c
 int x = 10;
 int* ptr = &x;
-printf("The value of x is %d and the address of x is %x\n", x, ptr);
+printf("The value of x is %d and the address of x is %p\n", x, ptr);
 ```
 The output shows the value of x and the address of x. The unary & operator when applied to the operand x (&x) gives the address of where the operand x is stored in memory. Even pointer variables have addresses. Consider the following code where we print the address of the pointer variable ptr.
 
@@ -120,18 +122,16 @@ int* ptr = &x;
 printf("The address of the ptr is &ptr = %x\n", &ptr);
 ```
 
-Although we won't discuss a **(double star) notation here, you may want to think of &ptr as an int**, or as an address of an int*
-
-**validating pointers**<br>
+**Validating pointers**<br>
 pointers must be validated by testing for NULL pointer. When calling calloc or malloc (from stdlib.h) we always need to perform NULL checks as follows. 
 
 ```c
 int* ptr = calloc(10,sizeof(int));
 if (ptr != NULL) {...}
 ```
-But you can avoid NULL checks by using the CMU-based (not standard C) library xalloc.h that contains xcalloc and xmalloc functions.
+But you can avoid NULL checks by using the CMU-based (not standard C) library `xalloc.h` that contains the `xcalloc` and `xmalloc` functions.
 
-A pointer can be dereferenced only if ptr is not NULL. Even then, you may dereference an illegal block of memory and can cause the program to display undefined behavior. For example, consider this code.
+A pointer can be dereferenced only if it is not null. Even then, you may dereference an illegal block of memory and can cause the program to display undefined behavior. For example, consider this code.
 ```c
 char ch = 'a';
 int* ptr = (int*)&ch;  
@@ -150,7 +150,7 @@ struct point {
 };
 ```
 
-The operator sizeof(struct point) returns the number of bytes necessary to hold a struct point data type. As we work with pointers and structs in C, we must be very careful. For example, sizeof(struct point) returns the total number of bytes necessary to hold the x and y fields in the struct. But sizeof(struct point*) only returns the bytes necessary to hold an address. It is also important to note that
+The expression `sizeof(struct point)` returns the number of bytes necessary to hold a `struct point` data type. As we work with pointers and structs in C, we must be very careful. For example, `sizeof(struct point)` returns the total number of bytes necessary to hold the x and y fields in the struct. But `sizeof(struct point*)` only returns the bytes necessary to hold an address. It is also important to note that
 
 ```c
 sizeof(t*)
@@ -158,8 +158,9 @@ sizeof(t*)
 always returns the same value regardless of type t. That is, sizeof(int*) and sizeof(char*) and sizeof(bool*) for are all the same value.
 
 <a name="wiki-strings">
-### strings<br>
-In C and C0, string is a sequence of characters. In C0, strings are immutable, which means we cannot modify a string once it has been constructed. However in C, strings are mutable. Also C strings are NUL(\0) terminated. Here is an example of C0 and C strings.
+### Strings
+
+In C and C0, string is a sequence of characters. In C0, strings are immutable, which means we cannot modify a string once it has been constructed. However in C, strings are mutable. Also C strings are NUL (`'\0'`) terminated. Here is an example of C0 and C strings.
 
 ```c
 string s ="me";                    <--- C0 code
@@ -168,32 +169,35 @@ char* s = malloc(strlen("me")+1);  <--- C code
 strcpy(s, "me");
 ```
 
-In C0, memory was implicitly allocated to hold the sequence of characters "me"(plus any overhead) and the string s was initialized to "me". In C, we had to explicitly allocate the string of length "me" (equals to 2) plus 1 extra character for the NUL char. The behavior of the program is undefined if less memory is allocated or NUL character missing. We also note that strcpy function included in <string.h> library will add the NUL character to end of the string "me". You can read more about [C strings](#wiki-c-strings) later in this tutorial.
+In C0, memory was implicitly allocated to hold the sequence of characters `"me"` (plus any overhead) and the string s was initialized to `"me"`. In C, we had to explicitly allocate the string of length `"me"` (equals to 2) plus 1 extra character for the `NUL` char. The behavior of the program is undefined if less memory is allocated or `NUL` character missing. We also note that the `strcpy` function included in the `<string.h>` library will add the NUL character to end of the string `"me"`. You can read more about [C strings](#wiki-c-strings) later in this tutorial.
 
 <a name="wiki-new-things">
-# not in C0, but in C
+# Not in C0, but in C
+
 There are many things you will learn about C programming in the future. For the purpose of this tutorial we will discuss few things such as [function pointers](#wiki-function-pointers), [generic data types](#wiki-generic-data), [C macros](#wiki-c-macros), [header files](#wiki-header-files), [C pre_processor](#wiki-pre-processor), [standard IO](#wiki-standard-io), [detecting memory leaks](#wiki-using-valgrind), and [separate compilation](#wiki-separate-compilation) that were not covered in C0.
 
 <a name="wiki-function_pointers">
-## function pointers
-Function is itself is not a variable. But we can define pointers to functions, we call **function pointers**. The function pointers can be stored in arrays, passed to other functions and can be returned from other functions. A notation to define a function pointer is somewhat different. For example, a statement such as
+## Function pointers
+
+Function is itself is not a variable. But we can define pointers to functions, we call **function pointers**. The function pointers can be stored in arrays, passed to other functions and can be returned from other functions. A notation to declare the type of a function pointer is somewhat opaque. For example, a declaration such as
 ```c
 int (*fn)(int x, int y);
 ```
-actually defines a function pointer fn. The main confusion here is where the actual function pointer is placed in the declaration. Unlike declaring other pointers (eg: int* ptr) where the pointer variable ptr is placed at the end, in the above declaration, the pointer variable is actually placed in the middle.
+actually declares a function pointer `fn`. The main confusion here is where the actual function pointer is placed in the declaration. Unlike declaring other pointers (eg: int* ptr) where the pointer variable ptr is placed at the end, in the above declaration, the pointer variable is actually placed in the middle.
 
-### using the function pointer 
+### Using a function pointer 
 To use the function pointer declared above, we need an actual function with the same signature. For example, we can consider a simple sum function as
 ```c
 int sum(int x, int y) {return x+y;}
 ```
 and use function pointer defined above as
 ```
-*fn = sum;   
+*fn = &sum;   
 ```
-Since fn is a function pointer, we dereference the pointer as *fn and assign the name of an actual function. 
+Since fn is a function pointer, we dereference the pointer as `(*fn)`.
 
-### differences between pointers and function pointers
+### Differences between pointers and function pointers
+
 Pointers and function pointers are different in some sense. With regular pointers, you can allocate memory using calloc, malloc, xmalloc or xcalloc. However, no memory can be assigned for function pointers. There is no memory to free when dealing with function pointers. Having access to function pointers in C makes it possible to do elegant things such as passing a function as an argument to another function. A good example of passing a function pointer to another function is the qsort function. The qsort function prototype defined as
 ```c
 void qsort(void *base, size_t nmemb, size_t size, int(*compar)(const void *a, const void *b)); 
@@ -208,15 +212,16 @@ int intcompare(const void* a, const void* b){
 ```
 The intcompare function returns positive, zero or negative value based on content stored at a and b. The qsort function can then be used as follows.
 ```c
-int A[3]={4,1,3};   <---- define a stack-allocated array of size 3 and initializes elements
-qsort(A,3,sizeof(int), intcompare);  <--- calls the qsort function on array A
+int A[3] = {4,1,3};   <---- define a stack-allocated array of size 3 and initializes elements
+qsort(A, 3, sizeof(int), &intcompare);  <--- calls the qsort function on array A
 ```
 More details about how to use function pointer are given in the section on [Function Pointers](#wiki-function-pointers). 
 
 <a name="wiki-generics">
-## generic data types in C
-Perhaps one of the most useful construct in C is the ability to define a pointer to an arbitrary type. We call this void*. Defining a pointer to an arbitrary type allows us to develop generic C libraries without having to bind data to any particular type. The arbitrary type void* can also be used for multiple purposes.
-Here we define a stack-allocated array of void*'s and initialize each element to point to an array of ints.
+## Generic data types in C
+
+A useful feature of C is the ability to define a pointer to an arbitrary type. We call this `void*`. Defining a pointer to an arbitrary type allows us to develop generic C libraries without having to bind data to any particular type. The type `void*` can also be used for multiple purposes.
+Here we define a stack-allocated array of pointers and initialize each element to point to an array of ints.
 
 ```c
 #define n 3
@@ -231,11 +236,12 @@ for (int i=0; i<n; i++) {
   printf ("%d ", *((int*)ptr[i]));
 }
 ```
-Since we can **never dereference** a void*, we casted the pointer to an int* before dereferencing as an int. 
+Since we can **never dereference** a void*, we cast the pointer to an int* before dereferencing as an int. 
 A longer discussion on [Generic Data Types in C](#wiki-generic-data) is given later.
 
 <a name="wiki-c-macros">
 ## C macros
+
 A macro allows us to define expressions that is replaced by a text during pre-compilation process. A generic form of a macro substitution is
 ```
 #define name replacement_text
