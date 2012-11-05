@@ -1531,14 +1531,14 @@ There are few changes to note here.
 ```
 int binsearch(int x, int[] A, int n)   <--- C0 version
 
-int binsearch(int x, int* A, int n)   <--- C version
+int binsearch(int x, int* A, int length, int n)   <--- C version
 ```
 The difference is that int[] is not a type in C and instead we replace int[] in C0 as int* in C. We also note that once an array is passed to a function as a pointer, it has no knowledge of its length. Hence we need to pass length also as an argument and assure that n is less or equal to length. C does not have contracts. But to continue our good practice of writing contracts using the macros REQUIRES and ASSERTS and in some cases ENSURES. In this code //@requires was replaced by our macro REQUIRES, //@assert was replaced by macro ASSERT and loop invariant and //@ensures statements were left as C comments.
 
 
 ### Example 2: partition in quicksort
 
-We discussed the recursive quicksort in the lecture and the partition function is a key component of the quicksort function. Here is the C0 version of partition.
+We discussed the recursive quicksort in lecture and the partition function is a key component of the quicksort function. Here is the C0 version of partition.
 
 ```c0
 int partition(int[] A, int lower, int pivot_index, int upper)
@@ -1572,7 +1572,7 @@ int partition(int[] A, int lower, int pivot_index, int upper)
 }
 ```
 
-We assume the existence of some other functions used here and convert the code to C as follows.
+We convert the C0 code to C as follows (assuming a C version of swap is defined elsewhere)
 ```c
 int partition(int* A, int length, int lower, int pivot_index, int upper)
 {
