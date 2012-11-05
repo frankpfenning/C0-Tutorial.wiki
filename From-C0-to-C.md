@@ -194,7 +194,7 @@ and use function pointer defined above as
 Since fn is a function pointer, we dereference the pointer as *fn and assign the name of an actual function. 
 
 ### differences between pointers and function pointers
-You can treat both pointers and function pointers as pointers to something. But with regular pointers you can allocate memory using calloc, malloc, xmalloc or xcalloc. However, no memory can be assigned for function pointers. There is no memory to free when dealing with function pointers. Having access to function pointers in C makes it possible to do elegant things such as passing a function as an argument to another function. A good example of passing a function pointer to another function is the qsort function. The qsort function prototype defined as
+Pointers and function pointers are different in some sense. With regular pointers, you can allocate memory using calloc, malloc, xmalloc or xcalloc. However, no memory can be assigned for function pointers. There is no memory to free when dealing with function pointers. Having access to function pointers in C makes it possible to do elegant things such as passing a function as an argument to another function. A good example of passing a function pointer to another function is the qsort function. The qsort function prototype defined as
 ```c
 void qsort(void *base, size_t nmemb, size_t size, int(*compar)(const void *a, const void *b)); 
 ```
