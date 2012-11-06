@@ -396,6 +396,7 @@ void printchar(char c); /* print c to standard output */
 ```
 
 All of the above functions are now replaced by printf function given by the following prototype.
+
 ```c
 int printf (const char* format, ... );
 ```
@@ -407,6 +408,7 @@ printint(x);     <--- in C0
 
 printf("%d",x);  <--- in C
 ```
+
 In the latter, x is printed as a signed decimal integer format %d. There are many other ways printf can be used as shown below.
 
 ```c
@@ -417,16 +419,21 @@ printf("%u", x);   <--- print x as an unsigned integer
 printf("%x", 65);  <--- print 65 in hexadecimal
 printf("%s + %d", "me", 65);  <--- prints the string "me + 65"
 ```
+
 Reading from standard input (stdin)
 C provides the function scanf for reading from standard input. The scanf function prototype is given as
+
 ```c
 int scanf (const char* format, ... );
 ```
+
 Here is an example of reading a signed integer in C
+
 ```c
 int x;
 scanf("%d",&x);
 ```
+
 Note that the second argument in scanf is the address of x. Since static memory for x is already assigned by the previous statement this works.
 **Caution:**Forgetting to write & in scanf will cause to program to display undefined behavior.
  
@@ -437,4 +444,5 @@ string s = readline(); <--- reads a string in C0
 
 scanf("%s",s);         <--- reads into C string s (char*)
 ```
+
 **Caution:** Unlike in C0, we need to have memory pre-allocated for reading into s. If no memory or insufficient memory is allocated for s, the program can have undefined behavior. These statements in C also can cause "buffer overflow" a serious vulnerability exploited by hackers. We provide more about input/output in the section on [[File I/O|From C0 to C#wiki-file-io]]. 
