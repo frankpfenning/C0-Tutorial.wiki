@@ -461,7 +461,7 @@ scanf("%s",s);         <--- reads into C string s (char*)
 
 <a name="wiki-free">
 ## Freeing heap allocated memory
-In C0, we allocated memory using alloc and alloc_array. We did not worry about garbage collection as C0 takes care of that for us (so is other languages like Java and C#). But C is different. You must free any heap-allocated memory. A heap-allocated memory block is obtained by calling malloc/xmalloc, calloc/xcalloc or realloc. Failure to free any heap allocated memory causes memory leaks in the program that can be caught by valgrind. You are NEVER allowed to free any stack-allocated or read-only memory. Here are some examples.
+In C0, we allocated memory using alloc and alloc_array. We did not worry about garbage collection as C0 takes care of that for us (so are other languages like Java and C#). But C is different. You must free any heap-allocated memory. A heap-allocated memory block is obtained by calling malloc/xmalloc, calloc/xcalloc or realloc. Failure to free any heap allocated memory causes memory leaks in the program that can be caught by valgrind. You are NEVER allowed to free any stack-allocated or read-only memory. Here are some examples.
 
 ```c
 int* ptr = xcalloc(10,sizeof(int));   <--- a heap-allocated memory to hold an integer array of size 10
