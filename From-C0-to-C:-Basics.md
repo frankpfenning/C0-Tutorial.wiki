@@ -206,13 +206,24 @@ always returns the same value regardless of type t. That is, `sizeof(int*)`, `si
 In C and C0, string is a sequence of characters. In C0, strings are immutable, which means we cannot modify a string once it has been constructed. However in C, strings are mutable. Also C strings are NUL (`'\0'`) terminated. Here is an example of C0 and C strings.
 
 ```c
-string s ="me";                    <--- C0 code
+string s = "me";                   <--- C0 code
 
+char* s = "me";                    <--- C code
+   or
 char* s = malloc(strlen("me")+1);  <--- C code
 strcpy(s, "me");
 ```
 
-In C0, memory was implicitly allocated to hold the sequence of characters `"me"` (plus any overhead) and the string s was initialized to `"me"`. In C, we had to explicitly allocate the string of length `"me"` (equals to 2) plus 1 extra character for the `NUL` char, which is written `'\0'` and corresponds to the integer value 0. The behavior of the program is undefined if less memory is allocated or `NUL` character missing. We also note that the `strcpy` function included in the `<string.h>` library will add the NUL character to end of the string `"me"`. You can read more about [[C strings|From C0 to C#wiki-c-strings]] later in this tutorial.
+In C0, memory was implicitly allocated to hold the sequence of characters `"me"` (plus any overhead) and the string s was initialized to `"me"`. In C, there are two ways to do the same. In the first approach
+```c
+char* s = "me";                    <--- C code
+```
+s is pointing to some "read only" block of memory "me". No data can be written to this block. In the second approach 
+```c
+char* s = malloc(strlen("me")+1);  <--- C code
+strcpy(s, "me");
+```
+we explicitly allocated the string of length `"me"` (equals to 2) plus 1 extra character for the `NUL` char, which is written `'\0'` and corresponds to the integer value 0. The behavior of the program is undefined if less memory is allocated or `NUL` character missing. We also note that the `strcpy` function included in the `<string.h>` library will add the NUL character to end of the string `"me"`. You can read more about [[C strings|From C0 to C#wiki-c-strings]] later in this tutorial.
 
 <a name="wiki-new-things">
 # New concepts for C
