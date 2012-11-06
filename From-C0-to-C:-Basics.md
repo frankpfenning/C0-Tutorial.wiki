@@ -22,12 +22,12 @@ In the second part, we cover some topics that are new in C.
 
 We are still developing a more a detailed guide at [[From C0 to C|From C0 to C#wiki-toc]] that covers extra concepts like [[file input/output|From C0 to C#wiki-file-io]] that you will need in later courses.
 
-## Basic types in C0 and C
+# C0 types in C
 
 Lets take a look at some of the familiar C0 constructs and what they look like in C.
 
 <a name="wiki-arrays">
-### Arrays
+## Arrays
 
 An array is an aggregate data structure that contains data elements of the same type (we call arrays homogeneous data structures). In C0, we define arrays of type `t` as `t[]`. So we can have integer arrays as `int[]` or boolean arrays as `bool[]`. We allocated arrays in C0 as follows.
 
@@ -71,7 +71,7 @@ The expression `exp` must be an integer expression, and it is undefined what hap
 Stack-allocated arrays are fixed in size and are discarded when variable `A` goes out of scope. You can read more about stack-allocated and heap-allocated arrays in the section on [[Declaring, Initializing and Accessing C arrays|From C0 to C#wiki-declare-initialize]].
 
 <a name="wiki-integers">
-### Integers
+## Integers
 In C0, we used only 32-bit signed integers, and all C0 integers obey the rules of modular arithmetic. In C, there are both **signed** and **unsigned** integers, and there are many different sizes of integers, like, `short int`, `int`, or `long int`, that indicate allocation of different memory sizes. This is implementation dependent, however, so while `short int` is frequently 16 bits (2 bytes), `int` is frequently 32 bits (4 bytes), and `long int` is frequently 64 bits (8 bytes), you cannot depend on this behavior! Furthermore, characters (type `char`) are treated in C like signed integers, usually ones that take up one bit (8 bytes), though again this is implementation-specific. The constant `'A'` is a character constant equal to 65.
 
 **Signed versus unsigned integers**<br>
@@ -118,8 +118,8 @@ unsigned int uz = x + y;
 
 In the case of expression `x + y`, the signed integer `y` is converted to an unsigned integer before adding `x` and `y` in the unsigned mode. The result is then converted back to signed or unsigned type based on expression on the left hand side (`int z` or `unsigned int uz`).
 
-<a name="wiki-booleans">
-### Booleans
+<a name="wiki-booleans"/>
+## Booleans
 
 In C0, we used the type `bool`. But there is no data type bool in C. Instead we can use the library `<stdbool.h>` to have access to a defined type `bool` and constants `true` and `false`.  Internally, these are just integers, where `true` is `1` and `false` is `0`.  Boolean operations interpret all non-zero values as true and zero as false.  For example even if x and y are integers, we can still do the following. 
 
@@ -139,8 +139,8 @@ while (0) {...}      <--- this loop never runs
 
 are all legal, but may not be what you want.
 
-<a name="wiki-pointers">
-### Pointers<br>
+<a name="wiki-pointers"/>
+## Pointers<br>
 In C0 and C, pointers are defined the same way. A pointer is an address in memory. A pointer to a data type `t` is defined as `t*`. For example, in C and Co we can define a pointer to an integer as 
 
 ```c
@@ -203,8 +203,8 @@ sizeof(t*)
 
 always returns the same value regardless of type t. That is, sizeof(int*) and sizeof(char*) and sizeof(bool*) for are all the same value.
 
-<a name="wiki-strings">
-### Strings
+<a name="wiki-strings"/>
+## Strings
 
 In C and C0, string is a sequence of characters. In C0, strings are immutable, which means we cannot modify a string once it has been constructed. However in C, strings are mutable. Also C strings are NUL (`'\0'`) terminated. Here is an example of C0 and C strings.
 
@@ -218,7 +218,75 @@ strcpy(s, "me");
 In C0, memory was implicitly allocated to hold the sequence of characters `"me"` (plus any overhead) and the string s was initialized to `"me"`. In C, we had to explicitly allocate the string of length `"me"` (equals to 2) plus 1 extra character for the `NUL` char, which is written `'\0'` and corresponds to the integer value 0. The behavior of the program is undefined if less memory is allocated or `NUL` character missing. We also note that the `strcpy` function included in the `<string.h>` library will add the NUL character to end of the string `"me"`. You can read more about [[C strings|From C0 to C#wiki-c-strings]] later in this tutorial.
 
 <a name="wiki-new-things">
-# Not in C0, but in C
+# New concepts for C
+
+The first necessary concept is using the GCC compiler, which we always use with a standard set of flags: -Wall and -Wextra asks the gcc compiler to generate all warnings, and -Werror directs the compiler to treat warnings as errors, refusing to compile the code. -std=c99 directs GCC to apply the [C99](http://en.wikipedia.org/wiki/C99) standard, and -pedantic asks for this to be done pedantically. Finally -g keeps around certain helpful information. All told, this means that we would compile and run a file like test.c by writing
+
+```code
+$ gcc -Wall -Wextra -Werror -std=c99 -pedantic -g test.c
+$ ./a.out
+```
+
+Adding the flag -DDEBUG to GCC is the equivalent of running with -d in C0. 
+
+```code
+$ gcc -Wall -Wextra -Werror -std=c99 -pedantic -g -DDEBUG test.c
+$ ./a.out
+```
+
+<a name="wiki-header-files">
+## Header files for interfaces
+
+In C0, we included a library like `string` by writing `#use <string>`, and we included a file containing C0 code by writing `#use "thefilename.c0"`. This looks a bit like what happens in C with `#include`, but there is one critical difference: in C, we always separate out interfaces and implementations in two different files, and we _only_ `#include` the header files containing the interface, never the files containing the implementation. 
+
+A C header file (.h) is where the interface goes. Interfaces may contain variables,  function prototypes and other identifiers. For example, the `stacks.h` file may define the interface to our stack library. Our stacks.h header file may look like this:
+
+```c
+/* stacks.h */
+
+#include <stdbool.h>
+
+#ifndef _STACKS_H_
+#define _STACKS_H_
+
+typedef struct stack_header* stack;
+bool stack_empty(stack S);      /* O(1) */
+stack stack_new();              /* O(1) */
+void push(stack S, void* e);    /* O(1) */
+void* pop(stack S);             /* O(1) */
+void stack_free(stack S);       /* O(1), S must be empty! */
+
+#endif
+```
+
+If we want to use the stack library in a different file like stacks-test.c, we would write `#include "stacks.h"` in stacks-test.c just as we wrote `#use "stacks.c0"` in C0. Again, the difference between C0 and C is that, in C, we don't include the implementation directly; if we write `#include "stacks.h"` in stacks-test.c, we have to compile them together by writing 
+
+The actual implementation goes in the file stacks.c, 
+
+We only define function prototypes and leave the implementation details to the file stack.c. 
+
+
+
+One advantage of having a header file is that, you can provide a client the header file so code can be compiled without having the actual library code in stack.c available. For example, a function can include
+
+```c
+#include "stack.h"
+void foo(){
+   //uses functions in stack.h
+}
+```
+
+So foo can be separately compiled without having access to stack.c or main.c as follows.
+```c
+gcc -Wall -Wextra -Werror -std=c99 -pedantic -g -c foo.c 
+```
+This generates the file foo.o and when foo is all debugged, we can combine the stack library (compiled into its object code file stack.o) with the main program to create the executable a.out as follows.
+```c
+gcc -Wall -Wextra -std=c99 -pedantic -Werror -c stack.o foo.o main.c 
+```
+
+
+
 
 There are many things you will learn about C programming in the future. For the purpose of this tutorial we will discuss few things such as [function pointers](#wiki-function-pointers), [generic data types](#wiki-generic-data), [C macros](#wiki-c-macros), [header files](#wiki-header-files), [C pre_processor](#wiki-pre-processor), [standard IO](#wiki-standard-io), [detecting memory leaks](#wiki-using-valgrind), and [separate compilation](#wiki-separate-compilation) that were not covered in C0.
 
@@ -368,38 +436,6 @@ A pre processor performs some important functions. Among them are macro substitu
 #define STACK_H
   ....
 #endif
-```
-
-<a name="wiki-separate-compilation">
-## header files and separate compilation
-Unlike in C0, your C code can be separated into two units. A C header file (.h) may contain variables,  function prototypes and other identifiers. For example, stack.h file may define the interface to our stack library. Our stack.h header file may look like,
-
-```c
-#ifndef STACK_H
-#define STACK_H
-stack stack_new(int n);
-void stack_push(stack s, elem x);
-elem stack_pop(stack s);
-bool stack_empty(stack s);
-bool stack_full(stack s);
-#endif
-```
-
-We only define function prototypes and leave the implementation details to the file stack.c. One advantage of having a header file is that, you can provide a client the header file so code can be compiled without having the actual library code in stack.c available. For example, a function can include
-
-```c
-#include "stack.h"
-void foo(){
-   //uses functions in stack.h
-}
-```
-So foo can be separately compiled without having access to stack.c or main.c as follows.
-```c
-gcc -Wall -Wextra -std=c99 -pedantic -Werror -c foo.c 
-```
-This generates the file foo.o and when foo is all debugged, we can combine the stack library (compiled into its object code file stack.o) with the main program to create the executable a.out as follows.
-```c
-gcc -Wall -Wextra -std=c99 -pedantic -Werror -c stack.o foo.o main.c 
 ```
 
 <a name="wiki-standard-io">
