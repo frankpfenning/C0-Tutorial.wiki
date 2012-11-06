@@ -461,7 +461,7 @@ scanf("%s",s);         <--- reads into C string s (char*)
 
 <a name="wiki-free">
 ## Freeing heap allocated memory
-In C0, we allocated memory using alloc and alloc_array. We did not worry about garbage collection as C0 takes care of that for us (so are other languages like Java and C#). But C is different. You must free any heap-allocated memory. A heap-allocated memory block is obtained by calling malloc/xmalloc, calloc/xcalloc or realloc. Failure to free any heap allocated memory causes memory leaks in the program that can be caught by valgrind. You are NEVER allowed to free any stack-allocated or read-only memory. Here are some examples.
+In C0, we allocated memory using alloc and alloc_array. We did not worry about garbage collection as C0 takes care of that for us (so are other languages like Java and C#). But C is different. You must free any heap-allocated memory. A heap-allocated memory block is obtained by calling malloc/xmalloc, calloc/xcalloc or realloc. Failure to free any heap allocated memory may cause memory leaks in the program that can affect the system performance in a long running program situation. Therefore you are always encouraged to catch any memory leaks using [[valgrind|From C0 to C#wiki-valgrind]]. You are NEVER allowed to free any stack-allocated or read-only memory. Here are some examples.
 
 ```c
 int* ptr = xcalloc(10,sizeof(int));   <--- a heap-allocated memory to hold an integer array of size 10
@@ -478,5 +478,4 @@ free(s);                              <--- ERROR, freeing of READ-ONLY memory
 We also note that a heap-allocated memory can be freed by any reference to the memory block (even an alias). But we must avoid double freeing of memory using a pointer and an alias.
 
 We are still developing a more a detailed guide at [[From C0 to C|From C0 to C#wiki-toc]] that covers extra concepts like [[file input/output|From C0 to C#wiki-file-io]] that you will need in later courses. If you have any comments, suggestions or questions, please send email to guna@cs.cmu.edu
-
 
