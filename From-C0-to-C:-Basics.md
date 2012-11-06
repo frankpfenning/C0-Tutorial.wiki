@@ -475,7 +475,7 @@ char* s ="me";
 free(s);                              <--- ERROR, freeing of READ-ONLY memory
 ```  
 
-We also note that a heap-allocated memory can be freed by any reference to the memory block (even an alias). We must also avoid double freeing of memory using a pointer and an alias.
+We also note that a heap-allocated memory can be freed by any reference to the memory block (even an alias). But we must avoid double freeing of memory using a pointer and an alias.
 
 We are still developing a more a detailed guide at [[From C0 to C|From C0 to C#wiki-toc]] that covers extra concepts like [[file input/output|From C0 to C#wiki-file-io]] that you will need in later courses. If you have any comments, suggestions or questions, please send email to guna@cs.cmu.edu
 
