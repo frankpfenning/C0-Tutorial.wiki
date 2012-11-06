@@ -13,7 +13,6 @@ In the second part, we cover some topics that are new in C.
 
 * [Header files](#wiki-header-files)
 * [C macros](#wiki-c-macros)
-* [C preprocessing](#wiki-pre-processor)
 * [C standard IO](#wiki-standard-io)
 * [Function pointers](#wiki-function_pointers)
 * [Generic data types](#wiki-generics)
@@ -358,7 +357,7 @@ int A[3] = {4,1,3};   <---- define a stack-allocated array of size 3 and initial
 qsort(A, 3, sizeof(int), &intcompare);  <--- calls the qsort function on array A
 ```
 
-More details about how to use function pointer are given in the section on [Function Pointers](#wiki-function-pointers). 
+More details about how to use function pointer are given in the section on [[Function Pointers|From C0 to C#wiki-function-pointers]]. 
 
 <a name="wiki-generics">
 ## Generic data types in C
@@ -372,6 +371,7 @@ int A[n]={3,1,2};
 void* ptr[n];
 for (int i=0; i<n; i++) {ptr[i]=&A[i];}
 ```
+
 Now if we need to print the content of array A using the indirect references in ptr array, we must do the following.
 
 ```c
@@ -379,46 +379,9 @@ for (int i=0; i<n; i++) {
   printf ("%d ", *((int*)ptr[i]));
 }
 ```
+
 Since we can **never dereference** a void*, we cast the pointer to an int* before dereferencing as an int. 
-A longer discussion on [Generic Data Types in C](#wiki-generic-data) is given later.
-
-
-<a name="wiki-header-files">
-## header files
-C has a rich collection of header files that can be included with your code. Here are some of the header files that may be of use.
-
-```
-#include <assert.h>     <--- useful for debugging programs
-#include <stdio.h>      <--- include functions such as printf and scanf for IO
-#include <stdlib.h>     <--- includes malloc, calloc, rand etc
-#include <math.h>       <--- common math functions such as abs, sqrt
-#include <string.h>     <--- string processing functions strlen, strcpy, strcmp
-#include <stdbool.h>    <--- bool type that represents TRUE(1) and FALSE(0)
-#include <limits.h>     <--- limits of data types INT_MAX, INT_MIN, CHAR_MAX etc
-#include <time.h>       <--- time functions such as clock, difftime, time
-```
-
-You can also develop your own header files such as stack.h that can be included in your code as follows
-```
-#include "stack.h"
-```
-
-
-<a name="wiki-pre-processor">
-## C pre_processing
-A pre processor performs some important functions. Among them are macro substitutions, conditional compilations and inclusion of header files. The pre_processor directives begin with # and syntax of these lines are independent of the rest of the code. They can appear anywhere and have an effect that last until the end of the compilation unit. Here are some examples of pre_processor directives.
-
-```c
-#include <stdlib.h>    <--- includes the standard library functions
-#include "mylib.h"     <--- a header file of a library you have developed
-
-#define max(x,y) ((x)>(y)?(x):(y))   <-- defines a function macro
-
-#ifndef STACK_H       <--- avoids multiple inclusion of code
-#define STACK_H
-  ....
-#endif
-```
+A longer discussion on [[Generic Data Types in C|From C0 to C#wiki-generic-data]] is given later.
 
 <a name="wiki-standard-io">
 ## Standard IO
