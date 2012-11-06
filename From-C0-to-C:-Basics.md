@@ -437,4 +437,4 @@ string s = readline(); <--- reads a string in C0
 
 scanf("%s",s);         <--- reads into C string s (char*)
 ```
-**Caution:** Unlike in C0, we need to have memory pre-allocated for reading into s. If no memory or insufficient memory is allocated for s, the program can have undefined behavior. These statements in C also can cause "buffer overflow" a serious vulnerability exploited by hackers. We provide more about input/output in the section on [File I/O](#wiki-file-io). 
+**Caution:** Unlike in C0, we need to have memory pre-allocated for reading into s. If no memory or insufficient memory is allocated for s, the program can have undefined behavior. These statements in C also can cause "buffer overflow" a serious vulnerability exploited by hackers. We provide more about input/output in the section on [[File I/O|From C0 to C#wiki-file-io]]. 
