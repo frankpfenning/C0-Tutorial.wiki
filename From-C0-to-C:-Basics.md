@@ -44,7 +44,7 @@ int* A = xcalloc(10, sizeof(int)); <--- a safe version of calloc is xcalloc (val
 `calloc` is a function that is included in the C standard library <stdlib.h> with the prototype 
 
 ```c
-void* calloc (size_t num, size_t size);  <--- size_t is defined in stddef.h as an unsigned int  
+void* calloc (size_t num, size_t size);  <--- size_t is defined in stddef.h as an unsigned long int  
 ```
 
 `calloc` takes the number of elements as the first argument and the size of each element (in bytes) as the second argument and returns a memory block of total size (num&times;size) bytes (initialized to 0). The `sizeof` operator, which is implementation dependent, returns the number of bytes necessary to hold the data type. We have to write `sizeof(int)` because the size of an integer is _implementation dependent_ - it could be 4 (4 bytes, or 32 bits), 8 (8 bytes, or 64 bits), or anything else. 
