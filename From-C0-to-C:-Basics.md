@@ -16,7 +16,7 @@ In the second part, we cover some topics that are new in C.
 * [Function pointers](#wiki-function_pointers)
 * [Generic data types](#wiki-generics)
 * [C standard IO](#wiki-standard-io)
-* [freeing heap-allocated memory](#wiki-free)
+* [Freeing heap-allocated memory](#wiki-free)
 
 We are still developing a more a detailed guide at [[From C0 to C|From C0 to C#wiki-toc]] that covers extra concepts like [[file input/output|From C0 to C#wiki-file-io]] that you will need in later courses.
 
@@ -469,13 +469,14 @@ int* ptr = xcalloc(10,sizeof(int));   <--- a heap-allocated memory to hold an in
 free(ptr);                            <--- heap-memory is deallocated
 
 int A[10];                            <--- a stack-allocated array of size 10
-free(A);                              <--- ERROR, freeing of stack memory
+free(A);                              <--- ERROR, freeing of stack-allocated memory
 
 char* s ="me";
-free(s);                             <--- ERROR, freeing of READ-ONLY memory
+free(s);                              <--- ERROR, freeing of READ-ONLY memory
 ```  
 
-We also note that a heap-allocated memory can be freed by any reference (even an alias) to the memory block. We must also avoid double freeing of memory.
+We also note that a heap-allocated memory can be freed by any reference to the memory block (even an alias). We must also avoid double freeing of memory using a pointer and an alias.
 
+We are still developing a more a detailed guide at [[From C0 to C|From C0 to C#wiki-toc]] that covers extra concepts like [[file input/output|From C0 to C#wiki-file-io]] that you will need in later courses. If you have any comments, suggestions or questions, please send email to guna@cs.cmu.edu
 
 
