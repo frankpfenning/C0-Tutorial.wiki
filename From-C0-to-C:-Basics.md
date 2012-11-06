@@ -266,6 +266,45 @@ $ gcc -Wall -Wextra -Werror -std=c99 -pedantic -g -DDEBUG stacks.c stacks-test.c
 $ ./a.out
 ```
 
+<a name="wiki-c-macros">
+## C macros
+
+A macro allows us to define expressions that is replaced by a text during pre-compilation process. A generic form of a macro substitution is
+
+```
+#define NAME replacement_text
+```
+
+Here is an example.
+
+```c
+#define SIZE 10
+```
+
+allows us to use size throughout our program. But size is actually replaced by 10 after the pre-processing stage - there is never a variable named `SIZE`. This is very powerful, but it can be very confusing because it is just a text replacement, and the replacement is made without any. One way that we deal with this is the convention that the names of things that we `#define`, like `SIZE`, are written in ALL CAPS.
+
+We can do other interesting things with macro substitutions. For example we can define a C macro for C0 alloc function as follows,
+
+```c
+#define alloc(t) (xcalloc(1,sizeof(t)))
+```
+
+This defies the convention we just mentioned, which would demand that we write `ALLOC(t)` instead of `alloc(t)`. But that is just a convention. This allocation macro function allows us to use C0 construct `alloc` in our C code without having to convert all alloc statements to calloc since compiler will take care of that during pre-preprocessing stage. Similarly, we can use a macro substitution for C0 function `alloc_array` as
+
+```c
+#define alloc_array(t,n) (xcalloc(n,sizeof(t)))
+```
+
+In both cases, after the pre-processing stage, any code with `alloc(t)` will be replaced by the corresponding macro definition. For example, here is how `alloc` looks in your C0 code and after conversion to `xalloc` in C code.
+
+```
+int* ptr = alloc(int);                <--- C0 code
+
+int* ptr = (xcalloc(1,sizeof(int)));  <--- C code after macro substitution
+```
+
+C macros are a great way to improve the readability and manageability of your code.
+
 
 <a name="wiki-function_pointers">
 ## Function pointers
@@ -343,40 +382,6 @@ for (int i=0; i<n; i++) {
 Since we can **never dereference** a void*, we cast the pointer to an int* before dereferencing as an int. 
 A longer discussion on [Generic Data Types in C](#wiki-generic-data) is given later.
 
-<a name="wiki-c-macros">
-## C macros
-
-A macro allows us to define expressions that is replaced by a text during pre-compilation process. A generic form of a macro substitution is
-```
-#define name replacement_text
-```
-
-Here is an example.
-```c
-#define size 10
-```
-
-allows us to use size throughout our program. But size is actually replaced by 10 after the pre-processing stage. This accomplishes two things. One, it makes the code more readable. The second is that, because it is a just a text replacement, there is no overhead associated with macro substitutions (unlike defining a constant or variable). We can do other interesting things with macro substitutions. For example we can define a C macro for C0 alloc function as follow,
-
-```c
-#define alloc(t) (xcalloc(1,sizeof(t)))
-```
-
-This allows us to use C0 construct alloc in our C code without having to convert all alloc statements to calloc since compiler will take care of that during pre-preprocessing stage. Similarly, we can use a macro substitution for C0 function alloc_array as
-
-```c
-#define alloc_array(t,n) (xcalloc(n,sizeof(t)))
-```
-
-In both cases, after the pre-processing stage, any code with alloc(t) will be replaced by the corresponding macro definition. For example, here is how alloc looks in your C0 code and after conversion to xalloc in C code.
-
-```
-int* ptr = alloc(int);                <--- C0 code
-
-int* ptr = (xcalloc(1,sizeof(int)));  <--- C code after macro substitution
-```
-
-C macros are a great way to improve the readability and manageability of your code.
 
 <a name="wiki-header-files">
 ## header files
