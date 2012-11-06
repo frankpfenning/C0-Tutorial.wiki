@@ -16,6 +16,7 @@ In the second part, we cover some topics that are new in C.
 * [Function pointers](#wiki-function_pointers)
 * [Generic data types](#wiki-generics)
 * [C standard IO](#wiki-standard-io)
+* [freeing heap-allocated memory](#wiki-free)
 
 We are still developing a more a detailed guide at [[From C0 to C|From C0 to C#wiki-toc]] that covers extra concepts like [[file input/output|From C0 to C#wiki-file-io]] that you will need in later courses.
 
@@ -457,3 +458,24 @@ scanf("%s",s);         <--- reads into C string s (char*)
 ```
 
 **Caution:** Unlike in C0, we need to have memory pre-allocated for reading into s. If no memory or insufficient memory is allocated for s, the program can have undefined behavior. These statements in C also can cause "buffer overflow" a serious vulnerability exploited by hackers. We provide more about input/output in the section on [[File I/O|From C0 to C#wiki-file-io]]. 
+
+<a name="wiki-free">
+## Freeing heap allocated memory
+In C0, we allocated memory using alloc and alloc_array. We did not worry about garbage collection as C0 takes care of that for us (so is other languages like Java and C#). But C is different. You must free any heap-allocated memory. A heap-allocated memory block is obtained by calling malloc/xmalloc, calloc/xcalloc or realloc. Failure to free any heap allocated memory causes memory leaks in the program that can be caught by valgrind. You are NEVER allowed to free any stack-allocated or read-only memory. Here are some examples.
+
+```c
+int* ptr = xcalloc(10,sizeof(int));   <--- a heap-allocated memory to hold an integer array of size 10
+....
+free(ptr);                            <--- heap-memory is deallocated
+
+int A[10];                            <--- a stack-allocated array of size 10
+free(A);                              <--- ERROR, freeing of stack memory
+
+char* s ="me";
+free(s);                             <--- ERROR, freeing of READ-ONLY memory
+```  
+
+We also note that a heap-allocated memory can be freed by any reference (even an alias) to the memory block. We must also avoid double freeing of memory.
+
+
+
