@@ -198,7 +198,7 @@ The expression `sizeof(struct point)` returns the number of bytes necessary to h
 sizeof(t*)
 ```
 
-always returns the same value regardless of type t. That is, sizeof(int*) and sizeof(char*) and sizeof(bool*) are all the same value.
+always returns the same value regardless of type t. That is, `sizeof(int*)`, `sizeof(char*)`, and `sizeof(bool*)` are all the same value.
 
 <a name="wiki-strings"/>
 ## Strings
