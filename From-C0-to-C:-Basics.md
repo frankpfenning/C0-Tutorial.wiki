@@ -12,10 +12,8 @@ This document has two main parts. In the first part, we show how a number of C0 
 In the second part, we cover some topics that are new in C.
 
 * [Header files](#wiki-header-files)
-* [Compiling in C](#wiki-compiling-c)
 * [C macros](#wiki-c-macros)
 * [C preprocessing](#wiki-pre-processor)
-* [separate compilation](#wiki-separate-compilation) 
 * [C standard IO](#wiki-standard-io)
 * [Function pointers](#wiki-function_pointers)
 * [Generic data types](#wiki-generics)
@@ -261,34 +259,13 @@ void stack_free(stack S);       /* O(1), S must be empty! */
 
 If we want to use the stack library in a different file like stacks-test.c, we would write `#include "stacks.h"` in stacks-test.c just as we wrote `#use "stacks.c0"` in C0. Again, the difference between C0 and C is that, in C, we don't include the implementation directly; if we write `#include "stacks.h"` in stacks-test.c, we have to compile them together by writing 
 
-The actual implementation goes in the file stacks.c, 
+The actual implementation goes in the file stacks.c, which has to be included on the command line:<!-- Add a link to talking about separate compilation -->
 
-We only define function prototypes and leave the implementation details to the file stack.c. 
-
-
-
-One advantage of having a header file is that, you can provide a client the header file so code can be compiled without having the actual library code in stack.c available. For example, a function can include
-
-```c
-#include "stack.h"
-void foo(){
-   //uses functions in stack.h
-}
+```code
+$ gcc -Wall -Wextra -Werror -std=c99 -pedantic -g -DDEBUG stacks.c stacks-test.c
+$ ./a.out
 ```
 
-So foo can be separately compiled without having access to stack.c or main.c as follows.
-```c
-gcc -Wall -Wextra -Werror -std=c99 -pedantic -g -c foo.c 
-```
-This generates the file foo.o and when foo is all debugged, we can combine the stack library (compiled into its object code file stack.o) with the main program to create the executable a.out as follows.
-```c
-gcc -Wall -Wextra -std=c99 -pedantic -Werror -c stack.o foo.o main.c 
-```
-
-
-
-
-There are many things you will learn about C programming in the future. For the purpose of this tutorial we will discuss few things such as [function pointers](#wiki-function-pointers), [generic data types](#wiki-generic-data), [C macros](#wiki-c-macros), [header files](#wiki-header-files), [C pre_processor](#wiki-pre-processor), [standard IO](#wiki-standard-io), [detecting memory leaks](#wiki-using-valgrind), and [separate compilation](#wiki-separate-compilation) that were not covered in C0.
 
 <a name="wiki-function_pointers">
 ## Function pointers
