@@ -220,15 +220,15 @@ strcpy(s, "me");
 Memory was implicitly allocated in C0 to hold the sequence of characters `"me"` (plus any overhead) and the string s was initialized to `"me"`. In C, there are two ways to do the same. In the first approach
 ```c
 char* s = "me";    <--- C code
-free(s);           <--- undefined behavior
-strcpy(s,"to");    <--- undefined behavior
+free(s);           <--- ERROR freeing of read-only memory
+strcpy(s,"to");    <--- ERROR attempting to write to unallocated memory
 ```
 s is pointing to some "read only" block of memory "me". No data can be written to this block nor data can be freed. <br>
 In the second approach 
 ```c
 char* s = malloc(strlen("me")+1);  <--- C code
 strcpy(s, "me");   <--- copy data to s
-free(s);           <--- is ok
+free(s);           <--- freeing heap-allocated memory is ok
 ```
 we explicitly allocated the string of length `"me"` (equals to 2) plus 1 extra character for the `NUL` char, which is written `'\0'` and corresponds to the integer value 0. The behavior of the program is undefined if less memory is allocated or `NUL` character missing. We also note that the `strcpy` function included in the `<string.h>` library will add the NUL character to end of the string `"me"`. You can read more about [[C Strings|From C0 to C#wiki-strings]] later in this tutorial.
 
