@@ -482,6 +482,7 @@ free(A);                              <--- ERROR, freeing of stack-allocated mem
 
 ```c
 char* s ="me";
+strcpy(s,"to");                       <--- ERROR, no memory was explicitly allocated for s
 free(s);                              <--- ERROR, freeing of READ-ONLY memory
 ```  
 
