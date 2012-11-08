@@ -230,7 +230,7 @@ char* s = malloc(strlen("me")+1);  <--- C code
 strcpy(s, "me");   <--- copy data to s
 free(s);           <--- is ok
 ```
-we explicitly allocated the string of length `"me"` (equals to 2) plus 1 extra character for the `NUL` char, which is written `'\0'` and corresponds to the integer value 0. The behavior of the program is undefined if less memory is allocated or `NUL` character missing. We also note that the `strcpy` function included in the `<string.h>` library will add the NUL character to end of the string `"me"`. You can read more about [[C strings|From C0 to C#wiki-c-strings]] later in this tutorial.
+we explicitly allocated the string of length `"me"` (equals to 2) plus 1 extra character for the `NUL` char, which is written `'\0'` and corresponds to the integer value 0. The behavior of the program is undefined if less memory is allocated or `NUL` character missing. We also note that the `strcpy` function included in the `<string.h>` library will add the NUL character to end of the string `"me"`. You can read more about [[C Strings|From C0 to C#wiki-strings]]later in this tutorial.
 
 <a name="wiki-new-things">
 # New concepts for C
