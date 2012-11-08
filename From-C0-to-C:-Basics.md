@@ -230,7 +230,7 @@ char* s = malloc(strlen("me")+1);  <--- C code
 strcpy(s, "me");   <--- copy data to s
 free(s);           <--- is ok
 ```
-we explicitly allocated the string of length `"me"` (equals to 2) plus 1 extra character for the `NUL` char, which is written `'\0'` and corresponds to the integer value 0. The behavior of the program is undefined if less memory is allocated or `NUL` character missing. We also note that the `strcpy` function included in the `<string.h>` library will add the NUL character to end of the string `"me"`. You can read more about [[C Strings|From C0 to C#wiki-strings]]later in this tutorial.
+we explicitly allocated the string of length `"me"` (equals to 2) plus 1 extra character for the `NUL` char, which is written `'\0'` and corresponds to the integer value 0. The behavior of the program is undefined if less memory is allocated or `NUL` character missing. We also note that the `strcpy` function included in the `<string.h>` library will add the NUL character to end of the string `"me"`. You can read more about [[C Strings|From C0 to C#wiki-strings]] later in this tutorial.
 
 <a name="wiki-new-things">
 # New concepts for C
@@ -467,7 +467,7 @@ scanf("%s",s);         <--- reads into C string s (char*)
 
 <a name="wiki-free">
 ## Freeing heap allocated memory
-In C0, we allocated memory using `alloc` and `alloc_array`. We did not worry about garbage collection as C0 takes care of that for us (so are other languages like Java and C#). But C is different. You must free any heap-allocated memory. A heap-allocated memory block is obtained by calling `malloc/xmalloc`, `calloc/xcalloc` or `realloc`. Failure to free any heap allocated memory may cause memory leaks in the program that can affect the system performance in a long running program situation. Therefore you are always encouraged to catch any memory leaks using [[valgrind|From C0 to C#wiki-valgrind]]. You are NEVER allowed to free any stack-allocated or read-only memory. Here are some examples.
+In C0, we allocated memory using `alloc` and `alloc_array`. We did not worry about garbage collection as C0 takes care of that for us (so are other languages like Java and C#). But C is different. You must free any heap-allocated memory. A heap-allocated memory block is obtained by calling `malloc/xmalloc`, `calloc/xcalloc` or `realloc`. Failure to free any heap allocated memory may cause memory leaks in the program that can affect the system performance in a long running program situation. Therefore you are always encouraged to catch any memory leaks using [[valgrind|From C0 to C#wiki-using-valgrind]]. You are NEVER allowed to free any stack-allocated or read-only memory. Here are some examples.
 
 ```c
 int* ptr = xcalloc(10,sizeof(int));   <--- a heap-allocated memory to hold an integer array of size 10
