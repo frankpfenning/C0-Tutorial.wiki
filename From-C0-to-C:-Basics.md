@@ -16,7 +16,7 @@ In the second part, we cover some topics that are new in C.
 * [Function pointers](#wiki-function_pointers)
 * [Generic data types](#wiki-generics)
 * [C standard IO](#wiki-standard-io)
-* [Freeing heap-allocated memory](#wiki-free)
+* [Freeing memory](#wiki-free)
 
 We are still developing a more a detailed guide at [[From C0 to C|From C0 to C#wiki-toc]] that covers extra concepts like [[file input/output|From C0 to C#wiki-file-io]] that you will need in later courses.
 
