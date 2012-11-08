@@ -208,21 +208,27 @@ In C and C0, string is a sequence of characters. In C0, strings are immutable, w
 
 ```c
 string s = "me";                   <--- C0 code
+```
 
+```c
 char* s = "me";                    <--- C code
    or
 char* s = malloc(strlen("me")+1);  <--- C code
 strcpy(s, "me");
 ```
 
-In C0, memory was implicitly allocated to hold the sequence of characters `"me"` (plus any overhead) and the string s was initialized to `"me"`. In C, there are two ways to do the same. In the first approach
+Memory was implicitly allocated in C0 to hold the sequence of characters `"me"` (plus any overhead) and the string s was initialized to `"me"`. In C, there are two ways to do the same. In the first approach
 ```c
-char* s = "me";                    <--- C code
+char* s = "me";    <--- C code
+free(s);           <--- undefined behavior
+strcpy(s,"to");    <--- undefined behavior
 ```
-s is pointing to some "read only" block of memory "me". No data can be written to this block. In the second approach 
+s is pointing to some "read only" block of memory "me". No data can be written to this block nor data can be freed. <br>
+In the second approach 
 ```c
 char* s = malloc(strlen("me")+1);  <--- C code
-strcpy(s, "me");
+strcpy(s, "me");   <--- copy data to s
+free(s);           <--- is ok
 ```
 we explicitly allocated the string of length `"me"` (equals to 2) plus 1 extra character for the `NUL` char, which is written `'\0'` and corresponds to the integer value 0. The behavior of the program is undefined if less memory is allocated or `NUL` character missing. We also note that the `strcpy` function included in the `<string.h>` library will add the NUL character to end of the string `"me"`. You can read more about [[C strings|From C0 to C#wiki-c-strings]] later in this tutorial.
 
@@ -482,4 +488,3 @@ free(s);                              <--- ERROR, freeing of READ-ONLY memory
 We also note that a heap-allocated memory can be freed by any reference to the memory block (even an alias). But we must avoid double freeing of memory using a pointer and an alias.
 
 We are still developing a more a detailed guide at [[From C0 to C|From C0 to C#wiki-toc]] that covers extra concepts like [[file input/output|From C0 to C#wiki-file-io]] that you will need in later courses. If you have any comments, suggestions or questions, please send email to guna@cs.cmu.edu
-
