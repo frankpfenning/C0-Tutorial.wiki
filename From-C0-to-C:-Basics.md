@@ -460,13 +460,13 @@ Here is another example of reading into a string.
 ```c
 string s = readline(); <--- reads a string in C0
 
-scanf("%s",s);         <--- reads into C string s (char*)
+scanf("%s",s);         <--- reads into C string s. Note that s is a char* and hence no & is used 
 ```
 
 **Caution:** Unlike in C0, we need to have memory pre-allocated for reading into s. If no memory or insufficient memory is allocated for s, the program can have undefined behavior. These statements in C also can cause "buffer overflow" a serious vulnerability exploited by hackers. We provide more about input/output in the section on [[File I/O|From C0 to C#wiki-file-io]]. 
 
 <a name="wiki-free">
-## Freeing heap allocated memory
+## Freeing heap-allocated memory
 In C0, we allocated memory using `alloc` and `alloc_array`. We did not worry about garbage collection as C0 takes care of that for us (so are other languages like Java and C#). But C is different. You must free any heap-allocated memory. A heap-allocated memory block is obtained by calling `malloc/xmalloc`, `calloc/xcalloc` or `realloc`. Failure to free any heap allocated memory may cause memory leaks in the program that can affect the system performance in a long running program situation. Therefore you are always encouraged to catch any memory leaks using [[valgrind|From C0 to C#wiki-using-valgrind]]. You are NEVER allowed to free any stack-allocated or read-only memory. Here are some examples.
 
 ```c
