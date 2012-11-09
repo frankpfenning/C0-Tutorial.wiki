@@ -324,7 +324,7 @@ int* ptr = alloc(int);                <--- C0 code
 int* ptr = (xcalloc(1,sizeof(int)));  <--- C code after macro substitution
 ```
 
-C macros are a great way to improve the readability and manageability of your code. Also we use C macros to write C0 style @requires, @ensures and @assert statements. You can read more [[Contracts in C|From C0 to C#wiki-c-contracts]]. 
+C macros are a great way to improve the readability and manageability of your code. Also we use C macros to write C0 style @requires, @ensures and @assert statements. You can read more at [[contracts in C|From C0 to C#wiki-c-contracts]]. 
 
 
 <a name="wiki-function_pointers">
