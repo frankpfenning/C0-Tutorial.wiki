@@ -1119,9 +1119,9 @@ You may have few questions about the code we presented above. <br>
 char* ptr = (char*)malloc(strlen("guna")+1); 
 ptr[0]='g';
 ptr[1]='u';
-ptr[0]='n';
-ptr[0]='a';
-ptr[0]='\\0';
+ptr[2]='n';
+ptr[2]='a';
+ptr[4]='\\0';
 ```
 We suggest that you familiarize yourself with <strings.h> header file that contains many of the string library functions provided to you. Here is a comparison between C0 string functions and how to do the same in C.
 
