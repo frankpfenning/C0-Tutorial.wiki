@@ -337,8 +337,6 @@ int gcd(int x, int y)
 }
 ```
 
-Again, we have `break;` (to exit the loop) and `continue;` (to skip the remaining statements in the loop body) as additional control constructs.  Since there is no `step` statement as in for-loops, `continue;` will simply proceed directly to apply the exit test.
-
 <a name="wiki-selecting-control">
 ## Selecting Control Structure
 </a>
