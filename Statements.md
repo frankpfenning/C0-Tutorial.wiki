@@ -303,50 +303,6 @@ int sum2(int[] A, int n)
 }
 ```
 
-There are a couple of additional statements specific to the flow of control in loops, and only permitted inside lloops.  One is `break;`, which exits the loop immediately when encountered (continuing with the statement following the loop).   Uses of `break;` make it more difficult to reason about loops because we now have to account for multiple ways to exit it, but it can sometimes be the best way to express the desired flow of control.
-
-For example, if we  want to stop the iteration once we encounter a negative number acting as a so-called *sentinal value*, we might write:
-
-```c0
-int sum_to_neg1(int[] A, int n)
-//@requires 0 <= n && n <= \length(A);
-{
-  int sum = 0;
-  for (int i = 0; i < n; i++) {
-    if (A[i] < 0) break;  /* exit loop if encountering neg. num. */
-    sum = sum + A[i];
-  }
-  return sum;
-}
-```
-
-Alternatively, we can sometimes pack the exceptional condition into the exit condition.
-
-```c0
-int sum_to_neg2(int[] A, int n)
-//@requires 0 <= n && n <= \length(A);
-{
-  int sum = 0;
-  for (int i = 0; i < n && A[i] >= 0; i++) {
-    sum = sum + A[i];
-  }
-  return sum;
-}
-```
-
-Which solution to chose is largely a matter of taste.  This is an example, by the way, where the *short-circuiting* nature of boolean conjunction `&&` is important.  It would be a bug to write
-
-```c0
-  for (int i = 0; A[i] >= 0 && i < n; i++) /* bug! */
-    sum = sum + A[i];
-```
-
-because on the last iteration, i may be equal to n, and accessing A[n] is out-of-bounds.
-
-Another statement only valid inside loops is `continue;` which is rarely used.  When encountered it skips the rest of the body and goes immediately to the `step` statement.
-
-If there are *nested loops*, the `break;` or `continue;` statement will always apply to the innermost loop.
-
 <a name="wiki-while-loops">
 ### While Loops
 </a>
