@@ -72,4 +72,4 @@ If you do not have Sublime Text installed, you can download it [here](http://www
 
 Now you can edit a file using File->SFTP/FTP->Browse Server. Saving the file will cause it to be uploaded to AFS, where you can compile and run it. Finally, to turn on syntax highlighting, open a .c0 file, and then select View->Syntax->Open All With Current Extension As->C. (C syntax is close enough to c0 syntax that this option will work fine). 
 
-You can also try Mahmoud Al-Ismail's C0-specific syntax highlighter: https://github.com/mahmoudalismail/SublimeC0
+You can also try Mahmoud Al-Ismail's C0-specific syntax highlighter https://github.com/mahmoudalismail/SublimeC0.
