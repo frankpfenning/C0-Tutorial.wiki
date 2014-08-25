@@ -10,7 +10,7 @@ If you're using **Windows**, you'll need to download a program to connect to a r
 
 If you're using **OSX or Linux** on your personal computer or laptop, you already have a terminal application. If you open the terminal and type:
 
-```
+```coin
 % ssh unix.andrew.cmu.edu
 ```
 
@@ -22,7 +22,7 @@ A terminal on the remote linux server is what you need to compile and run C0 pro
 
 If you're connecting to `unix.andrew.cmu.edu`, then you'll know that you've gotten X11 forwarding working when you can run the following command and see a picture of an uncomfortable-looking couch:
 
-```
+```coin
 % eog ~rjsimmon/public/couch.png &
 ```
 
@@ -30,7 +30,7 @@ On **Windows**, you will want to download [X-Win](http://www.cmu.edu/computing/s
 
 On **OSX**, you may need to download [XQuartz](http://xquartz.macosforge.org/trac/wiki) first. Then you can add the `-X` or `-Y` flag (only use one of the two, use whichever one works) when you ssh to the remote linux server. Make sure you run this command from a new terminal window! It won't work if you're already logged in to a remote linux server.
 
-```  
+```coin
 % ssh -Y unix.andrew.cmu.edu
 [enter username and password]
 % eog ~rjsimmon/public/couch.png &
@@ -38,7 +38,7 @@ On **OSX**, you may need to download [XQuartz](http://xquartz.macosforge.org/tra
 
 On **Linux**, you should just be able to add the `-X` or `-Y` flag (only use one of the two, use whichever one works) when you ssh to the remote linux server. Make sure you run this command from a new terminal window! It won't work if you're already logged in to a remote linux server.
 
-```  
+```coin
 % ssh -X unix.andrew.cmu.edu
 [enter username and password]
 % eog ~rjsimmon/public/couch.png &
