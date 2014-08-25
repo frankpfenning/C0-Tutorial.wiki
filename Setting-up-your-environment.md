@@ -8,7 +8,7 @@ _This step will be done for you if you're in the GPI course and follow the instr
 
 For this step, you need to first type the following command. The next steps you follow depend on what gets printed when you run this command:
 
-```
+```coin
 % echo $SHELL
 ```
 
@@ -16,7 +16,7 @@ For this step, you need to first type the following command. The next steps you 
 
 Use an editor (emacs of vim) to open the file `$HOME/.cshrc`. Add the following line:
 
-```
+```coin
 setenv PATH ${PATH}:/afs/andrew/course/15/122/bin
 ```
 
@@ -24,7 +24,7 @@ setenv PATH ${PATH}:/afs/andrew/course/15/122/bin
 
 Use an editor (emacs or vim) to open the file `$HOME/.cshrc`. Add the following line:
 
-```
+```coin
 export PATH=$PATH:/afs/andrew/course/15/122/bin
 ```
 
@@ -36,7 +36,7 @@ There are three editors that are popular with 122 students. The Emacs and Vim in
 
 To set up C0 for Emacs, run the following command:
 
-```
+```coin
 % /afs/andrew.cmu.edu/course/15/122/bin/editor_config/emacs/setup.sh
 ```
 
@@ -46,7 +46,7 @@ Then, just quit and relaunch emacs, and syntax highlighting and indentation shou
 
 To set up C0 for Vim, run the following command:
 
-```
+```coin
 % /afs/andrew.cmu.edu/course/15/122/bin/editor_config/vim/setup.sh
 ```
 
@@ -58,7 +58,7 @@ The setup for Sublime Text is more complicated than for the other editors, and i
 
 If you do not have Sublime Text installed, you can download it [here](http://www.sublimetext.com/). Next, install the Sublime Package Control using the instructions [here](https://sublime.wbond.net/installation#st2). To install the SFTP plugin (which allows you to edit files on AFS), use `[ctrl|cmd]+shift+p` to open the command palette, type "SFTP", and press enter. The plugin will now be installed. Finally, go to File->SFTP/FTP->Setup Server, and a new file will open to setup the connection. Delete the template and paste in (substituting your andrew id where appropriate): 
 
-```
+```json
  {
     "type": "sftp",
     "sync_down_on_open": true,
