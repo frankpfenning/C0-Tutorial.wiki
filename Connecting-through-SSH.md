@@ -2,6 +2,8 @@ You should have already seen C0 working when you were directly logged in to a co
 
 ![How SSH works](http://c0.typesafety.net/doc/how_ssh_works_small.png)
 
+This task has two steps: first, you'll connect using a basic SSH connection, and second, you'll connect with "X11 forwarding," which lets you use visual applications and view images.
+
 ## Connecting to a remote machine with SSH
 
 If you're using **Windows**, you'll need to download a program to connect to a remote machine with SSH. We recommend [PuTTY](http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html). Alex Cappiello has instructions for setting up PuTTY [here](http://alexcappiello.com/15122-misc/winssh.shtml).
