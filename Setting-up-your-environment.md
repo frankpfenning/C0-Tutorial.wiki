@@ -22,7 +22,7 @@ setenv PATH ${PATH}:/afs/andrew/course/15/122/bin
 
 ### /bin/bash
 
-Use an editor (emacs or vim) to open the file `$HOME/.cshrc`. Add the following line:
+Use an editor (emacs or vim) to open the file `$HOME/.bashrc`. Add the following line:
 
 ```coin
 export PATH=$PATH:/afs/andrew/course/15/122/bin
