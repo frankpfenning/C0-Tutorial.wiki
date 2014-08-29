@@ -12,7 +12,7 @@ For this step, you need to first type the following command. The next steps you 
 % echo $SHELL
 ```
 
-### ...if you see `/bin/csh` when you run `echo $shell`
+### ...if you see `/bin/csh` when you run `echo $SHELL`
 
 Use an editor (emacs of vim) to open the file `$HOME/.cshrc`. Add the following line:
 
