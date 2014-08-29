@@ -12,7 +12,7 @@ For this step, you need to first type the following command. The next steps you 
 % echo $SHELL
 ```
 
-### /bin/csh
+### ...if you see `/bin/csh` when you run `echo $shell`
 
 Use an editor (emacs of vim) to open the file `$HOME/.cshrc`. Add the following line:
 
@@ -20,7 +20,7 @@ Use an editor (emacs of vim) to open the file `$HOME/.cshrc`. Add the following 
 setenv PATH ${PATH}:/afs/andrew/course/15/122/bin
 ```
 
-### /bin/bash
+### ...if you see `/bin/bash` when you run `echo $SHELL`
 
 Use an editor (emacs or vim) to open the file `$HOME/.bashrc`. Add the following line:
 
