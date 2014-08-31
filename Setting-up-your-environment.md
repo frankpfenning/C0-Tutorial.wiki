@@ -28,6 +28,12 @@ Use an editor (emacs or vim) to open the file `$HOME/.bashrc`. Add the following
 export PATH=$PATH:/afs/andrew/course/15/122/bin
 ```
 
+Then, open the file `$HOME/.bash_login`. Add the following line:
+
+```coin
+source ~/.bashrc
+```
+
 ## Setting up your editor
 
 There are three editors that are popular with 122 students. The Emacs and Vim instructions assume you are using a cluster Unix machine or SSHing into `unix.andrew.cmu.edu`. The Sublime Text instructions assume you're working on your personal computer. 
