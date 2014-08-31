@@ -56,7 +56,7 @@ Then, just quit and relaunch vim, and syntax highlighting and indentation should
 
 The setup for Sublime Text is more complicated than for the other editors, and it is not available on cluster computers, so we recommend you try emacs or vim first. It is more intuitive to use for people who have not used emacs or vim before. 
 
-If you do not have Sublime Text installed, you can download it [here](http://www.sublimetext.com/). Next, install the Sublime Package Control using the instructions [here](https://sublime.wbond.net/installation#st2). To install the SFTP plugin (which allows you to edit files on AFS), use `[ctrl|cmd]+shift+p` to open the command palette. Then type "install", and press enter. Then, click "Package Control: Install Package," and then type type "SFTP", and press enter. The plugin will now be installed. Finally, go to File->SFTP/FTP->Setup Server, and a new file will open to setup the connection. Delete the template and paste in (substituting your andrew id where appropriate): 
+If you do not have Sublime Text installed, you can download it [here](http://www.sublimetext.com/). Next, install the Sublime Package Control using the instructions [here](https://sublime.wbond.net/installation#st2). To install the SFTP plugin (which allows you to edit files on AFS), use `[ctrl|cmd]+shift+p` to open the command palette. Then type "install", and press enter. Then, click "Package Control: Install Package," and then type "SFTP", and press enter. The plugin will now be installed. Finally, go to File->SFTP/FTP->Setup Server, and a new file will open to setup the connection. Delete the template and paste in (substituting your andrew id where appropriate): 
 
 ```json
  {
@@ -69,6 +69,8 @@ If you do not have Sublime Text installed, you can download it [here](http://www
     "connect_timeout": 30,
   }
 ```
+
+Save this file under the name AFS. This is the name you will use to refer to this connection.
 
 Now you can edit a file using File->SFTP/FTP->Browse Server. Saving the file will cause it to be uploaded to AFS, where you can compile and run it. Finally, to turn on syntax highlighting, open a .c0 file, and then select View->Syntax->Open All With Current Extension As->C. (C syntax is close enough to c0 syntax that this option will work fine). 
 
