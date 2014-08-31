@@ -56,7 +56,7 @@ Then, just quit and relaunch vim, and syntax highlighting and indentation should
 
 The setup for Sublime Text is more complicated than for the other editors, and it is not available on cluster computers, so we recommend you try emacs or vim first. It is more intuitive to use for people who have not used emacs or vim before. 
 
-If you do not have Sublime Text installed, you can download it [here](http://www.sublimetext.com/). Next, install the Sublime Package Control using the instructions [here](https://sublime.wbond.net/installation#st2). To install the SFTP plugin (which allows you to edit files on AFS), use `[ctrl|cmd]+shift+p` to open the command palette, type "SFTP", and press enter. The plugin will now be installed. Finally, go to File->SFTP/FTP->Setup Server, and a new file will open to setup the connection. Delete the template and paste in (substituting your andrew id where appropriate): 
+If you do not have Sublime Text installed, you can download it [here](http://www.sublimetext.com/). Next, install the Sublime Package Control using the instructions [here](https://sublime.wbond.net/installation#st2). To install the SFTP plugin (which allows you to edit files on AFS), use `[ctrl|cmd]+shift+p` to open the command palette. Then type "install", and press enter. Then, click "Package Control: Install Package," and then type type "SFTP", and press enter. The plugin will now be installed. Finally, go to File->SFTP/FTP->Setup Server, and a new file will open to setup the connection. Delete the template and paste in (substituting your andrew id where appropriate): 
 
 ```json
  {
