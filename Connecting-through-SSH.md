@@ -28,7 +28,7 @@ If you're connecting to `unix.andrew.cmu.edu`, then you'll know that you've gott
 
 On **Windows**, you will want to download [X-Win](http://www.cmu.edu/computing/software/all/xwin/index.html). Alex Cappiello's [PuTTY instructions](http://alexcappiello.com/15122-misc/winssh.shtml) explain how to get PuTTY working with X11.
 
-On **OSX**, you may need to download [XQuartz](http://xquartz.macosforge.org/trac/wiki) first _and then restart your computer_. Then you can add the `-X` or `-Y` flag (only use one of the two, use whichever one works) when you ssh to the remote linux server. Make sure you run this command from a new terminal window! It won't work if you're already logged in to a remote linux server.
+On **OSX**, you may need to download and install [XQuartz](http://xquartz.macosforge.org/trac/wiki) first _and then restart your computer after the installation finishes_. Then you can add the `-X` or `-Y` flag (only use one of the two, use whichever one works) when you ssh to the remote linux server. Make sure you run this command from a new terminal window! It won't work if you're already logged in to a remote linux server.
 
 ```coin
 % ssh -Y unix.andrew.cmu.edu
