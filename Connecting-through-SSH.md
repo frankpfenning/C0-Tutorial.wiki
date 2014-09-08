@@ -14,7 +14,7 @@ If you're using **OSX or Linux** on your personal computer or laptop, you alread
 % ssh your_andrew_id@unix.andrew.cmu.edu
 ```
 
-Replace `your_andrew_id` with your actual andrew ID. So for instance, if my Andrew ID is `fp`, then I would type `ssh fp@unix.andrew.cmu.edu`.
+Replace `your_andrew_id` with your actual andrew ID. So for instance, if my Andrew ID is `fp`, then I would type `ssh fp@unix.andrew.cmu.edu`. (In this and other examples, where you see the `%` symbol it indicates the command line prompt, and that's not something you should actually type.)
 
 The `ssh` program will connect to a remote linux server where C0 is installed. After entering in your username and password, you will have a command line that works like a terminal window on the remote linux server. 
 
