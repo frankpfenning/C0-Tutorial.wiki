@@ -12,6 +12,8 @@ For this step, you need to first type the following command. The next steps you 
 % echo $SHELL
 ```
 
+Follow the appropriate instructions below. After you follow those instructions, log out and log back in: `cc0` and `coin` should now be recognized commands.
+
 ### ...if you see `/bin/csh` when you run `echo $SHELL`
 
 Use an editor (emacs of vim) to open the file `$HOME/.cshrc`. If the file doesn't exist yet, create it so that it contains just the following line; if the file already exists then add the following line at the very end:
