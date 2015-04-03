@@ -39,7 +39,7 @@ In C, arrays that are explicitly allocated on the heap are indistinguishable fro
 int* A = calloc(10, sizeof(int));  <--- include <stdlib.h> to access calloc 
 or
 int* A = xcalloc(10, sizeof(int)); <--- a safe version of calloc is xcalloc (validates A != NULL)
-                                   <--- include <xalloc.h> 
+                                   <--- include "lib/xalloc.h" or include "xalloc.h"
 ```
 
 `calloc` is a function that is included in the C standard library <stdlib.h> with the prototype 
