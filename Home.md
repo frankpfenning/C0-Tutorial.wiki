@@ -5,7 +5,7 @@ C0 is a small safe subset of the C programming language, augmented with *contrac
 Here is a suggested reading order, after this home page:
 
 * [[Basic Building Blocks]] 
-* [C0 on Andrew](http://c0.typesafety.net/doc/c0-at-andrew.html) (at CMU)
+* [[C0 at CMU]]
 * [[Running C0 Programs]]
 * [[Ints]]
 * [[Booleans]]
