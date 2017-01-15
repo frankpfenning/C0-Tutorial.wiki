@@ -21,7 +21,7 @@ It it important that contract expressions do not have effects, such as mutating 
 ## @requires and @ensures
 </a>
 
-The `@requires` and `@ensures` contracts are associated with [[functions|Basic-Building-Blocks#wiki-functions]].  They always must appear between the function header, given the types of arguments and the result, and the body of the function.  `@requires e;` expresses that the boolean condition e must hold of the function's arguments; `@ensures e;` expresses that the boolean condition e must hold when the function returns.  This information can range from a simple restriction on arguments and promise on the result to a complete specification of the function.  We call a requires clause a *precondition* of the function, an ensures clause a *postcondition*.
+The `@requires` and `@ensures` contracts are associated with [[functions|Basic-Building-Blocks#wiki-functions]].  They always must appear between the function header, which gives the types of arguments and the result, and the body of the function.  `@requires e;` expresses that the boolean condition e must hold of the function's arguments; `@ensures e;` expresses that the boolean condition e must hold when the function returns.  This information can range from a simple restriction on arguments and promise on the result to a complete specification of the function.  We call a requires clause a *precondition* of the function, an ensures clause a *postcondition*.
 
 The following is an integer logarithm function to base 2.  The contract states only that the argument must be strictly positive (since log(0) is undefined), and promises that the result will be positive but could include 0 (since 2<sup>0</sup> = 1).
 
@@ -60,7 +60,8 @@ int log(int x)
 }
 ```
 
-We see that the preconditions (`@requires`) can refer to the function's parameters, while the postcondition can refer to the parameters (as long as they are not modified) and the special variable `\result`.  We can also use a special construct `\old(e)` in the postcondition, which refers to the value of e upon entry to the function.  This is occasionally needed when dealing with mutable data structures.  Here it is less appropriate but we show it for completeness.
+We see that the preconditions (`@requires`) can refer to the function's parameters, while the postcondition can refer to the parameters (as long as they are not modified) and the special variable `\result`.
+<!--  We can also use a special construct `\old(e)` in the postcondition, which refers to the value of `e` upon entry to the function.  This is occasionally needed when dealing with mutable data structures.  Here it is less appropriate but we show it for completeness.
 
 ```c0
 /* file log3.c0 */
@@ -76,7 +77,7 @@ int log(int x)
   return r;
 }
 ```
-
+-->
 It would be interesting to say even more, to make sure the result is *really* the integer logarithm, but we leave this as an exercise to the reader.
 
 <a name="wiki-loop-invariant">
