@@ -154,7 +154,7 @@ int log(int x)
 
 This condition, like the other contracts, should never fail and id therefore only executed when dynamic checking is enabled with the `-d` flag to coin or cc0.
 
-There is also an [assert statement|statements#wiki-assert] which is always executed, not just when we check dynamically.  It is appropriate for parts of function contracts that may easily be overlooked and are inexpensive to test, so the efficiency of the functions are not compromised.  It is also used for testing.   For example:
+There is also an [[assert statement|statements#wiki-assert]] which is always executed, not just when we check dynamically.  It is appropriate for parts of function contracts that may easily be overlooked and are inexpensive to test, so the efficiency of the functions are not compromised.  It is also used for testing.   For example:
 
 ```c0
 /* file log-test.c0 */
