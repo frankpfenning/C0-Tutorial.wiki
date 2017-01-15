@@ -13,7 +13,7 @@ Contracts have one of the two general forms
 
 where the first one extends through the remainder of the line after `//@`, while the latter potentially extends over multiple lines in between `/*@` and `@*/`.  The are modeled after C and C++ or Java-style [[Comments]], emphasizing that they are executed only when *coin* or cc0 are invoked with the `-d` flag.
 
-There are four different kinds of annotations, `@requires e;`, `@ensures e;`, `@loop_invariant e;`, and `@assert e;`.  In each case, e is an boolean expression (returning `true` or `false`), where `false` indicates a violation of a contract.  If a contract is violated, program execution will abort with an error message pinpointing the failing contract.  If you execute without the `-d` flag, of course, annotations are ignored and the program will continue despite the contract violation making it more difficult to find the error.
+There are four different kinds of annotations, `@requires e;`, `@ensures e;`, `@loop_invariant e;`, and `@assert e;`.  In each case, e is a boolean expression (returning `true` or `false`), where `false` indicates a violation of a contract.  If a contract is violated, program execution will abort with an error message pinpointing the failing contract.  If you execute without the `-d` flag, of course, annotations are ignored and the program will continue despite the contract violation making it more difficult to find the error.
 
 It it important that contract expressions do not have effects, such as mutating the state.  This ensures that the correct programs will execute identically, no matter whether contracts are checked or not.
 
