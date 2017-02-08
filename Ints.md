@@ -118,9 +118,9 @@ Rounding negative results towards 0 actually increases their value, so `a % b` m
 --> 
 ```
 
-Another special consideration introduced by division and modulus is *arithmetic overflow*.  Because we are performing modular arithmetic, addition, subtraction, multiplication, or negation do not introduce any possibility of overflow.  However, if we divide the minimal integer (-2<sup>31</sup>) by -1, the result exceeds the maximal integer (2<sup>31</sup>-1) we obtain an overflow (even though it might be reasonable to just return -1 * (-2<sup>31</sup>) = -2<sup>31</sup> (mod 2<sup>32</sup>)).  An overflow is also signaled for -2<sup>31</sup> % -1, for consistency.
+Another special consideration introduced by division and modulus is *arithmetic safety violation*, a form of runtime error.  Because we are performing modular arithmetic, addition, subtraction, multiplication, or negation do not introduce any possibility of runtime errors.  However, dividing any integer by zero and dividing the minimal integer (-2<sup>31</sup>) by -1, results in a runtime error (even though it might be reasonable to just return -1 * (-2<sup>31</sup>) = -2<sup>31</sup> (mod 2<sup>32</sup>) in this last case).  An arithmetic safety violation is also signaled for -2<sup>31</sup> % -1, for consistency.
 
-The effect of an arithmetic overflow (**only the two special cases mentioned in the preceding paragraph!**) is to terminate the execution of the current program immediately and print a short message indicating that an overflow occurred (for more exceptions that might occur, see [[exceptions|Debugging-C0-Programs#wiki-exceptions]]).
+The effect of an arithmetic safety violation (**only the two special cases mentioned in the preceding paragraph!**) is to terminate the execution of the current program immediately and print a short message indicating that an error occurred (for more exceptions that might occur, see [[exceptions|Debugging-C0-Programs#wiki-exceptions]]).
 
 <a name="wiki-comparison-operators">
 ## Comparison Operators
