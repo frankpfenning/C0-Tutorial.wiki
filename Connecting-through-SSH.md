@@ -25,7 +25,7 @@ A terminal on the remote linux server is what you need to compile and run C0 pro
 If you're connecting to `unix.andrew.cmu.edu`, then you'll know that you've gotten X11 forwarding working when you can run the following command and see a picture of an old-looking couch:
 
 ```coin
-% eog ~rjsimmon/public/couch.jpg &
+% display ~rjsimmon/public/couch.jpg &
 ```
 
 On **Windows**, you will want to download [X-Win](http://www.cmu.edu/computing/software/all/xwin/index.html). Alex Cappiello's [PuTTY instructions](http://alexcappiello.com/15122-misc/winssh.shtml) explain how to get PuTTY working with X11.
@@ -35,7 +35,7 @@ On **OSX**, you may need to download and install [XQuartz](http://xquartz.macosf
 ```coin
 % ssh -Y unix.andrew.cmu.edu
 [enter username and password]
-% eog ~rjsimmon/public/couch.jpg &
+% display ~rjsimmon/public/couch.jpg &
 ```
 
 On **Linux**, you should just be able to add the `-X` or `-Y` flag (only use one of the two, use whichever one works) when you ssh to the remote linux server. Make sure you run this command from a new terminal window! It won't work if you're already logged in to a remote linux server.
@@ -43,5 +43,5 @@ On **Linux**, you should just be able to add the `-X` or `-Y` flag (only use one
 ```coin
 % ssh -X unix.andrew.cmu.edu
 [enter username and password]
-% eog ~rjsimmon/public/couch.jpg &
+% display ~rjsimmon/public/couch.jpg &
 ```
