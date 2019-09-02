@@ -183,7 +183,7 @@ Contracts are annotations that explain and specify what the program does.  They 
 All forms of contracts contain a boolean expression e.  The contract fails, aborting the program, when e evaluates to false.  The expression e should be carefully written so it has no effect, so that the program executes the same way, whether contracts are checked or not.
 
 * `@requires e;` for function preconditions.  e is checked before the function body executes.
-* `@ensures e;` for function postconditions.  e is checked after the return statement.  e can use the special variable `\\result` to refer to the functions return value.
+* `@ensures e;` for function postconditions.  e is checked after the return statement.  e can use the special variable `\result` to refer to the functions return value.
 * `@loop_invariant e;` for loops.  e is checked on every iteration *just before* the loop exit test is performed.
 * `@assert e;` for statements.  e is checked just before the following statement.
 
