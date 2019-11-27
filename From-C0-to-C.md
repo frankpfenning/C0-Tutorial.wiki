@@ -53,6 +53,7 @@ constant-expression must be an integral expression and must have a value > 0. Th
 Stack-allocated arrays are fixed in size and are discarded when variable `A` goes out of scope. You can read more about stack-allocated and heap-allocated arrays in the section on [Declaring, Initializing and Accessing C arrays](#wiki-declare-initialize).
 
 <a name="wiki-integers">
+
 ### Integers
 Integer are a fundamental data type in all programming languages. There are infinitely many integers and a ﬁnite subrange of them can be represented directly in computers. In C0, we use 32-bit signed integers, and all C0 integers obey the rules of modular arithmetic. However in C, there are **signed** and **unsigned** integers. Integers can be typed as `short int`, `int`, or `long int` indicating allocation of different memory sizes, an implementation dependent detail. Integers of different sizes can be converted to each other. Even a character (type `char`) can be treated as an integer (type `int`). This provides a great deal of flexibility in managing data types in your code, but it may also introduce some strange behavior. 
 
@@ -94,8 +95,8 @@ unsigned int uz = x + y;
 In the case of expression `x + y`, the signed integer `y` is converted to an unsigned integer before adding `x` and `y` in the unsigned mode. The result is then converted back to signed or unsigned type based on expression on the left hand side (`int z` or `unsigned int uz`).
 
 <a name="wiki-booleans">
-### Booleans
 
+### Booleans
 In C0, we used the type `bool`. But there is no data type bool in C. Instead we can use the library `<stdbool.h>` to have access to a defined type `bool` and constants `true` and `false`.  Internally, these are just integers, where `true` is `1` and `false` is `0`.  Boolean operations interpret all non-zero values as true and zero as false.  For example even if x and y are integers, we can still do the following. 
 
 ```c
@@ -115,6 +116,7 @@ while (0) {...}      <--- this loop never runs
 are all legal, but may not be what you want.
 
 <a name="wiki-pointers">
+
 ### Pointers<br>
 In C0 and C, pointers are defined the same way. A pointer is an address in memory. A pointer to a data type `t` is defined as `t*`. For example, in C and Co we can define a pointer to an integer as 
 
@@ -159,6 +161,7 @@ int* ptr = (int*)&ch;
 What is the problem here? The char ch is allocated only the sizeof(char) bytes. But as we dereference the ptr, we dereference sizeof(int) bytes, an illegal access of memory that we may not get a warning about.
 
 <a name="wiki-structs">
+
 ### structs<br>
 A struct is just an aggregate type, consisting of several data elements stored together of potentially different types. Compare this to arrays, which is an aggregate of elements of the same type. Structs must be explicitly declared. We use very similar syntax in C and C0 to declare structs. For example, a struct representing a point in two-dimensional space (such as the location of a pixel in an image), could be declared in C and C0 as
 
@@ -178,8 +181,8 @@ sizeof(t*)
 is expected to return the same value regardless of type t. That is, sizeof(int*) and sizeof(char*) and sizeof(bool*) must be the same. Although this is the standard practice in many machines, it is *still* possible that there is a machine out there such that sizeof(int*) and sizeof(char*) may not be the same. 
 
 <a name="wiki-strings">
-### Strings
 
+### Strings
 In C and C0, string is a sequence of characters. In C0, strings are immutable, which means we cannot modify a string once it has been constructed. However in C, strings are mutable. Also C strings are NUL (`'\0'`) terminated. Here is an example of C0 and C strings.
 
 ```c
@@ -197,8 +200,8 @@ In C0, memory was implicitly allocated to hold the sequence of characters `"me"`
 We now go over C1-specific constructions, namely [function pointers](#wiki-function-pointers) and [generic data types](#wiki-generic-data), and how they work in C.
 
 <a name="wiki-function_pointers">
-## Function pointers
 
+## Function pointers
 Function pointers in C work very much the same way as in C1, with some added flexibility.
 
 As in C1, we can define pointers to functions, **function pointers**. The function pointers can be stored in arrays, passed to other functions and can be returned from other functions. The notation to declare the type of a function pointer is like in C1. For example, a declaration such as
@@ -259,8 +262,8 @@ qsort(A, 3, sizeof(int), &intcompare);  <--- calls the qsort function on array A
 More details about how to use function pointer are given in the section on [Function Pointers](#wiki-function-pointers). 
 
 <a name="wiki-generics">
-## Generic data types in C
 
+## Generic data types in C
 A useful feature of C is the ability to define a pointer to an arbitrary type. Like in C1, we call this `void*`. Defining a pointer to an arbitrary type allows us to develop generic C libraries without having to bind data to any particular type. The type `void*` can also be used for multiple purposes.
 Here we define a stack-allocated array of pointers and initialize each element to point to an array of ints.
 
@@ -286,8 +289,8 @@ A longer discussion on [Generic Data Types in C](#wiki-generic-data) is given la
 There are many things you will learn about C programming in the future. For the purpose of this tutorial we will discuss few things such as [C macros](#wiki-c-macros), [header files](#wiki-header-files), [C pre_processor](#wiki-pre-processor), [standard IO](#wiki-standard-io), [detecting memory leaks](#wiki-using-valgrind), and [separate compilation](#wiki-separate-compilation) that were not covered in C0 or C1.
 
 <a name="wiki-c-macros">
-## C macros
 
+## C macros
 A macro allows us to define expressions that is replaced by a text during pre-compilation process. A generic form of a macro substitution is
 ```
 #define name replacement_text
@@ -321,6 +324,7 @@ int* ptr = (xcalloc(1,sizeof(int)));  <--- C code after macro substitution
 C macros are a great way to improve the readability and manageability of your code.
 
 <a name="wiki-header-files">
+
 ## header files
 C has a rich collection of header files that can be included with your code. Here are some of the header files that may be of use.
 
@@ -342,6 +346,7 @@ You can also develop your own header files such as stack.h that can be included 
 
 
 <a name="wiki-pre-processor">
+
 ## C pre_processing
 A pre processor performs some important functions. Among them are macro substitutions, conditional compilations and inclusion of header files. The pre_processor directives begin with # and syntax of these lines are independent of the rest of the code. They can appear anywhere and have an effect that last until the end of the compilation unit. Here are some examples of pre_processor directives.
 
@@ -358,6 +363,7 @@ A pre processor performs some important functions. Among them are macro substitu
 ```
 
 <a name="wiki-separate-compilation">
+
 ## header files and separate compilation
 Unlike in C0, your C code can be separated into two units. A C header file (.h) may contain variables,  function prototypes and other identifiers. For example, stack.h file may define the interface to our stack library. Our stack.h header file may look like,
 
@@ -390,6 +396,7 @@ gcc -Wall -Wextra -std=c99 -pedantic -Werror -c stack.o foo.o main.c
 ```
 
 <a name="wiki-standard-io">
+
 ## Standard IO
 In C0, the conio library contained functions for performing basic console input and output. First we will show how to do the same in C. lets consider all the print functions we used in C0. Here are the C0 functions used to write to standard output (stdout)
 
@@ -675,6 +682,7 @@ So far you may have seen brief discussions on several topics. Now we plan to exp
 in some detail here. A stated this tutorial is only intended for those who are familiar with C0 language, a safe subset of C. Throughout this tutorial we refer to C0 constructs and how they look in C.  We start with pointers.
 
 <a name="c-pointers">
+
 ## C pointers         
 </a>
 
@@ -777,6 +785,7 @@ A = &x;
 
 
 <a name="wiki-declare-initialize">
+
 ## Declaring, Initializing and Accessing C Arrays
 </a>
 
@@ -872,6 +881,7 @@ In general arrays and pointers can be used interchangeably, but you need to be a
 
 
 <a name="wiki-allocate-deallocate">
+
 ## Dynamically allocating and Deallocating Memory in C
 </a>
 
@@ -953,6 +963,7 @@ The above code can resize the block, expand or shrink, as needed. There is no gu
 
 
 <a name="wiki-using-valgrind">
+
 ## Using valgrind to detect memory leaks
 </a>
 
@@ -1109,6 +1120,7 @@ We have a clean report now. The above report indicates that all heap memory were
 
 
 <a name="wiki-strings">
+
 ## Strings in C
 </a>
 
@@ -1183,6 +1195,7 @@ more details on C strings libraries can be found at http://www.cplusplus.com/ref
 
 
 <a name="wiki-function-pointers">
+
 ## Function Pointers
 </a>
 
@@ -1293,6 +1306,7 @@ Above example is an illustration of how to use function pointers in an extremely
 
 
 <a name="wiki-generic-data">
+
 ## Generic Data Types
 </a>
 
