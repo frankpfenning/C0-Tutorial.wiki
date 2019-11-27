@@ -6,14 +6,14 @@ We have organized this tutorial in such a way, that you can [quickly](#wiki-quic
 ## Detailed Section
 We have also developed a detailed section that cover more material and show more examples to explain C concepts in [some detail](#wiki-some-depth).  We also include extra concepts such as [file IO](#wiki-file-io)that can be useful in upstream courses. If you would like to start with the table of content of the detailed section [click here](#wiki-toc) 
 
-<a name="wiki-quick-guide">
-
+<a name="wiki-quick-guide"></a>
 ## A Quick Tutorial
+
 Lets take a look at some of the familiar C0 constructs and how they look like in C.
 
-<a name="wiki-arrays">
-
+<a name="wiki-arrays"></a>
 ### Arrays
+
 An array is an aggregate data structure that contains data elements of the same type (we call arrays homogeneous data structures). In C0, we define arrays of type `t` as `t[]`. So we can have integer arrays as `int[]` or boolean arrays as `bool[]`. We allocated arrays in C0 as follows.
 
 ```c0
