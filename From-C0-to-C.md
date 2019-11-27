@@ -1,7 +1,7 @@
 C0 is a safe subset of C. As we coded C0 programs, we wrote [[contracts|Contracts#wiki-contracts]], we compiled with `-d` flag to make sure we catch any bugs before they become big headaches and huge time wasters. Transitioning from C0 to C can be a rocky road, unless you are very careful and do some planning ahead. But we need to warn you, no matter how much you prepare, there is no way to completely avoid many of C's nuances. They may include weird interpretations, implementation-dependent behavior and undefined program behavior. This tutorial will cover some of the basic ideas of transitioning from C0 to C programming. This guide is **only intended** for those who are familiar with C0 and now want to make a transition to C programming language. A good resource for learning C is the book titled "[The C Programming Language](http://en.wikipedia.org/wiki/The_C_Programming_Language)" by Brian Kernighan and Dennis Ritchie, who originally designed and implemented the C language. They were also involved with co-designing the Unix operating system. The C language and an UNIX operating system are closely intertwined.
 
 ## Quick Tutorial
-We have organized this tutorial in such a way, that you can [quickly](#wiki-quick-guide) find some helpful ideas when transitioning from C0 to C. In particular we briefly introduce some familiar C0 concepts such as [arrays](#wiki-arrays), [integers](#wiki-integers), [booleans](#wiki-booleans), [pointers](#wiki-pointers), [structs](#wiki-structs) and [strings](#wiki-strings) and then move on to introduce some things that are in C but were not covered in C0. The list includes, [function pointers](#wiki-function_pointers), [generic data types](#wiki-generics), [C macros](#wiki-c-macros), [header files](#wiki-header-files), [C preprocessing](#wiki-pre-processor), [separate compilation](#wiki-separate-compilation) and [C standard IO](#wiki-standard-io). We recommend that you start with this [quick guide](#wiki-quick-guide) that explains familiar C0 constructs and how they look in C as well as some of the [constructs in C](#wiki-new-things) that you have not seen so far in C0. 
+We have organized this tutorial in such a way, that you can [quickly](#wiki-quick-guide) find some helpful ideas when transitioning from C0 to C. In particular we briefly introduce some familiar C0 concepts such as [arrays](#wiki-arrays), [integers](#wiki-integers), [booleans](#wiki-booleans), [pointers](#wiki-pointers), [structs](#wiki-structs) and [strings](#wiki-strings), go over C1 concepts such as[function pointers](#wiki-function_pointers) and [generic data types](#wiki-generics), and then move on to introduce some things that are in C but were not covered in C0 or C1. The list includes [C macros](#wiki-c-macros), [header files](#wiki-header-files), [C preprocessing](#wiki-pre-processor), [separate compilation](#wiki-separate-compilation) and [C standard IO](#wiki-standard-io). We recommend that you start with this [quick guide](#wiki-quick-guide) that explains familiar C0 constructs and how they look in C as well as some of the [constructs in C](#wiki-new-things) that you have not seen so far in C0. 
 
 ## Detailed Section
 We have also developed a detailed section that cover more material and show more examples to explain C concepts in [some detail](#wiki-some-depth).  We also include extra concepts such as [file IO](#wiki-file-io)that can be useful in upstream courses. If you would like to start with the table of content of the detailed section [click here](#wiki-toc) 
@@ -54,7 +54,7 @@ Stack-allocated arrays are fixed in size and are discarded when variable `A` goe
 Integer are a fundamental data type in all programming languages. There are infinitely many integers and a ﬁnite subrange of them can be represented directly in computers. In C0, we use 32-bit signed integers, and all C0 integers obey the rules of modular arithmetic. However in C, there are **signed** and **unsigned** integers. Integers can be typed as `short int`, `int`, or `long int` indicating allocation of different memory sizes, an implementation dependent detail. Integers of different sizes can be converted to each other. Even a character (type `char`) can be treated as an integer (type `int`). This provides a great deal of flexibility in managing data types in your code, but it may also introduce some strange behavior. 
 
 **Signed versus unsigned integers**<br>
-Any integer declared as an `int` is by default a signed integer. Signed integers in C may not obey the laws of modular arithematic. But unsigned integers are always positive or zero and obeys the laws of modular arithmetic. If int's are represented by 32-bits, then unsigned int's range from 0 to 2<sup>32</sup>-1. Integers can be cast between types, but we must be careful in doing so. For example, a long int can be casted to an int as
+Any integer declared as an `int` is by default a signed integer. Signed integers in C may not obey the laws of modular arithmetic. But unsigned integers are always positive or zero and obeys the laws of modular arithmetic. If int's are represented by 32-bits, then unsigned int's range from 0 to 2<sup>32</sup>-1. Integers can be cast between types, but we must be careful in doing so. For example, a long int can be cast to an int as
 
 ```c
 long int x = 83748572718389549;   /*initialize x to some large value*/;
@@ -189,43 +189,51 @@ strcpy(s, "me");
 In C0, memory was implicitly allocated to hold the sequence of characters `"me"` (plus any overhead) and the string s was initialized to `"me"`. In C, we had to explicitly allocate the string of length `"me"` (equals to 2) plus 1 extra character for the `NUL` char. The behavior of the program is undefined if less memory is allocated or `NUL` character missing. We also note that the `strcpy` function included in the `<string.h>` library will add the NUL character to end of the string `"me"`. You can read more about [C strings](#wiki-c-strings) later in this tutorial.
 
 <a name="wiki-new-things">
-# Not in C0, but in C
+# C1 constructs
 
-There are many things you will learn about C programming in the future. For the purpose of this tutorial we will discuss few things such as [function pointers](#wiki-function-pointers), [generic data types](#wiki-generic-data), [C macros](#wiki-c-macros), [header files](#wiki-header-files), [C pre_processor](#wiki-pre-processor), [standard IO](#wiki-standard-io), [detecting memory leaks](#wiki-using-valgrind), and [separate compilation](#wiki-separate-compilation) that were not covered in C0.
+We now go over C1-specific constructions, namely [function pointers](#wiki-function-pointers) and [generic data types](#wiki-generic-data), and how they work in C.
 
 <a name="wiki-function_pointers">
 ## Function pointers
 
-Function is itself is not a variable. But we can define pointers to functions, we call **function pointers**. The function pointers can be stored in arrays, passed to other functions and can be returned from other functions. A notation to declare the type of a function pointer is somewhat opaque. For example, a declaration such as
+Function pointers in C work very much the same way as in C1, with some added flexibility.
+
+As in C1, we can define pointers to functions, **function pointers**. The function pointers can be stored in arrays, passed to other functions and can be returned from other functions. The notation to declare the type of a function pointer is like in C1. For example, a declaration such as
 
 ```c
-int (*fn)(int x, int y);
+typedef int binop_fn(int x, int y);
 ```
 
-actually declares a function pointer `fn`. The main confusion here is where the actual function pointer is placed in the declaration. Unlike declaring other pointers (eg: int* ptr) where the pointer variable ptr is placed at the end, in the above declaration, the pointer variable is actually placed in the middle.
+declare the type `binop_fn` of functions that take to `int` inputs and return an `int` in output.  
 
 ### Getting function pointers
 
-We don't allocate space for function pointers like we do for pointers to integers or structs; instead, we use the address-of operation to get the address of an existing function. To use the function pointer declared above, we need an actual function with the same signature. For example, we can consider a simple sum function as
+We don't allocate space for function pointers like we do for pointers to integers or structs; instead, we use the address-of operation to get the address of an existing function.  Consider a simple sum function as
 
 ```c
 int sum(int x, int y) {return x+y;}
 ```
 
-and use function pointer defined above as
+We declare the variable `f` of type `binop_fn` and and assign `sum` to it as
 
-```
-*fn = &sum;   
+```c
+binop_fn *f = &sum;   
 ```
 
 Since fn is a function pointer, we dereference the pointer as `(*fn)`.
 
 ### Using function pointers
 
-Having access to function pointers in C makes it possible to do elegant things such as passing a function as an argument to another function. A good example of passing a function pointer to another function is the qsort function. The qsort function prototype defined as
+Having access to function pointers in C makes it possible to do elegant things such as passing a function as an argument to another function. A good example of passing a function pointer to another function is the qsort function.  This function takes a pointer to a function that allow it to compare the elements to be sorted.  The type of a generic comparison functions is 
 
 ```c
-void qsort(void *base, size_t nmemb, size_t size, int(*compar)(const void *a, const void *b)); 
+typedef int compare_fn(const void *a, const void *b);
+```
+
+The qsort function prototype defined as
+
+```c
+void qsort(void *base, size_t nmemb, size_t size, compare_fn *compar); 
 ```
 
 takes a pointer to a compare function as its fourth argument. Here is an example of a compare function that can be used with qsort above.
@@ -250,7 +258,7 @@ More details about how to use function pointer are given in the section on [Func
 <a name="wiki-generics">
 ## Generic data types in C
 
-A useful feature of C is the ability to define a pointer to an arbitrary type. We call this `void*`. Defining a pointer to an arbitrary type allows us to develop generic C libraries without having to bind data to any particular type. The type `void*` can also be used for multiple purposes.
+A useful feature of C is the ability to define a pointer to an arbitrary type. Like in C1, we call this `void*`. Defining a pointer to an arbitrary type allows us to develop generic C libraries without having to bind data to any particular type. The type `void*` can also be used for multiple purposes.
 Here we define a stack-allocated array of pointers and initialize each element to point to an array of ints.
 
 ```c
@@ -268,6 +276,11 @@ for (int i=0; i<n; i++) {
 ```
 Since we can **never dereference** a void*, we cast the pointer to an int* before dereferencing as an int. 
 A longer discussion on [Generic Data Types in C](#wiki-generic-data) is given later.
+
+
+<a name="wiki-new-things">
+# Not in C0, but in C
+There are many things you will learn about C programming in the future. For the purpose of this tutorial we will discuss few things such as [C macros](#wiki-c-macros), [header files](#wiki-header-files), [C pre_processor](#wiki-pre-processor), [standard IO](#wiki-standard-io), [detecting memory leaks](#wiki-using-valgrind), and [separate compilation](#wiki-separate-compilation) that were not covered in C0 or C1.
 
 <a name="wiki-c-macros">
 ## C macros
