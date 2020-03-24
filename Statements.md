@@ -147,7 +147,7 @@ Stylistically we feel that the few characters saved are rarely worth using compo
 ## Expressions as Statements
 </a>
 
-Instead of assignments `x = e;`, we can also calculate the value of an expression and throw away its value (if it has one) by simply giving the expression itself as a statement, `e;`.  The only reason to do this would be to obtain the effect of the expression e which would therefore be a function call.  Generally, it is good style if functions called in this manner do *not* return a value, but have the pseudo-return type `void`.  The following `print_array` function is executed only for its effect (namely, to display the content of the given array).  In its body, it calls `print` and `printint`, which are functions in the `conio` library, each of which also has return type `void`.
+Instead of assignments `x = e;`, we can also calculate the value of an expression and throw away its value (if it has one) by simply giving the expression itself as a statement, `e;`.  The only reason to do this would be to obtain the effect of the expression e which would therefore be a function call.  Generally, it is good style if functions called in this manner do *not* return a value, but have the pseudo-return type `void`.  The following `print_array` function is executed only for its effect (namely, to display the content of the given array).  In its body, it calls `print` and `printint`, which are functions in the `conio` library, each of which also has pseudo-return type `void`.
 
 ```c0
 /* file print_array.c0 */
