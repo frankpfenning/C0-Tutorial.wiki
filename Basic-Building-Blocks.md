@@ -133,7 +133,7 @@ We do not see the definition of the function, but we see its *declaration*.  We 
 ## Statements
 </a>
 
-We give here a short introduction; see [[Statements]] for more thorough coverage.  The body of a function definition is a *statement*.  As such it is executed for its effect, but a function is supposed to return a value (unless its return type is `void`).  Thus we have a special statement, `return e;`, which is used to return the value of the expression e from the current function.  We see this in the exponential function shown above.
+We give here a short introduction; see [[Statements]] for more thorough coverage.  The body of a function definition is a *statement*.  As such it is executed for its effect, but a function is supposed to return a value (unless its return type is marked as `void`).  Thus we have a special statement, `return e;`, which is used to return the value of the expression e from the current function.  We see this in the exponential function shown above.
 
 ```c0
 /* file exp.c0 */
