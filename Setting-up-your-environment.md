@@ -1,6 +1,7 @@
 You should have already seen how to add the C0 compiler `cc0` and the C0 interpreter `coin` to your `PATH` so that when you type `cc0` or `coin` at the command line. You've also seen how to edit a file in some editor of your choice, either Emacs or Vim. For you to be an effective 122 student, it is important for your `PATH` to be set up automatically when you log in, and it is also important for your editor to know some things about C0.
 
-This task has two steps, and should be done on an Andrew machine. First you'll set up your PATH, and second you'll set up your editor(s). Except when you're (optionally) setting up Sublime Text, you should either be using a cluster computer or connected to `unix.andrew.cmu.edu` with SSH.
+This task has two steps, and should be done on an Andrew machine. First you'll set up your PATH, and second you'll set up your editor(s).  You should either be using a cluster computer or connected to `unix.andrew.cmu.edu` with SSH.
+<!--Except when you're (optionally) setting up Sublime Text, you should either be using a cluster computer or connected to `unix.andrew.cmu.edu` with SSH.-->
 
 ## Setting up your PATH
 
@@ -38,7 +39,7 @@ source ~/.bashrc
 
 ## Setting up your editor
 
-There are three editors that are popular with 122 students. The Emacs and Vim instructions assume you are using a cluster Unix machine or SSHing into `unix.andrew.cmu.edu`. The Sublime Text instructions assume you're working on your personal computer. 
+There are several editors that are popular with 122 students. The Emacs and Vim instructions assume you are using a cluster Unix machine or SSHing into `unix.andrew.cmu.edu`. <!-- The Sublime Text instructions assume you're working on your personal computer. -->
 
 ### Emacs
 
