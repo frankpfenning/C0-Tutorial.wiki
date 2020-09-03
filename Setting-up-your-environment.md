@@ -45,7 +45,7 @@ There are three editors that are popular with 122 students. The Emacs and Vim in
 To set up C0 for Emacs, run the following command:
 
 ```coin
-% /afs/andrew.cmu.edu/course/15/122/bin/editor_config/emacs/setup.sh
+% /afs/andrew.cmu.edu/course/15/122/bin/setup_config/emacs/setup.sh
 ```
 
 Then, just quit and relaunch emacs, and syntax highlighting and indentation should work.
@@ -55,11 +55,12 @@ Then, just quit and relaunch emacs, and syntax highlighting and indentation shou
 To set up C0 for Vim, run the following command:
 
 ```coin
-% /afs/andrew.cmu.edu/course/15/122/bin/editor_config/vim/setup.sh
+% /afs/andrew.cmu.edu/course/15/122/bin/setup_config/vim/setup.sh
 ```
 
 Then, just quit and relaunch vim, and syntax highlighting and indentation should work.
 
+<!--
 ### Sublime Text
 
 The setup for Sublime Text is more complicated than for the other editors, and it is not available on cluster computers, so we recommend you try emacs or vim first. It is more intuitive to use for people who have not used emacs or vim before. 
@@ -83,3 +84,4 @@ Save this file under the name AFS. This is the name you will use to refer to thi
 Now you can edit a file using File->SFTP/FTP->Browse Server. Saving the file will cause it to be uploaded to AFS, where you can compile and run it. Finally, to turn on syntax highlighting, open a .c0 file, and then select View->Syntax->Open All With Current Extension As->C. (C syntax is close enough to c0 syntax that this option will work fine). 
 
 You can also try Mahmoud Al-Ismail's C0-specific syntax highlighter https://github.com/mahmoudalismail/SublimeC0.
+-->
